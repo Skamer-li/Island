@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://dlf857ifvnje4"]
+
+[ext_resource type="Script" uid="uid://bxk23yt4e304u" path="res://Hand/CardManager.gd" id="1_0xaq6"]
+[ext_resource type="Curve" uid="uid://r0gpaqmk6tb0" path="res://Resources/Hand/CardLengthCurve.tres" id="2_q1mbt"]
+
+[sub_resource type="Curve" id="Curve_q1mbt"]
+_data = [Vector2(0, 0), 0.0, 1.9803922, 0, 1, Vector2(0.50495046, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.022471905), -1.9746066, 0.0, 1, 0]
+point_count = 3
+
+[sub_resource type="Curve" id="Curve_fkehq"]
+_limits = [-1.0, 1.0, 0.0, 1.0]
+_data = [Vector2(0, 1), 0.0, -2.0, 0, 1, Vector2(1, -1), -2.0, 0.0, 1, 0]
+point_count = 2
+
+[node name="CardManager" type="Control" unique_id=1956168402]
+layout_mode = 3
+anchors_preset = 0
+size_flags_vertical = 4
+script = ExtResource("1_0xaq6")
+card_length_spread = ExtResource("2_q1mbt")
+card_height_spread = SubResource("Curve_q1mbt")
+card_rotation_spread = SubResource("Curve_fkehq")
