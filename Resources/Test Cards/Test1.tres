@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="CardInfo" format=3 uid="uid://c6i5uqacjc6lw"]
+
+[ext_resource type="Script" uid="uid://duay6lrejvn08" path="res://Scripts/Card System/CardInfo.gd" id="1_11xvq"]
+[ext_resource type="Texture2D" uid="uid://csj7kts3s6s6h" path="res://icon.svg" id="2_puf1i"]
+
+[resource]
+script = ExtResource("1_11xvq")
+texture = ExtResource("2_puf1i")
+SomeStat = 4

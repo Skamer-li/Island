@@ -37,6 +37,7 @@ func _ready() -> void:
 	assert(get_parent() is CardManager, "Cards can only be children of a hand node")
 	card_manager = get_parent()
 	self.scale = NORMAL_SIZE
+	info.texture.get_class()
 	texture.texture = info.texture
 	shadow.texture = info.texture
 	position = Vector2.ZERO

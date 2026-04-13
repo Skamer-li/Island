@@ -1,9 +1,6 @@
-[gd_scene format=3 uid="uid://cjdmkvtfxumsy"]
+[gd_scene format=3 uid="uid://fsefnlagnfo8"]
 
-[ext_resource type="Script" uid="uid://bxoajgdohioa" path="res://Hand/Card/Card.gd" id="1_3p273"]
-[ext_resource type="Texture2D" uid="uid://c5bdpvujhn3yl" path="res://FateCards/boar/b_cap_5_boards.png" id="1_pnb5n"]
-[ext_resource type="Resource" uid="uid://cr1gxn1g0c4vu" path="res://Resources/Cards/Boar.tres" id="2_3m7nw"]
-[ext_resource type="Texture2D" uid="uid://c7h24et68shkq" path="res://FateCards/fate.png" id="4_3m7nw"]
+[ext_resource type="Script" uid="uid://bkpsj24nrokq1" path="res://Scripts/Card System/Card.gd" id="1_njh3d"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_h8wm0"]
 
@@ -22,8 +19,7 @@ pivot_offset_ratio = Vector2(0.5, 0.5)
 size_flags_horizontal = 4
 theme_override_styles/normal = SubResource("StyleBoxEmpty_h8wm0")
 theme_override_styles/pressed = SubResource("StyleBoxEmpty_3m7nw")
-script = ExtResource("1_3p273")
-info = ExtResource("2_3m7nw")
+script = ExtResource("1_njh3d")
 metadata/_edit_use_anchors_ = true
 
 [node name="Shadow" type="TextureRect" parent="." unique_id=315897526]
@@ -32,14 +28,12 @@ layout_mode = 0
 offset_top = 20.0
 offset_right = 200.0
 offset_bottom = 300.0
-texture = ExtResource("1_pnb5n")
 expand_mode = 3
 
 [node name="Texture" type="TextureRect" parent="." unique_id=174944134]
 layout_mode = 0
 offset_right = 200.0
 offset_bottom = 280.0
-texture = ExtResource("4_3m7nw")
 expand_mode = 3
 
 [connection signal="button_down" from="." to="." method="_on_button_down"]

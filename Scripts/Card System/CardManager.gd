@@ -8,10 +8,11 @@ class_name CardManager
 @export_category("Type of Cards")
 @export var path_to_resources: String
 
-const CARD = preload("res://Scenes/Card.tscn")
+const CARD = preload("res://Scenes/Card System/Card.tscn")
 const MAX_HAND_WIDTH = 500.0
 const TOP_HEIGHT = -75.0
 const MAX_ROTATION = -15 
+
 
 var card_types : Array[CardInfo] 
 
@@ -65,7 +66,7 @@ func _height_spread(hand_ratio : float, card : Card) -> void:
 func _length_spread(hand_ratio : float, card : Card) -> void:
 	var card_x = card_length_spread.sample(hand_ratio)
 	#var cards_length = card.size.x * card.NORMAL_SIZE.x * (get_child_count()-2)
-	#if cards_length > MAX_HAND_WIDTH:
+	#if cards_length > MAX_HAND_WIDTH
 	card.move( Vector2(card_x * MAX_HAND_WIDTH,card.position.y))
 	#else:
 		#card.move( Vector2(card_x * cards_length,card.position.y))
