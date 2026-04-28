@@ -1,0 +1,82 @@
+[gd_scene format=3 uid="uid://beo1rtkwwydmq"]
+
+[ext_resource type="Script" uid="uid://he5q2ctw0jp2" path="res://Scripts/MainMenu/WaitingRoom.gd" id="1_gq21a"]
+[ext_resource type="Script" uid="uid://cluemeissq3hn" path="res://Scripts/MainMenu/WaitingRoomMs.gd" id="2_fh6yf"]
+
+[node name="WaitingRoom" type="Control" unique_id=431219555 node_paths=PackedStringArray("spawner", "spawn_path")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_gq21a")
+spawner = NodePath("WaitingRoomMS")
+spawn_path = NodePath("VBoxContainer")
+
+[node name="Panel" type="Panel" parent="." unique_id=563388732]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="RoomName" type="Label" parent="." unique_id=2105461356]
+layout_mode = 1
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 250.0
+offset_bottom = 65.0
+theme_override_font_sizes/font_size = 25
+text = "Skamer's Room"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Disconnect" type="Button" parent="." unique_id=1987691448]
+custom_minimum_size = Vector2(230, 45)
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -250.0
+offset_top = 20.0
+offset_right = -20.0
+offset_bottom = 65.0
+grow_horizontal = 0
+theme_override_font_sizes/font_size = 25
+text = "Disconnect"
+
+[node name="LabelPlayers" type="Label" parent="." unique_id=156178998]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -44.0
+offset_top = 80.0
+offset_right = 44.0
+offset_bottom = 115.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 25
+text = "Players"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=131639915]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -20.0
+offset_top = 130.0
+offset_right = 20.0
+offset_bottom = 170.0
+grow_horizontal = 2
+
+[node name="WaitingRoomMS" type="MultiplayerSpawner" parent="." unique_id=169472943]
+_spawnable_scenes = PackedStringArray("uid://ch082iramrlc2")
+spawn_path = NodePath("../VBoxContainer")
+spawn_limit = 6
+script = ExtResource("2_fh6yf")
+
+[connection signal="pressed" from="Disconnect" to="." method="_on_disconnect_pressed"]
+[connection signal="spawned" from="WaitingRoomMS" to="." method="_on_multiplayer_spawner_spawned"]
