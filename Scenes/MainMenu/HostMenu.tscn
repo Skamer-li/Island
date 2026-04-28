@@ -13,7 +13,7 @@ script = ExtResource("1_qrylh")
 
 [node name="Panel" type="Panel" parent="." unique_id=561814009]
 self_modulate = Color(7.471186, 14.362628, 7.323048, 1)
-custom_minimum_size = Vector2(300, 300)
+custom_minimum_size = Vector2(300, 400)
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -38,6 +38,16 @@ offset_top = 50.0
 offset_right = 100.0
 offset_bottom = 127.0
 grow_horizontal = 2
+
+[node name="LabelName" type="Label" parent="Panel/PortEnter" unique_id=73945675]
+layout_mode = 2
+text = "Name"
+
+[node name="TextEditName" type="TextEdit" parent="Panel/PortEnter" unique_id=539044589]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(200, 50)
+layout_mode = 2
+theme_override_font_sizes/font_size = 25
 
 [node name="LabelPort" type="Label" parent="Panel/PortEnter" unique_id=2010898858]
 layout_mode = 2

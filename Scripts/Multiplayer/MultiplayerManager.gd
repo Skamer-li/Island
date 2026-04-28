@@ -7,10 +7,9 @@ signal player_connected(peer_id, player_info)
 signal player_disconnected(peer_id)
 signal server_disconnected
 
-const INVALID_PORT = -1
 const DEFAULT_PORT = 7000
 const DEFAULT_SERVER_IP = "127.0.0.1" # IPv4 localhost
-const MAX_CONNECTIONS = 20
+const MAX_CONNECTIONS = 6
 
 # This will contain player info for every player,
 # with the keys being each player's unique IDs.
@@ -72,7 +71,6 @@ func player_loaded():
 			$/root/Game.start_game()
 			players_loaded = 0
 
-
 # When a peer connects, send them my player info.
 # This allows transfer of all desired data for each player, not only the unique ID.
 func _on_player_connected(id):
@@ -89,7 +87,6 @@ func _register_player(new_player_info):
 func _on_player_disconnected(id):
 	players.erase(id)
 	player_disconnected.emit(id)
-	print(str(id) + " disconnected")
 
 
 func _on_connected_ok():
@@ -99,12 +96,23 @@ func _on_connected_ok():
 
 
 func _on_connected_fail():
-	remove_multiplayer_peer()
+	multiplayer.multiplayer_peer = null
 
 
 func _on_server_disconnected():
-	remove_multiplayer_peer()
+	multiplayer.multiplayer_peer = null
 	players.clear()
 	server_disconnected.emit()
-	print("Server disconnected")
 	
+func set_player_name(name: String) -> bool:
+	if name.is_empty():
+		return false
+	player_info["name"] = name
+	return true
+	
+func parse_port(port_string: String) -> int:
+	var port := port_string.to_int() if port_string.is_valid_int() else DEFAULT_PORT
+	return port if port > 0 else DEFAULT_PORT
+	
+func parse_ip(ip_string: String) -> String:
+	return ip_string if ip_string.is_valid_ip_address() else DEFAULT_SERVER_IP
