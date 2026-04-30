@@ -10,15 +10,17 @@ var game_scene_path := "res://Scenes/Game/Game.tscn"
 
 func _ready() -> void:
 	%StartGame.visible = false
+	MultiplayerManager.player_connected.connect(_on_player_connected)
+	MultiplayerManager.player_disconnected.connect(_on_player_disconnected)
+	
 	if multiplayer.is_server():
-		#spawn host
+		#set room name and spawn host
+		%RoomName.text = MultiplayerManager.player_info["name"] + "'s Room"
 		spawner.spawn({
 			"id": multiplayer.get_unique_id(),
 			"name": MultiplayerManager.player_info["name"]
 		})
-	MultiplayerManager.player_connected.connect(_on_player_connected)
-	MultiplayerManager.player_disconnected.connect(_on_player_disconnected)
-
+	
 func _set_start_game_button_visibility():
 	if MultiplayerManager.players.size() >= MIN_PLAYER_AMOUNT:
 		%StartGame.visible = true

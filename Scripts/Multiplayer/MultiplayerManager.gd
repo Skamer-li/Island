@@ -9,7 +9,7 @@ signal server_disconnected
 
 const DEFAULT_PORT = 7000
 const DEFAULT_SERVER_IP = "127.0.0.1" # IPv4 localhost
-const MAX_CONNECTIONS = 6
+const MAX_CONNECTIONS = 1
 
 # This will contain player info for every player,
 # with the keys being each player's unique IDs.
