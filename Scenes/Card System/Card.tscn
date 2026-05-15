@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://fsefnlagnfo8"]
 
-[ext_resource type="Script" uid="uid://bkpsj24nrokq1" path="res://Scripts/Card System/Card.gd" id="1_njh3d"]
+[ext_resource type="Script" uid="uid://bkpsj24nrokq1" path="res://Scripts/Card System/CardTypes/Card.gd" id="1_njh3d"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_h8wm0"]
 

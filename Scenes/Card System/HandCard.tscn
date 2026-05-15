@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://b8v4xmif8jlnx"]
+
+[ext_resource type="Script" uid="uid://cojg8imdn1a56" path="res://Scripts/Card System/CardTypes/HandCard.gd" id="1_q5hjt"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_h8wm0"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_3m7nw"]
+
+[node name="Card" type="Button" unique_id=915903165]
+custom_minimum_size = Vector2(200, 280)
+anchors_preset = -1
+anchor_right = 0.098000005
+anchor_bottom = 0.24700001
+offset_right = 11.839996
+offset_bottom = 13.23999
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
+size_flags_horizontal = 4
+theme_override_styles/normal = SubResource("StyleBoxEmpty_h8wm0")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_3m7nw")
+script = ExtResource("1_q5hjt")
+metadata/_edit_use_anchors_ = true
+
+[node name="Shadow" type="TextureRect" parent="." unique_id=315897526]
+modulate = Color(0.017732391, 0.017732391, 0.01773239, 0.34901962)
+layout_mode = 0
+offset_top = 20.0
+offset_right = 200.0
+offset_bottom = 300.0
+expand_mode = 3
+
+[node name="Texture" type="TextureRect" parent="." unique_id=174944134]
+layout_mode = 0
+offset_right = 200.0
+offset_bottom = 280.0
+expand_mode = 3
+
+[connection signal="button_down" from="." to="." method="_on_button_down"]
+[connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="." to="." method="_on_mouse_exited"]

@@ -1,6 +1,26 @@
 [gd_scene format=3 uid="uid://l558kplejgik"]
 
 [ext_resource type="PackedScene" uid="uid://bhya34cfsciv2" path="res://Scenes/Card System/CardManager.tscn" id="1_jkefl"]
+[ext_resource type="Script" uid="uid://uo6yfxo7dok1" path="res://Scripts/Card System/ResourceScripts/CardSpread.gd" id="2_0obmi"]
+
+[sub_resource type="Curve" id="Curve_u4je2"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.5019608, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="Curve" id="Curve_p11wj"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Curve" id="Curve_qhxpd"]
+_data = [Vector2(0, 1), 0.0, -1.0, 0, 1, Vector2(1, 0), -1.0, 0.0, 1, 0]
+point_count = 2
+
+[sub_resource type="Resource" id="Resource_si3up"]
+script = ExtResource("2_0obmi")
+card_length_spread = SubResource("Curve_p11wj")
+card_height_spread = SubResource("Curve_u4je2")
+card_rotation_spread = SubResource("Curve_qhxpd")
+metadata/_custom_type_script = "uid://uo6yfxo7dok1"
 
 [node name="Node2D" type="Node2D" unique_id=1702593537]
 
@@ -9,4 +29,5 @@ offset_left = 206.0
 offset_top = 329.0
 offset_right = 206.0
 offset_bottom = 329.0
+card_spread = SubResource("Resource_si3up")
 path_to_resources = "res://Resources/Test Cards/"

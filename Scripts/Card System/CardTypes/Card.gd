@@ -9,6 +9,7 @@ const UNSELECTED_CARD_Z = 0
 const FOCUS_TWEEN_TIME = 0.2
 const MOVE_TWEEN_TIME = 0.03
 const ROTATION_TWEEN_TIME = 0.05
+
 # Spring
 const SPRING = 175.0
 const DAMP = 10.0
@@ -33,8 +34,11 @@ var last_pos : Vector2
 var effect : Effect
 
 func _ready() -> void:
-	# Code expects Hand to be a parent of the cards, if you want to change it, notify me (@UglRar)
+	# Code expects Card Manager to be a parent of the cards, if you want to change it, notify me (@UglRar)
+	
 	assert(get_parent() is CardManager, "Cards can only be children of a hand node")
+	assert(info)
+	
 	card_manager = get_parent()
 	self.scale = NORMAL_SIZE
 	info.texture.get_class()
@@ -42,9 +46,8 @@ func _ready() -> void:
 	shadow.texture = info.texture
 	position = Vector2.ZERO
 
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	_handle_shadow()
-	_follow_mouse(delta)
 	
 
 func _handle_shadow() -> void:
@@ -74,16 +77,9 @@ func _on_mouse_exited() -> void:
 	_decrease_size()
 	z_index = UNSELECTED_CARD_Z
 
-func _follow_mouse(delta: float) -> void:
-	if not button_pressed: 
-		card_manager.set_card_back_in_hand(self)
-		return
-	var mouse_pos : Vector2 = card_manager.get_local_mouse_position() - grab_offset
-	card_manager.adjust_card_index(self)
-	move(mouse_pos)
-	_moving_rotate(delta)
 
-func _moving_rotate(delta : float) -> void:
+
+func _rotation_from_movement(delta : float) -> void:
 	velocity = (position - last_pos) / delta
 	last_pos = position
 	spring_velocity += velocity.normalized().x * VELOCITY_MULTIPLIER
