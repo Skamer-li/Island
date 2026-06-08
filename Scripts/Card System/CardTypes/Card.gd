@@ -9,14 +9,7 @@ const UNSELECTED_CARD_Z = 0
 const FOCUS_TWEEN_TIME = 0.2
 const MOVE_TWEEN_TIME = 0.03
 const ROTATION_TWEEN_TIME = 0.05
-
-# Spring
-const SPRING = 175.0
-const DAMP = 10.0
-const VELOCITY_MULTIPLIER = 2.0
-
-var displacement : float = 0.0
-var spring_velocity : float = 0.0
+const DISSOLVE_TWEEN_TIME = 0.2
 
 @export var info : CardInfo
 
@@ -25,17 +18,15 @@ var spring_velocity : float = 0.0
 
 var card_manager : CardManager
 
-var grab_offset : Vector2
 var tween_pos : Tween
 var tween_rot : Tween
 var tween_focus : Tween
-var velocity : Vector2
-var last_pos : Vector2
+var tween_dissolve : Tween
+
 var effect : Effect
 
 func _ready() -> void:
-	# Code expects Card Manager to be a parent of the cards, if you want to change it, notify me (@UglRar)
-	
+	# Code expects Card Manager to be a parent of the cards, if you want to change it, notify me (@UglRar)	
 	assert(get_parent() is CardManager, "Cards can only be children of a hand node")
 	assert(info)
 	
@@ -47,8 +38,7 @@ func _ready() -> void:
 	position = Vector2.ZERO
 
 func _process(_delta: float) -> void:
-	_handle_shadow()
-	
+	_handle_shadow()	
 
 func _handle_shadow() -> void:
 	var center : Vector2 = get_viewport_rect().size / 2.0
@@ -77,18 +67,21 @@ func _on_mouse_exited() -> void:
 	_decrease_size()
 	z_index = UNSELECTED_CARD_Z
 
+func _update_dissolve(value : float) -> void:
+	material.set_shader_parameter("dissolve_value",value)
 
-
-func _rotation_from_movement(delta : float) -> void:
-	velocity = (position - last_pos) / delta
-	last_pos = position
-	spring_velocity += velocity.normalized().x * VELOCITY_MULTIPLIER
+func _dissolve() -> void:
+	if tween_dissolve:
+		tween_dissolve.kill()
 	
-	var force = -SPRING * displacement - DAMP * spring_velocity
-	spring_velocity += force * delta
-	displacement += spring_velocity * delta
-	rotate(rad_to_deg(displacement))
+	tween_dissolve = create_tween()
+	tween_dissolve.tween_method(_update_dissolve, 1.0, 0.0, DISSOLVE_TWEEN_TIME)
 
+func discard() -> void:
+	_dissolve()
+	await tween_dissolve.finished
+	self.queue_free()
+		
 func move(pos : Vector2) -> void:
 	if tween_pos and not tween_pos.is_running():
 		tween_pos.kill()
@@ -100,6 +93,3 @@ func rotate(angle : float) -> void:
 		tween_rot.kill()
 	tween_rot = create_tween().set_ease(Tween.EASE_IN_OUT).set_trans(Tween.TRANS_CUBIC)
 	tween_rot.tween_property(self, "rotation_degrees", angle, ROTATION_TWEEN_TIME)
-
-func _on_button_down() -> void:
-	grab_offset = card_manager.get_local_mouse_position() - position

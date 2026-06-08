@@ -26,6 +26,7 @@ func draw_n_cards(amount : int) -> void:
 	assert(!card_types.is_empty(),"There are no card resources loaded. Card cannot be drawn without them")
 	for _x in amount:
 		var card : Card = card_scene.instantiate()
+		card.set_script(HandCard)
 		card.info = card_types.pick_random()
 		add_child(card)
 #Balls
@@ -33,11 +34,11 @@ func adjust_card_index(card: Card) -> void:
 	if get_child_count() > 1:
 		var current_index = card.get_index()
 		var card_position = card.position
-		if get_child(current_index + 1):
+		if (current_index + 1) < get_child_count():
 			var next_card = get_child(current_index + 1)
 			if next_card.position.x < card_position.x:
 				change_card_index(card, current_index + 1)
-		if get_child(current_index - 1) && current_index - 1 != -1:
+		if current_index - 1 != -1:
 			var previous_card = get_child(current_index - 1)
 			if previous_card.position.x > card_position.x:
 				change_card_index(card, current_index - 1)
