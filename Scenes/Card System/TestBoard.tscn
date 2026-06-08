@@ -1,8 +1,29 @@
 [gd_scene format=3 uid="uid://l558kplejgik"]
 
 [ext_resource type="PackedScene" uid="uid://bhya34cfsciv2" path="res://Scenes/Card System/CardManager.tscn" id="1_jkefl"]
-[ext_resource type="Script" uid="uid://uo6yfxo7dok1" path="res://Scripts/Card System/ResourceScripts/CardSpread.gd" id="2_0obmi"]
+[ext_resource type="Script" uid="uid://uo6yfxo7dok1" path="res://Scripts/CardSystem/ResourceScripts/CardSpread.gd" id="2_0obmi"]
+[ext_resource type="Script" uid="uid://d1jyhb1nj33rk" path="res://Scripts/CardSystem/CardManagerTypes/StaticCardManager.gd" id="2_p11wj"]
 [ext_resource type="Script" uid="uid://xotwfils35m3" path="res://button.gd" id="3_u4je2"]
+[ext_resource type="Script" uid="uid://du7pbn3vdp0db" path="res://Scripts/CardSystem/CardManagerTypes/MoveableCardManager.gd" id="4_qhxpd"]
+
+[sub_resource type="Curve" id="Curve_si3up"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0]
+point_count = 1
+
+[sub_resource type="Curve" id="Curve_681m7"]
+_data = [Vector2(0, 0), 0.0, 1.0, 0, 1, Vector2(1, 1), 1.0, 0.0, 1, 0]
+point_count = 2
+
+[sub_resource type="Curve" id="Curve_yr8uo"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0]
+point_count = 1
+
+[sub_resource type="Resource" id="Resource_fro37"]
+script = ExtResource("2_0obmi")
+card_length_spread = SubResource("Curve_681m7")
+card_height_spread = SubResource("Curve_si3up")
+card_rotation_spread = SubResource("Curve_yr8uo")
+metadata/_custom_type_script = "uid://uo6yfxo7dok1"
 
 [sub_resource type="Curve" id="Curve_u4je2"]
 _data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.5019608, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
@@ -26,11 +47,22 @@ metadata/_custom_type_script = "uid://uo6yfxo7dok1"
 
 [node name="Node2D" type="Node2D" unique_id=1702593537]
 
-[node name="CardManager" parent="." unique_id=1956168402 instance=ExtResource("1_jkefl")]
+[node name="Chars" parent="." unique_id=325760053 instance=ExtResource("1_jkefl")]
+offset_left = 63.0
+offset_top = 168.0
+offset_right = 63.0
+offset_bottom = 168.0
+script = ExtResource("2_p11wj")
+card_spread = SubResource("Resource_fro37")
+path_to_resources = "res://Resources/Test Cards/"
+max_width = 875.0
+
+[node name="Hand" parent="." unique_id=1956168402 instance=ExtResource("1_jkefl")]
 offset_left = 206.0
-offset_top = 329.0
+offset_top = 498.0
 offset_right = 206.0
-offset_bottom = 329.0
+offset_bottom = 498.0
+script = ExtResource("4_qhxpd")
 card_spread = SubResource("Resource_si3up")
 path_to_resources = "res://Resources/Test Cards/"
 

@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://fsefnlagnfo8"]
 
 [ext_resource type="Shader" uid="uid://dapxvl76jg8g4" path="res://Shaders/Dissolve.gdshader" id="1_7keyk"]
-[ext_resource type="Script" uid="uid://bkpsj24nrokq1" path="res://Scripts/Card System/CardTypes/Card.gd" id="1_njh3d"]
+[ext_resource type="Script" uid="uid://bkpsj24nrokq1" path="res://Scripts/CardSystem/CardTypes/Card.gd" id="1_njh3d"]
 [ext_resource type="Texture2D" uid="uid://d1l4s0p3m3y4j" path="res://Resources/Noise.tres" id="2_h2m8j"]
 [ext_resource type="Resource" uid="uid://c6i5uqacjc6lw" path="res://Resources/Test Cards/Test1.tres" id="4_se1ha"]
 

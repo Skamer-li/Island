@@ -38,7 +38,8 @@ func _ready() -> void:
 	position = Vector2.ZERO
 
 func _process(_delta: float) -> void:
-	_handle_shadow()	
+	_handle_shadow()
+	card_manager.set_card_back_in_hand(self)	
 
 func _handle_shadow() -> void:
 	var center : Vector2 = get_viewport_rect().size / 2.0

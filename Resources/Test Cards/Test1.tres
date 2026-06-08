@@ -1,9 +1,10 @@
 [gd_resource type="Resource" script_class="CardInfo" format=3 uid="uid://c6i5uqacjc6lw"]
 
-[ext_resource type="Script" uid="uid://duay6lrejvn08" path="res://Scripts/Card System/ResourceScripts/CardInfo.gd" id="1_11xvq"]
+[ext_resource type="Script" uid="uid://duay6lrejvn08" path="res://Scripts/CardSystem/ResourceScripts/CardInfo.gd" id="1_11xvq"]
 [ext_resource type="Texture2D" uid="uid://dchvkoprv1jaa" path="res://Sprites/Characters/AHAB.png" id="2_11xvq"]
 
 [resource]
 script = ExtResource("1_11xvq")
+name = "Ahab"
 texture = ExtResource("2_11xvq")
 SomeStat = 4

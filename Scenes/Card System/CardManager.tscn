@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bhya34cfsciv2"]
 
-[ext_resource type="Script" uid="uid://cwigb5fj3a24x" path="res://Scripts/Card System/CardManager.gd" id="1_rrt0o"]
+[ext_resource type="Script" uid="uid://cwigb5fj3a24x" path="res://Scripts/CardSystem/CardManagerTypes/CardManager.gd" id="1_rrt0o"]
 [ext_resource type="PackedScene" uid="uid://fsefnlagnfo8" path="res://Scenes/Card System/Card.tscn" id="2_ougj6"]
 
 [node name="CardManager" type="Control" unique_id=1956168402]
