@@ -2,6 +2,11 @@
 
 [ext_resource type="Script" uid="uid://c05r1c2srejsp" path="res://Scripts/MainMenu/WaitingRoom/WaitingRoomClient.gd" id="1_kbpeq"]
 
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_kbpeq"]
+properties/0/path = NodePath("Panel/Name:text")
+properties/0/spawn = true
+properties/0/replication_mode = 1
+
 [node name="WaitingRoomClient" type="Control" unique_id=1432449350]
 custom_minimum_size = Vector2(250, 50)
 layout_mode = 3
@@ -40,3 +45,6 @@ theme_override_font_sizes/font_size = 25
 text = "Djeb"
 visible_characters = 12
 visible_ratio = 3.0
+
+[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=564364920]
+replication_config = SubResource("SceneReplicationConfig_kbpeq")

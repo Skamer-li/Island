@@ -11,7 +11,7 @@ func _on_confirm_pressed() -> void:
 	var ip_string: String = %TextEditIP.text
 	var port_string: String = %TextEditPort.text
 	
-	if !MultiplayerManager.set_player_name(name_string):
+	if !MultiplayerManager.set_player_info(name_string):
 		return 
 	
 	var ip_to_send: String = MultiplayerManager.parse_ip(ip_string)

@@ -24,22 +24,6 @@ func deserialize(type: String, json_string: String) -> Object:
 	if _serializers.has(type):
 		return _deserializers[type].call(json_string)
 	return null
-	
-func _serialize_player_info(object: PlayerInfo) -> String:
-	var dict = {
-		player_name = object.get_player_name(),
-		player_id = object.get_player_id()
-	}
-	return JSON.stringify(dict)
-	
-func _deserialize_player_info(json_string: String) -> PlayerInfo:
-	var parsed_dict = _parse_json_string(json_string)
-	if parsed_dict == {}:
-		return null
-		
-	var player_name = parsed_dict.player_name
-	var player_id = parsed_dict.player_id
-	return PlayerInfo.new(player_name, player_id)
 
 func _parse_json_string(json_string: String) -> Dictionary:
 	var json = JSON.new()
@@ -47,4 +31,15 @@ func _parse_json_string(json_string: String) -> Dictionary:
 	if error != OK:
 		return {}
 	return json.data as Dictionary
+
+func _serialize_player_info(object: PlayerInfo) -> String:
+	var dict = {
+		player_name = object.get_player_name()
+	}
+	return JSON.stringify(dict)
 	
+func _deserialize_player_info(json_string: String) -> PlayerInfo:
+	var parsed_dict = _parse_json_string(json_string)
+	if parsed_dict == {}:
+		return null
+	return PlayerInfo.new(parsed_dict.player_name)

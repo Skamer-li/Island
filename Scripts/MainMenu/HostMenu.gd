@@ -9,7 +9,7 @@ func _on_confirm_pressed() -> void:
 	var name_string: String = %TextEditName.text
 	var port_string : String = %PortTextEdit.text
 	
-	if !MultiplayerManager.set_player_name(name_string):
+	if !MultiplayerManager.set_player_info(name_string):
 		return 
 		
 	var port_to_send: int = MultiplayerManager.parse_port(port_string)
