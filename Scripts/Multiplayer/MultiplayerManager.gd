@@ -104,10 +104,10 @@ func _on_server_disconnected():
 	players.clear()
 	server_disconnected.emit()
 	
-func set_player_name(name: String) -> bool:
-	if name.is_empty():
+func set_player_name(player_name: String) -> bool:
+	if player_name.is_empty():
 		return false
-	player_info["name"] = name
+	player_info["name"] = player_name
 	return true
 	
 func parse_port(port_string: String) -> int:
