@@ -58,7 +58,6 @@ func player_loaded():
 
 # Players exchange their information with new player
 func _on_player_connected(id):
-	print("GG")
 	var serialized_player_info = Serializer.serialize(player_info)
 	_register_player.rpc_id(id, serialized_player_info)
 
