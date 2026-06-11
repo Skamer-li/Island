@@ -1,23 +1,17 @@
 [gd_scene format=3 uid="uid://beo1rtkwwydmq"]
 
-[ext_resource type="Script" uid="uid://he5q2ctw0jp2" path="res://Scripts/MainMenu/WaitingRoom.gd" id="1_gq21a"]
-[ext_resource type="Script" uid="uid://cluemeissq3hn" path="res://Scripts/MainMenu/WaitingRoomMs.gd" id="2_fh6yf"]
-
 [sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_fh6yf"]
 properties/0/path = NodePath("RoomName:text")
 properties/0/spawn = true
 properties/0/replication_mode = 1
 
-[node name="WaitingRoom" type="Control" unique_id=431219555 node_paths=PackedStringArray("spawner", "spawn_path")]
+[node name="WaitingRoom" type="Control" unique_id=431219555]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-script = ExtResource("1_gq21a")
-spawner = NodePath("WaitingRoomMS")
-spawn_path = NodePath("VBoxContainer")
 
 [node name="Panel" type="Panel" parent="." unique_id=563388732]
 layout_mode = 1
@@ -100,7 +94,6 @@ text = "Start Game"
 _spawnable_scenes = PackedStringArray("uid://ch082iramrlc2")
 spawn_path = NodePath("../VBoxContainer")
 spawn_limit = 6
-script = ExtResource("2_fh6yf")
 
 [node name="NameSync" type="MultiplayerSynchronizer" parent="." unique_id=132641610]
 replication_config = SubResource("SceneReplicationConfig_fh6yf")

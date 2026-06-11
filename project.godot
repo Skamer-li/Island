@@ -18,6 +18,7 @@ config/icon="res://Sprites/icon.svg"
 [autoload]
 
 MultiplayerManager="*uid://b3lr7ko45gmny"
+Serializer="*uid://b72gp7ar6wkd5"
 
 [editor]
 

@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://ch082iramrlc2"]
 
-[ext_resource type="Script" uid="uid://y6ulshi5edc8" path="res://Scripts/MainMenu/WaitingRoomClient.gd" id="1_kbpeq"]
+[ext_resource type="Script" uid="uid://c05r1c2srejsp" path="res://Scripts/MainMenu/WaitingRoom/WaitingRoomClient.gd" id="1_kbpeq"]
 
 [node name="WaitingRoomClient" type="Control" unique_id=1432449350]
 custom_minimum_size = Vector2(250, 50)

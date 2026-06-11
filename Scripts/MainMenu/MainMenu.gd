@@ -10,3 +10,6 @@ func _on_host_pressed() -> void:
 func _on_join_pressed() -> void:
 	var join_menu = join_menu_scene.instantiate()
 	add_child(join_menu)
+
+func _on_exit_pressed() -> void:
+	get_tree().quit()
