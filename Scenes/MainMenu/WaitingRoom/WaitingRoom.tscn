@@ -32,7 +32,7 @@ offset_top = 20.0
 offset_right = 250.0
 offset_bottom = 65.0
 theme_override_font_sizes/font_size = 25
-text = "Skamer's Room"
+text = "Connection..."
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -101,3 +101,5 @@ replication_config = SubResource("SceneReplicationConfig_rdm6d")
 _spawnable_scenes = PackedStringArray("uid://ch082iramrlc2")
 spawn_path = NodePath("../PlayerContainer")
 spawn_limit = 6
+
+[connection signal="pressed" from="Disconnect" to="." method="_on_disconnect_pressed"]

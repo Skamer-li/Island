@@ -1,13 +1,13 @@
 [gd_scene format=3 uid="uid://ch082iramrlc2"]
 
-[ext_resource type="Script" uid="uid://c05r1c2srejsp" path="res://Scripts/MainMenu/WaitingRoom/WaitingRoomClient.gd" id="1_kbpeq"]
+[ext_resource type="Script" uid="uid://c05r1c2srejsp" path="res://Scripts/MainMenu/WaitingRoom/WaitingRoomPlayer.gd" id="1_lke6f"]
 
 [sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_kbpeq"]
 properties/0/path = NodePath("Panel/Name:text")
 properties/0/spawn = true
 properties/0/replication_mode = 1
 
-[node name="WaitingRoomClient" type="Control" unique_id=1432449350]
+[node name="WaitingRoomPlayer" type="Control" unique_id=1432449350]
 custom_minimum_size = Vector2(250, 50)
 layout_mode = 3
 anchors_preset = 15
@@ -15,7 +15,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-script = ExtResource("1_kbpeq")
+script = ExtResource("1_lke6f")
 
 [node name="Panel" type="Panel" parent="." unique_id=1382735084]
 modulate = Color(7.382482, 11.571875, 13.823673, 1)

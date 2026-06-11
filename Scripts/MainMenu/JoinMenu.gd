@@ -1,6 +1,6 @@
 extends Control
 
-var waiting_room_scene_path := "res://Scenes/MainMenu/WaitingRoom.tscn"
+var _waiting_room_scene_path := "res://Scenes/MainMenu/WaitingRoom/WaitingRoom.tscn"
 
 func _ready() -> void:
 	%TextEditIP.placeholder_text = "default: " + str(MultiplayerManager.DEFAULT_SERVER_IP)
@@ -18,7 +18,7 @@ func _on_confirm_pressed() -> void:
 	var port_to_send: int = MultiplayerManager.parse_port(port_string)
 		
 	MultiplayerManager.join_game(ip_to_send, port_to_send)
-	get_tree().change_scene_to_file(waiting_room_scene_path)
+	get_tree().change_scene_to_file(_waiting_room_scene_path)
 
 func _on_cancel_pressed() -> void:
 	queue_free()

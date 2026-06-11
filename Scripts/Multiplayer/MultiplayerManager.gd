@@ -1,17 +1,17 @@
 extends Node
 
-signal player_connected(player_info)
+signal player_connected(peer_id, player_info)
 signal player_disconnected(peer_id)
 signal server_disconnected
 
 const DEFAULT_PORT = 7000
 const DEFAULT_SERVER_IP = "127.0.0.1" # IPv4 localhost
-const MAX_CONNECTIONS = 10
+const MAX_CONNECTIONS = 5
 const MIN_PLAYERS_TO_START = 4
 
 var players: Dictionary[int, PlayerInfo]
 
-var player_info
+var player_info: PlayerInfo
 
 var players_loaded = 0
 
@@ -37,7 +37,7 @@ func create_game(port: int):
 	multiplayer.multiplayer_peer = peer
 
 	players[1] = player_info
-	player_connected.emit(player_info)
+	player_connected.emit(1, player_info)
 
 func remove_multiplayer_peer():
 	multiplayer.multiplayer_peer = OfflineMultiplayerPeer.new()
@@ -58,6 +58,7 @@ func player_loaded():
 
 # Players exchange their information with new player
 func _on_player_connected(id):
+	print("GG")
 	var serialized_player_info = Serializer.serialize(player_info)
 	_register_player.rpc_id(id, serialized_player_info)
 
@@ -66,7 +67,7 @@ func _register_player(serialized_player_info: String):
 	var info := Serializer.deserialize("PlayerInfo", serialized_player_info) as PlayerInfo
 	var player_id := multiplayer.get_remote_sender_id()
 	players[player_id] = info
-	player_connected.emit(info)
+	player_connected.emit(player_id, info)
 
 func _on_player_disconnected(id):
 	players.erase(id)
@@ -75,7 +76,7 @@ func _on_player_disconnected(id):
 func _on_connected_ok():
 	var peer_id = multiplayer.get_unique_id()
 	players[peer_id] = player_info
-	player_connected.emit(player_info)
+	player_connected.emit(peer_id, player_info)
 
 func _on_connected_fail():
 	multiplayer.multiplayer_peer = null
