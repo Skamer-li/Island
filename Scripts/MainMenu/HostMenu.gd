@@ -1,6 +1,6 @@
 extends Control
 
-var WAITING_ROOM_SCENE_PATH := "res://Scenes/MainMenu/WaitingRoom/WaitingRoom.tscn"
+const WAITING_ROOM_SCENE_PATH := "res://Scenes/MainMenu/WaitingRoom/WaitingRoom.tscn"
 
 func _ready() -> void:
 	%PortTextEdit.placeholder_text = "default: " + str(MultiplayerManager.DEFAULT_PORT)

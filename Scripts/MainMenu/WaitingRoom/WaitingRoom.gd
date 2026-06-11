@@ -1,6 +1,6 @@
 extends Control
 
-var MAIN_MENU_SCENE_PATH := "res://Scenes/MainMenu/MainMenu.tscn"
+const MAIN_MENU_SCENE_PATH := "res://Scenes/MainMenu/MainMenu.tscn"
 var _player_node = preload("res://Scenes/MainMenu/WaitingRoom/WaitingRoomPlayer.tscn")
 
 var _player_nodes: Dictionary[int, Node] = {}
