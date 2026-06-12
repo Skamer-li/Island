@@ -2,9 +2,9 @@
 
 [ext_resource type="PackedScene" uid="uid://bhya34cfsciv2" path="res://Scenes/Card System/CardManager.tscn" id="1_jkefl"]
 [ext_resource type="Script" uid="uid://uo6yfxo7dok1" path="res://Scripts/CardSystem/ResourceScripts/CardSpread.gd" id="2_0obmi"]
-[ext_resource type="Script" uid="uid://d1jyhb1nj33rk" path="res://Scripts/CardSystem/CardManagerTypes/StaticCardManager.gd" id="2_p11wj"]
+[ext_resource type="Script" uid="uid://bkpsj24nrokq1" path="res://Scripts/CardSystem/Card.gd" id="3_qhxpd"]
 [ext_resource type="Script" uid="uid://xotwfils35m3" path="res://button.gd" id="3_u4je2"]
-[ext_resource type="Script" uid="uid://du7pbn3vdp0db" path="res://Scripts/CardSystem/CardManagerTypes/MoveableCardManager.gd" id="4_qhxpd"]
+[ext_resource type="Script" uid="uid://cojg8imdn1a56" path="res://Scripts/CardSystem/CardTypes/HandCard.gd" id="4_si3up"]
 
 [sub_resource type="Curve" id="Curve_si3up"]
 _data = [Vector2(0, 1), 0.0, 0.0, 0, 0]
@@ -52,9 +52,9 @@ offset_left = 63.0
 offset_top = 168.0
 offset_right = 63.0
 offset_bottom = 168.0
-script = ExtResource("2_p11wj")
 card_spread = SubResource("Resource_fro37")
 path_to_resources = "res://Resources/Test Cards/"
+_card_script = ExtResource("3_qhxpd")
 max_width = 875.0
 
 [node name="Hand" parent="." unique_id=1956168402 instance=ExtResource("1_jkefl")]
@@ -62,9 +62,9 @@ offset_left = 206.0
 offset_top = 498.0
 offset_right = 206.0
 offset_bottom = 498.0
-script = ExtResource("4_qhxpd")
 card_spread = SubResource("Resource_si3up")
 path_to_resources = "res://Resources/Test Cards/"
+_card_script = ExtResource("4_si3up")
 
 [node name="Button" type="Button" parent="." unique_id=1794927535]
 offset_right = 223.0

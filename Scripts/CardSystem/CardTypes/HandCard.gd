@@ -24,16 +24,16 @@ func _rotation_from_movement(delta : float) -> void:
 	rotate(rad_to_deg(displacement))
 
 func _follow_mouse(delta: float) -> void:
-	if not button_pressed: 
-		card_manager.set_card_back_in_hand(self)
+	if not button_pressed:
+		set_pos_back.emit(self) 
 		return
-	var mouse_pos : Vector2 = card_manager.get_local_mouse_position() - grab_offset
-	card_manager.adjust_card_index(self)
+	var mouse_pos : Vector2 = get_global_mouse_position() - grab_offset
+	adjust_index_on_pos.emit(self)
 	move(mouse_pos)
 	_rotation_from_movement(delta)
 
 func _on_button_down() -> void:
-	grab_offset = card_manager.get_local_mouse_position() - position
+	grab_offset = get_global_mouse_position() - position
 
 func _process(delta: float) -> void:
 	_handle_shadow()

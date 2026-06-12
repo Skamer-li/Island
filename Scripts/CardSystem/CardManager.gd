@@ -5,47 +5,33 @@ class_name CardManager
 @export var card_spread : CardSpread
 @export_category("Type of Cards")
 @export var path_to_resources: String
+@export var _card_script : Script
 @onready var _card_scene : PackedScene = load("res://Scenes/Card System/Card.tscn")
 @export_category("CardManager Size")
 @export var max_width := 500.0
 @export var top_height := -75.0
 @export var max_rotation := -15.0 
 
-var _card_types : Array[CardInfo] 
-var _card_script : Script
-
-func _is_card_types_empty() -> bool:
-	return _card_types.is_empty() 
-
-func get_card_type(key: String) -> CardInfo:
-	return _card_types[key.to_int()]
-	
-func _add_card_type(card_type: CardInfo) -> void:
-	_card_types.append(card_type)
-
-func _pop_card_type(key: String) -> CardInfo:
-	return _card_types.pop_at(key.to_int())
-
-func _set_card_script():
-	_card_script = Card
+var _card_types : Dictionary[String, CardInfo]
 
 func _load_resouces() -> void:
 	for file_name in DirAccess.get_files_at(path_to_resources):
-		_add_card_type(ResourceLoader.load(path_to_resources + file_name))
+		_card_types[file_name] = ResourceLoader.load(path_to_resources + file_name)
 
 func _ready() -> void:
 	_load_resouces()
-	_set_card_script()
-	assert(!_is_card_types_empty(),"There are no card resources loaded. Card cannot be drawn without them")
+	assert(!_card_types.is_empty(),"There are no card resources loaded. Card cannot be drawn without them")
 
-func spawn_card(card_info : CardInfo) -> void:
+func spawn_card(card_info_key : String) -> void:
 	var card = _card_scene.instantiate()
 	card.set_script(_card_script)
-	card.info = card_info
+	card.info = _card_types[card_info_key]
+	card.set_pos_back.connect(set_card_back_in_hand)
+	card.adjust_index_on_pos.connect(adjust_card_index)
 	add_child(card)
-
-func change_card_index(card : Card, new_index : int) -> void:
-	move_child(card,new_index)
+	
+# func remove_card() -> void:
+# 	pass
 
 func swap_card_indices(card1 : Card, card2: Card) -> void:
 	var i1 = card1.get_index()
@@ -64,13 +50,13 @@ func adjust_card_index(card: Card) -> void:
 			var next_card = get_child(current_index + 1)
 			
 			if next_card.position.x < card_position.x:
-				change_card_index(card, current_index + 1)
+				move_child(card, current_index + 1)
 				
 		if current_index - 1 != -1:
 			var previous_card = get_child(current_index - 1)
 		
 			if previous_card.position.x > card_position.x:
-				change_card_index(card, current_index - 1)
+				move_child(card, current_index - 1)
 		
 func _rotation_spread(hand_ratio : float, card : Card) -> void:
 	var card_angle = card_spread.card_rotation_spread.sample(hand_ratio)

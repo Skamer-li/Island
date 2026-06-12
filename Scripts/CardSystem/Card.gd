@@ -16,8 +16,6 @@ const DISSOLVE_TWEEN_TIME = 0.2
 @onready var texture : TextureRect = $Texture
 @onready var shadow : TextureRect = $Shadow
 
-var card_manager : CardManager
-
 var tween_pos : Tween
 var tween_rot : Tween
 var tween_focus : Tween
@@ -25,12 +23,14 @@ var tween_dissolve : Tween
 
 var effect : Effect
 
+signal set_pos_back(Card)
+signal adjust_index_on_pos(Card)
+
 func _ready() -> void:
 	# Code expects Card Manager to be a parent of the cards, if you want to change it, notify me (@UglRar)	
 	assert(get_parent() is CardManager, "Cards can only be children of a hand node")
 	assert(info)
 	
-	card_manager = get_parent()
 	self.scale = NORMAL_SIZE
 	info.texture.get_class()
 	texture.texture = info.texture
@@ -39,7 +39,7 @@ func _ready() -> void:
 
 func _process(_delta: float) -> void:
 	_handle_shadow()
-	card_manager.set_card_back_in_hand(self)	
+	set_pos_back.emit(self)
 
 func _handle_shadow() -> void:
 	var center : Vector2 = get_viewport_rect().size / 2.0
