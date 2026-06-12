@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://bhya34cfsciv2"]
+
+[ext_resource type="Script" uid="uid://cwigb5fj3a24x" path="res://Scripts/CardSystem/CardManager.gd" id="1_rrt0o"]
+[ext_resource type="PackedScene" uid="uid://fsefnlagnfo8" path="res://Scenes/Card System/Card.tscn" id="2_ougj6"]
+
+[node name="CardManager" type="Control" unique_id=1956168402]
+layout_mode = 3
+anchors_preset = 0
+size_flags_vertical = 4
+script = ExtResource("1_rrt0o")
+path_to_resources = "res://Resources/Test Cards"
+card_scene = ExtResource("2_ougj6")
