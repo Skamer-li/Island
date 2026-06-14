@@ -3,7 +3,7 @@
 [ext_resource type="Shader" uid="uid://dapxvl76jg8g4" path="res://Shaders/Dissolve.gdshader" id="1_7keyk"]
 [ext_resource type="Script" uid="uid://bkpsj24nrokq1" path="res://CardSystem/Scripts/Card.gd" id="1_njh3d"]
 [ext_resource type="Texture2D" uid="uid://d1l4s0p3m3y4j" path="res://Sprites/Noise.tres" id="2_h2m8j"]
-[ext_resource type="Resource" uid="uid://c6i5uqacjc6lw" path="res://CardSystem/Resources/Test1.tres" id="4_se1ha"]
+[ext_resource type="Resource" uid="uid://swj0x86q4841" path="res://CardSystem/Resources/Ahab.tres" id="4_pr7nc"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_868uk"]
 resource_local_to_scene = true
@@ -36,7 +36,7 @@ size_flags_horizontal = 4
 theme_override_styles/normal = SubResource("StyleBoxEmpty_h8wm0")
 theme_override_styles/pressed = SubResource("StyleBoxEmpty_3m7nw")
 script = ExtResource("1_njh3d")
-info = ExtResource("4_se1ha")
+info = ExtResource("4_pr7nc")
 metadata/_edit_use_anchors_ = true
 
 [node name="Shadow" type="TextureRect" parent="." unique_id=315897526]
