@@ -35,3 +35,7 @@ func _show_start_button(_player_id: int, _player_info: PlayerInfo) -> void:
 func _on_disconnect_pressed() -> void:
 	MultiplayerManager.remove_multiplayer_peer()
 	get_tree().change_scene_to_file(MAIN_MENU_SCENE_PATH)
+
+
+func _on_start_game_pressed() -> void:
+	MultiplayerManager.load_game.rpc("res://Game/Scenes/Game.tscn")
