@@ -1,0 +1,105 @@
+[gd_scene format=3 uid="uid://beo1rtkwwydmq"]
+
+[ext_resource type="Script" uid="uid://b2m1c5k5d8mgo" path="res://MainMenu/WaitingRoom/Scripts/WaitingRoom.gd" id="1_gq21a"]
+
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_rdm6d"]
+properties/0/path = NodePath("RoomName:text")
+properties/0/spawn = true
+properties/0/replication_mode = 1
+
+[node name="WaitingRoom" type="Control" unique_id=431219555]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_gq21a")
+
+[node name="Panel" type="Panel" parent="." unique_id=563388732]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="RoomName" type="Label" parent="." unique_id=2105461356]
+unique_name_in_owner = true
+layout_mode = 1
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 250.0
+offset_bottom = 65.0
+theme_override_font_sizes/font_size = 25
+text = "Connection..."
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PlayersLabel" type="Label" parent="." unique_id=156178998]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -44.0
+offset_top = 80.0
+offset_right = 44.0
+offset_bottom = 115.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 25
+text = "Players"
+
+[node name="PlayerContainer" type="VBoxContainer" parent="." unique_id=131639915]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -20.0
+offset_top = 130.0
+offset_right = 20.0
+offset_bottom = 170.0
+grow_horizontal = 2
+
+[node name="Disconnect" type="Button" parent="." unique_id=1987691448]
+custom_minimum_size = Vector2(230, 45)
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -250.0
+offset_top = 20.0
+offset_right = -20.0
+offset_bottom = 65.0
+grow_horizontal = 0
+theme_override_font_sizes/font_size = 25
+text = "Disconnect"
+
+[node name="StartGame" type="Button" parent="." unique_id=2007667808]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(250, 45)
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -125.0
+offset_top = -100.0
+offset_right = 125.0
+offset_bottom = -50.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_font_sizes/font_size = 25
+text = "Start Game"
+
+[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=1346627945]
+replication_config = SubResource("SceneReplicationConfig_rdm6d")
+
+[node name="MultiplayerSpawner" type="MultiplayerSpawner" parent="." unique_id=264318989]
+_spawnable_scenes = PackedStringArray("uid://ch082iramrlc2")
+spawn_path = NodePath("../PlayerContainer")
+spawn_limit = 6
+
+[connection signal="pressed" from="Disconnect" to="." method="_on_disconnect_pressed"]

@@ -1,0 +1,59 @@
+[gd_scene format=3 uid="uid://fsefnlagnfo8"]
+
+[ext_resource type="Shader" uid="uid://dapxvl76jg8g4" path="res://Shaders/Dissolve.gdshader" id="1_7keyk"]
+[ext_resource type="Script" uid="uid://bkpsj24nrokq1" path="res://CardSystem/Scripts/Card.gd" id="1_njh3d"]
+[ext_resource type="Texture2D" uid="uid://d1l4s0p3m3y4j" path="res://Sprites/Noise.tres" id="2_h2m8j"]
+[ext_resource type="Resource" uid="uid://c6i5uqacjc6lw" path="res://CardSystem/Resources/Test1.tres" id="4_se1ha"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_868uk"]
+resource_local_to_scene = true
+shader = ExtResource("1_7keyk")
+shader_parameter/dissolve_value = 1.0
+shader_parameter/burn_size = 0.13999999687072
+shader_parameter/dissolve_texture = ExtResource("2_h2m8j")
+shader_parameter/burn_color = Color(0.38431373, 0, 0, 1)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_h8wm0"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_3m7nw"]
+
+[node name="Card" type="Button" unique_id=915903165]
+material = SubResource("ShaderMaterial_868uk")
+custom_minimum_size = Vector2(200, 280)
+anchors_preset = -1
+anchor_left = -0.033
+anchor_top = -0.082
+anchor_right = 0.141
+anchor_bottom = 0.35000002
+offset_left = 38.016
+offset_top = 53.136
+offset_right = -37.696007
+offset_bottom = -53.50403
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
+size_flags_horizontal = 4
+theme_override_styles/normal = SubResource("StyleBoxEmpty_h8wm0")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_3m7nw")
+script = ExtResource("1_njh3d")
+info = ExtResource("4_se1ha")
+metadata/_edit_use_anchors_ = true
+
+[node name="Shadow" type="TextureRect" parent="." unique_id=315897526]
+modulate = Color(0, 0, 0, 0.34901962)
+layout_mode = 0
+offset_top = 20.0
+offset_right = 200.0
+offset_bottom = 300.0
+expand_mode = 3
+
+[node name="Texture" type="TextureRect" parent="." unique_id=174944134]
+use_parent_material = true
+layout_mode = 0
+offset_right = 200.0
+offset_bottom = 280.0
+expand_mode = 3
+
+[connection signal="button_down" from="." to="." method="_on_button_down"]
+[connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="." to="." method="_on_mouse_exited"]
