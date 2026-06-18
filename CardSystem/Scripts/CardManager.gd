@@ -70,7 +70,7 @@ func _height_spread(hand_ratio : float, card : Card) -> void:
 
 func _length_spread(hand_ratio : float, card : Card) -> void:
 	var card_x = card_spread.card_length_spread.sample(hand_ratio)
-	card.move( Vector2(card_x * max_width,card.position.y))
+	card.move(Vector2(card_x * max_width,card.position.y))
 
 func set_card_back_in_hand(card : Card) -> void:
 	var hand_ratio = 0.5

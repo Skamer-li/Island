@@ -1,49 +1,11 @@
 [gd_scene format=3 uid="uid://l558kplejgik"]
 
 [ext_resource type="PackedScene" uid="uid://bhya34cfsciv2" path="res://CardSystem/Scenes/CardManager.tscn" id="1_jkefl"]
-[ext_resource type="Script" uid="uid://uo6yfxo7dok1" path="res://CardSystem/Scripts/CardSpread.gd" id="2_0obmi"]
+[ext_resource type="Resource" uid="uid://cn2jn0en0qdkd" path="res://CardSystem/Spreads/NormalSpread.tres" id="2_ij8o3"]
 [ext_resource type="Script" uid="uid://bkpsj24nrokq1" path="res://CardSystem/Scripts/Card.gd" id="3_qhxpd"]
 [ext_resource type="Script" uid="uid://xotwfils35m3" path="res://button.gd" id="3_u4je2"]
+[ext_resource type="Resource" uid="uid://dv8d7vx8toa1i" path="res://CardSystem/Spreads/HandSpread.tres" id="4_0bysw"]
 [ext_resource type="Script" uid="uid://cojg8imdn1a56" path="res://CardSystem/Scripts/CardTypes/HandCard.gd" id="4_si3up"]
-
-[sub_resource type="Curve" id="Curve_si3up"]
-_data = [Vector2(0, 1), 0.0, 0.0, 0, 0]
-point_count = 1
-
-[sub_resource type="Curve" id="Curve_681m7"]
-_data = [Vector2(0, 0), 0.0, 1.0, 0, 1, Vector2(1, 1), 1.0, 0.0, 1, 0]
-point_count = 2
-
-[sub_resource type="Curve" id="Curve_yr8uo"]
-_data = [Vector2(0, 0), 0.0, 0.0, 0, 0]
-point_count = 1
-
-[sub_resource type="Resource" id="Resource_fro37"]
-script = ExtResource("2_0obmi")
-card_length_spread = SubResource("Curve_681m7")
-card_height_spread = SubResource("Curve_si3up")
-card_rotation_spread = SubResource("Curve_yr8uo")
-metadata/_custom_type_script = "uid://uo6yfxo7dok1"
-
-[sub_resource type="Curve" id="Curve_u4je2"]
-_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.5019608, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
-point_count = 3
-
-[sub_resource type="Curve" id="Curve_p11wj"]
-_data = [Vector2(0, 0), 0.0, 1.0, 0, 1, Vector2(1, 1), 1.0, 0.0, 1, 0]
-point_count = 2
-
-[sub_resource type="Curve" id="Curve_qhxpd"]
-_limits = [-1.0, 1.0, 0.0, 1.0]
-_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, -1), 0.0, 0.0, 0, 0]
-point_count = 2
-
-[sub_resource type="Resource" id="Resource_si3up"]
-script = ExtResource("2_0obmi")
-card_length_spread = SubResource("Curve_p11wj")
-card_height_spread = SubResource("Curve_u4je2")
-card_rotation_spread = SubResource("Curve_qhxpd")
-metadata/_custom_type_script = "uid://uo6yfxo7dok1"
 
 [node name="Node2D" type="Node2D" unique_id=1702593537]
 
@@ -52,7 +14,7 @@ offset_left = 63.0
 offset_top = 168.0
 offset_right = 63.0
 offset_bottom = 168.0
-card_spread = SubResource("Resource_fro37")
+card_spread = ExtResource("2_ij8o3")
 path_to_resources = "res://CardSystem/Resources/"
 _card_script = ExtResource("3_qhxpd")
 max_width = 875.0
@@ -62,7 +24,7 @@ offset_left = 206.0
 offset_top = 498.0
 offset_right = 206.0
 offset_bottom = 498.0
-card_spread = SubResource("Resource_si3up")
+card_spread = ExtResource("4_0bysw")
 path_to_resources = "res://CardSystem/Resources/"
 _card_script = ExtResource("4_si3up")
 
@@ -71,4 +33,11 @@ offset_right = 223.0
 offset_bottom = 110.0
 script = ExtResource("3_u4je2")
 
+[node name="DiscardCheck" type="Button" parent="." unique_id=2052234911]
+offset_left = 2.0
+offset_top = 150.0
+offset_right = 361.0
+offset_bottom = 357.0
+
 [connection signal="pressed" from="Button" to="Button" method="_on_pressed"]
+[connection signal="pressed" from="DiscardCheck" to="Button" method="_on_discard_check_pressed"]

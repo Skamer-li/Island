@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="LocationInfo" format=3 uid="uid://1qqmuuu5n7tf"]
+
+[ext_resource type="Script" uid="uid://c7hna4q2ymod6" path="res://Game/Locations/Scripts/LocationInfo.gd" id="1_b3fsy"]
+[ext_resource type="Texture2D" uid="uid://cyydk5bcbxgbm" path="res://Sprites/Locations/Hill.png" id="2_qx30p"]
+[ext_resource type="Texture2D" uid="uid://dxykyem73jp8w" path="res://Sprites/Locations/HillClosed.png" id="3_k2ajy"]
+
+[resource]
+script = ExtResource("1_b3fsy")
+index = 5
+texture_closed = ExtResource("3_k2ajy")
+name = "Hill"
+texture = ExtResource("2_qx30p")
+metadata/_custom_type_script = "uid://c7hna4q2ymod6"

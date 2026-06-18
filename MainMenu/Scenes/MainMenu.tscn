@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://doxinc0533xby" path="res://MainMenu/Scripts/MainMenu.gd" id="1_cdkru"]
 [ext_resource type="Theme" uid="uid://d12kh7dl1dmvg" path="res://UI/Themes/MainTheme.tres" id="2_gr0ma"]
 [ext_resource type="Theme" uid="uid://c58vjj62ih5am" path="res://UI/Themes/TitleTheme.tres" id="3_dtrya"]
-[ext_resource type="Texture2D" uid="uid://cqfcn3dd5cf6b" path="res://Sprites/gavin-partridge-may-isolation-final.jpg" id="4_nhff3"]
+[ext_resource type="Texture2D" uid="uid://ca0qakce34alr" path="res://Sprites/MainMenuBG.jpg" id="4_nhff3"]
 
 [node name="MainMenu" type="Control" unique_id=317829650]
 layout_mode = 3
