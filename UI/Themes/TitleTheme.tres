@@ -1,0 +1,9 @@
+[gd_resource type="Theme" format=3 uid="uid://c58vjj62ih5am"]
+
+[ext_resource type="FontFile" uid="uid://df5m8kl6tsxbm" path="res://UI/Fonts/VengeanceAtSea-G3E8P.ttf" id="1_rde56"]
+
+[resource]
+Label/colors/font_color = Color(0.88235295, 0.57254905, 0.08627451, 1)
+Label/constants/outline_size = 10
+Label/font_sizes/font_size = 85
+Label/fonts/font = ExtResource("1_rde56")
