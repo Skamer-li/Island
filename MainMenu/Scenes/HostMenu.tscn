@@ -48,7 +48,7 @@ offset_left = -250.0
 offset_right = 250.0
 offset_bottom = 252.0
 grow_horizontal = 2
-theme_override_constants/separation = 20
+theme_override_constants/separation = 10
 
 [node name="NameSection" type="VBoxContainer" parent="Panel/EnterSection" unique_id=667036603]
 layout_mode = 2
@@ -105,11 +105,6 @@ custom_minimum_size = Vector2(0, 80)
 layout_mode = 2
 theme_override_font_sizes/font_size = 36
 text = "Cancel"
-
-[node name="NameSection" type="Control" parent="." unique_id=1225711386]
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
 
 [connection signal="pressed" from="Panel/ActionSelection/Confirm" to="." method="_on_confirm_pressed"]
 [connection signal="pressed" from="Panel/ActionSelection/Cancel" to="." method="_on_cancel_pressed"]
