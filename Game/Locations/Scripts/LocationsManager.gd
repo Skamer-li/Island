@@ -2,8 +2,7 @@ extends CardManager
 class_name LocationManager
 
 func spawn_locations(amount : int):
-	if amount < 1 or amount > 6:
-		return
+	assert(amount >= 1 and amount <= 6, "Invalid locations amount")
 	for i in range(amount):
 		var location_index = i + 1 # location idx starts from 1
 		for location_info : LocationInfo in _card_types.values():

@@ -67,9 +67,15 @@ Desert Island"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="BG" type="Sprite2D" parent="." unique_id=1694958267]
+[node name="TextureRect" type="TextureRect" parent="." unique_id=71194601]
 z_index = -1
-position = Vector2(960, 541)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
 texture = ExtResource("4_nhff3")
 metadata/_edit_lock_ = true
 
