@@ -17,8 +17,8 @@ metadata/_custom_type_script = "uid://7wt1asyh7v4b"
 [sub_resource type="Resource" id="Resource_v3ux6"]
 script = ExtResource("2_6p3e2")
 deck = Dictionary[String, int]({
-"Crabs": 1,
-"Spear": 2
+"Crabs": 3,
+"Spear": 1
 })
 metadata/_custom_type_script = "uid://g0s811311wa6"
 
