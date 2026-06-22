@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CharacterInfo" format=3 uid="uid://d4dj8u7bdhqfm"]
+
+[ext_resource type="Script" uid="uid://ckioiofe6srfe" path="res://Game/Characters/Scripts/CharacterInfo.gd" id="1_q01xf"]
+[ext_resource type="Texture2D" uid="uid://cveoxhqlk34h0" path="res://Sprites/Characters/Cherpack.png" id="2_shq2v"]
+[ext_resource type="Texture2D" uid="uid://vggw1mdejafx" path="res://Sprites/Characters/CherpackDead.png" id="3_vmkk8"]
+
+[resource]
+script = ExtResource("1_q01xf")
+texture_dead = ExtResource("3_vmkk8")
+strength = 6
+name = "Cherpack"
+texture = ExtResource("2_shq2v")
+metadata/_custom_type_script = "uid://ckioiofe6srfe"

@@ -16,9 +16,7 @@ var _card_types : Dictionary[String, CardInfo]
 
 func _load_resouces() -> void:
 	for file_name in DirAccess.get_files_at(path_to_resources):
-		_card_types[file_name] = ResourceLoader.load(path_to_resources + file_name)
-		
-	
+		_card_types[file_name.get_basename()] = ResourceLoader.load(path_to_resources + file_name)
 
 func _ready() -> void:
 	_load_resouces()

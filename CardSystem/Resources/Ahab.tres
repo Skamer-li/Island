@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://dchvkoprv1jaa" path="res://Sprites/Characters/AHAB.png" id="2_424ub"]
 
 [resource]
+resource_local_to_scene = true
 script = ExtResource("1_pd5yw")
 name = "Ahab"
 texture = ExtResource("2_424ub")

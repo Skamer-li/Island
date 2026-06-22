@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CharacterInfo" format=3 uid="uid://dwckdw6e7f0sk"]
+
+[ext_resource type="Script" uid="uid://ckioiofe6srfe" path="res://Game/Characters/Scripts/CharacterInfo.gd" id="1_7poaq"]
+[ext_resource type="Texture2D" uid="uid://bpj4jhfo8mcjg" path="res://Sprites/Characters/FirstMate.png" id="2_j3n0k"]
+[ext_resource type="Texture2D" uid="uid://vvpuahsuexr8" path="res://Sprites/Characters/FirstMateDead.png" id="3_g04gb"]
+
+[resource]
+script = ExtResource("1_7poaq")
+texture_dead = ExtResource("3_g04gb")
+strength = 8
+name = "First Mate"
+texture = ExtResource("2_j3n0k")
+metadata/_custom_type_script = "uid://ckioiofe6srfe"

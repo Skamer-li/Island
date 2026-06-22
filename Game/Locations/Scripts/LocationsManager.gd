@@ -5,10 +5,10 @@ func spawn_locations(amount : int):
 	if amount < 1 or amount > 6:
 		return
 	for i in range(amount):
-		var location_index = i + 1
+		var location_index = i + 1 # location idx starts from 1
 		for location_info : LocationInfo in _card_types.values():
 			if location_info.index == location_index:
-				spawn_card(location_info.name + ".tres")
+				spawn_card(location_info.name)
 				break
 
 func close_location(location : String):

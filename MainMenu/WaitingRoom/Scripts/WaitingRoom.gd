@@ -20,6 +20,7 @@ func _add_player(player_id: int, player_info: PlayerInfo) -> void:
 	if multiplayer.is_server():
 		var player_to_add = _player_node.instantiate()
 		player_to_add.set_player_name(player_info.get_player_name())
+		player_to_add.res.name = "Aoboaoao"
 		%PlayerContainer.add_child(player_to_add, true)
 		_player_nodes[player_id] = player_to_add
 		
