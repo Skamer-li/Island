@@ -4,8 +4,7 @@ extends Node2D
 func _ready() -> void:
 	%LocationsManager.spawn_locations(4)
 	%LocationsManager.close_location("Beach")
-	var dict : Dictionary[String, int]
-	dict = {"Cherpack" : 2, "First Mate" : 1, "Milady" : 3, "The Kid" : 4}
-	%CharactersManager.spawn_characters(dict)
-	%CharactersManager.kill_character("Cherpack")
+	var arr :Array[String]= ["Cherpack" , "First Mate", "Milady", "The Kid"]
 	# OI oI OIiii oi
+	var gambler = Gambler.new(228)
+	%CharactersManager.spawn_characters(gambler.create_chars_to_locs(arr))

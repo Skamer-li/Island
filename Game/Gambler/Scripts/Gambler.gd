@@ -62,3 +62,15 @@ func create_players_to_chars(player_ids: Array[int], characters: Array[String]) 
 		player_to_char[id] = character
 	
 	return player_to_char
+
+func create_chars_to_locs(characters: Array[String]) -> Dictionary[String,int]:
+	var chars_to_locs : Dictionary[String, int]
+	
+	for i in characters.size():
+		var character = pick_random(characters)
+		characters.erase(character)
+		
+		chars_to_locs[character] = i + 1
+		
+	return chars_to_locs
+	
