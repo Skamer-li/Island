@@ -38,4 +38,5 @@ func _on_disconnect_pressed() -> void:
 
 
 func _on_start_game_pressed() -> void:
-	MultiplayerManager.load_game.rpc("res://Game/Scenes/Game.tscn")
+	if multiplayer.is_server():
+		MultiplayerManager.load_game.rpc("res://Game/Scenes/Game.tscn")

@@ -1,6 +1,9 @@
 [gd_scene format=3 uid="uid://eq15a5wslwfk"]
 
 [ext_resource type="Script" uid="uid://doxinc0533xby" path="res://MainMenu/Scripts/MainMenu.gd" id="1_cdkru"]
+[ext_resource type="Theme" uid="uid://d12kh7dl1dmvg" path="res://UI/Themes/MainTheme.tres" id="2_gr0ma"]
+[ext_resource type="Theme" uid="uid://c58vjj62ih5am" path="res://UI/Themes/TitleTheme.tres" id="3_dtrya"]
+[ext_resource type="Texture2D" uid="uid://ca0qakce34alr" path="res://Sprites/MainMenuBG.jpg" id="4_nhff3"]
 
 [node name="MainMenu" type="Control" unique_id=317829650]
 layout_mode = 3
@@ -11,22 +14,14 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_cdkru")
 
-[node name="Panel" type="Panel" parent="." unique_id=2136273656]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-
 [node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=888230674]
-custom_minimum_size = Vector2(400, 0)
+custom_minimum_size = Vector2(550, 0)
 layout_mode = 1
-anchors_preset = 8
+anchors_preset = -1
 anchor_left = 0.5
-anchor_top = 0.5
+anchor_top = 0.6
 anchor_right = 0.5
-anchor_bottom = 0.5
+anchor_bottom = 0.6
 offset_left = -20.0
 offset_top = -20.0
 offset_right = 20.0
@@ -36,22 +31,53 @@ grow_vertical = 2
 theme_override_constants/separation = 15
 
 [node name="Host" type="Button" parent="VBoxContainer" unique_id=1183163497]
-custom_minimum_size = Vector2(0, 75)
+custom_minimum_size = Vector2(0, 100)
 layout_mode = 2
-theme_override_font_sizes/font_size = 30
+theme = ExtResource("2_gr0ma")
 text = "Host"
 
 [node name="Join" type="Button" parent="VBoxContainer" unique_id=673092803]
-custom_minimum_size = Vector2(0, 75)
+custom_minimum_size = Vector2(0, 100)
 layout_mode = 2
-theme_override_font_sizes/font_size = 30
+theme = ExtResource("2_gr0ma")
 text = "Join"
 
 [node name="Exit" type="Button" parent="VBoxContainer" unique_id=1332840267]
-custom_minimum_size = Vector2(0, 75)
+custom_minimum_size = Vector2(0, 100)
 layout_mode = 2
-theme_override_font_sizes/font_size = 30
+theme = ExtResource("2_gr0ma")
 text = "Exit"
+
+[node name="Title" type="Label" parent="." unique_id=1090072626]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.25
+anchor_right = 0.5
+anchor_bottom = 0.25
+offset_left = -317.5
+offset_top = -91.5
+offset_right = 317.5
+offset_bottom = 91.5
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("3_dtrya")
+text = "Welcome to the 
+Desert Island"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=71194601]
+z_index = -1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("4_nhff3")
+metadata/_edit_lock_ = true
 
 [connection signal="pressed" from="VBoxContainer/Host" to="." method="_on_host_pressed"]
 [connection signal="pressed" from="VBoxContainer/Join" to="." method="_on_join_pressed"]

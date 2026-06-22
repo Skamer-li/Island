@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="CardSpread" format=3 uid="uid://cn2jn0en0qdkd"]
+
+[ext_resource type="Script" uid="uid://uo6yfxo7dok1" path="res://CardSystem/Scripts/CardSpread.gd" id="1_5gj0j"]
+
+[sub_resource type="Curve" id="Curve_si3up"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0]
+point_count = 1
+
+[sub_resource type="Curve" id="Curve_681m7"]
+_data = [Vector2(0, 0), 0.0, 1.0, 0, 1, Vector2(1, 1), 1.0, 0.0, 1, 0]
+point_count = 2
+
+[sub_resource type="Curve" id="Curve_yr8uo"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0]
+point_count = 1
+
+[resource]
+script = ExtResource("1_5gj0j")
+card_length_spread = SubResource("Curve_681m7")
+card_height_spread = SubResource("Curve_si3up")
+card_rotation_spread = SubResource("Curve_yr8uo")
+metadata/_custom_type_script = "uid://uo6yfxo7dok1"

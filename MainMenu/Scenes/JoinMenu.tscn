@@ -1,6 +1,14 @@
 [gd_scene format=3 uid="uid://dg08k5tjkyhjh"]
 
+[ext_resource type="Theme" uid="uid://d12kh7dl1dmvg" path="res://UI/Themes/MainTheme.tres" id="1_3s43l"]
 [ext_resource type="Script" uid="uid://djamu32ipygve" path="res://MainMenu/Scripts/JoinMenu.gd" id="1_orfy7"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7ta6k"]
+bg_color = Color(0.41960785, 0.30980393, 0.22745098, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
 
 [node name="JoinMenu" type="Control" unique_id=1873755798]
 layout_mode = 3
@@ -9,11 +17,11 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme = ExtResource("1_3s43l")
 script = ExtResource("1_orfy7")
 
-[node name="Panel" type="Panel" parent="." unique_id=1798508493]
-self_modulate = Color(7.471186, 14.362628, 7.323048, 1)
-custom_minimum_size = Vector2(300, 500)
+[node name="Panel" type="Panel" parent="." unique_id=1051981814]
+custom_minimum_size = Vector2(650, 800)
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -26,74 +34,91 @@ offset_right = 150.0
 offset_bottom = 150.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_7ta6k")
 
-[node name="PortEnter" type="VBoxContainer" parent="Panel" unique_id=1768599947]
-custom_minimum_size = Vector2(250, 0)
+[node name="EnterSection" type="VBoxContainer" parent="Panel" unique_id=1235485444]
+custom_minimum_size = Vector2(500, 0)
 layout_mode = 1
-anchors_preset = 5
+anchors_preset = -1
 anchor_left = 0.5
+anchor_top = 0.1
 anchor_right = 0.5
-offset_left = -100.0
-offset_top = 50.0
-offset_right = 100.0
-offset_bottom = 127.0
+anchor_bottom = 0.1
+offset_left = -250.0
+offset_right = 250.0
+offset_bottom = 252.0
 grow_horizontal = 2
+theme_override_constants/separation = 10
 
-[node name="LabelName" type="Label" parent="Panel/PortEnter" unique_id=1039367271]
+[node name="NameSection" type="VBoxContainer" parent="Panel/EnterSection" unique_id=134255519]
 layout_mode = 2
+
+[node name="LabelName" type="Label" parent="Panel/EnterSection/NameSection" unique_id=1097018413]
+layout_mode = 2
+theme_override_font_sizes/font_size = 36
 text = "Name"
 
-[node name="TextEditName" type="TextEdit" parent="Panel/PortEnter" unique_id=1597423370]
+[node name="LineEditName" type="LineEdit" parent="Panel/EnterSection/NameSection" unique_id=1858604564]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(200, 50)
+custom_minimum_size = Vector2(200, 80)
 layout_mode = 2
-theme_override_font_sizes/font_size = 25
+theme_override_font_sizes/font_size = 36
+max_length = 16
 
-[node name="LabelIP" type="Label" parent="Panel/PortEnter" unique_id=2112743806]
+[node name="IPSection" type="VBoxContainer" parent="Panel/EnterSection" unique_id=1256758512]
 layout_mode = 2
+
+[node name="LabelIP" type="Label" parent="Panel/EnterSection/IPSection" unique_id=2025815169]
+layout_mode = 2
+theme_override_font_sizes/font_size = 36
 text = "IP"
 
-[node name="TextEditIP" type="TextEdit" parent="Panel/PortEnter" unique_id=1175184327]
+[node name="LineEditIP" type="LineEdit" parent="Panel/EnterSection/IPSection" unique_id=1013709201]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(200, 50)
+custom_minimum_size = Vector2(200, 80)
 layout_mode = 2
-theme_override_font_sizes/font_size = 25
+theme_override_font_sizes/font_size = 36
+max_length = 16
 
-[node name="LabelPort" type="Label" parent="Panel/PortEnter" unique_id=680448161]
+[node name="PortSection" type="VBoxContainer" parent="Panel/EnterSection" unique_id=1152341260]
 layout_mode = 2
-text = "PORT"
 
-[node name="TextEditPort" type="TextEdit" parent="Panel/PortEnter" unique_id=836592506]
+[node name="LabelPort" type="Label" parent="Panel/EnterSection/PortSection" unique_id=1300266217]
+layout_mode = 2
+theme_override_font_sizes/font_size = 36
+text = "Port"
+
+[node name="LineEditPort" type="LineEdit" parent="Panel/EnterSection/PortSection" unique_id=461229345]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(200, 50)
+custom_minimum_size = Vector2(200, 80)
 layout_mode = 2
-theme_override_font_sizes/font_size = 25
+theme_override_font_sizes/font_size = 36
+max_length = 16
 
-[node name="ActionSelection" type="VBoxContainer" parent="Panel" unique_id=1948956607]
-custom_minimum_size = Vector2(250, 0)
+[node name="ActionSelection" type="VBoxContainer" parent="Panel" unique_id=41780593]
+custom_minimum_size = Vector2(500, 0)
 layout_mode = 1
-anchors_preset = 7
+anchors_preset = -1
 anchor_left = 0.5
-anchor_top = 1.0
+anchor_top = 0.9
 anchor_right = 0.5
-anchor_bottom = 1.0
-offset_left = -125.0
-offset_top = -154.0
-offset_right = 125.0
-offset_bottom = -50.0
+anchor_bottom = 0.9
+offset_left = -250.0
+offset_top = -164.0
+offset_right = 250.0
 grow_horizontal = 2
 grow_vertical = 0
 
-[node name="Confirm" type="Button" parent="Panel/ActionSelection" unique_id=765302520]
-custom_minimum_size = Vector2(0, 50)
+[node name="Confirm" type="Button" parent="Panel/ActionSelection" unique_id=1452412701]
+custom_minimum_size = Vector2(0, 80)
 layout_mode = 2
-theme_override_font_sizes/font_size = 25
+theme_override_font_sizes/font_size = 36
 text = "Confirm"
 
-[node name="Cancel" type="Button" parent="Panel/ActionSelection" unique_id=1834702336]
-custom_minimum_size = Vector2(0, 50)
+[node name="Cancel" type="Button" parent="Panel/ActionSelection" unique_id=146797568]
+custom_minimum_size = Vector2(0, 80)
 layout_mode = 2
-theme_override_font_sizes/font_size = 25
+theme_override_font_sizes/font_size = 36
 text = "Cancel"
 
 [connection signal="pressed" from="Panel/ActionSelection/Confirm" to="." method="_on_confirm_pressed"]

@@ -3,11 +3,11 @@ extends Control
 const WAITING_ROOM_SCENE_PATH := "res://MainMenu/WaitingRoom/Scenes/WaitingRoom.tscn"
 
 func _ready() -> void:
-	%PortTextEdit.placeholder_text = "default: " + str(MultiplayerManager.DEFAULT_PORT)
+	%LineEditPort.placeholder_text = "default: " + str(MultiplayerManager.DEFAULT_PORT)
 
 func _on_confirm_pressed() -> void:
-	var name_string: String = %TextEditName.text
-	var port_string : String = %PortTextEdit.text
+	var name_string: String = %LineEditName.text
+	var port_string : String = %LineEditPort.text
 	
 	if !MultiplayerManager.set_player_info(name_string):
 		return 

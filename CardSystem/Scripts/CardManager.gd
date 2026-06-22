@@ -16,9 +16,7 @@ var _card_types : Dictionary[String, CardInfo]
 
 func _load_resouces() -> void:
 	for file_name in DirAccess.get_files_at(path_to_resources):
-		_card_types[file_name] = ResourceLoader.load(path_to_resources + file_name)
-		
-	
+		_card_types[file_name.get_basename()] = ResourceLoader.load(path_to_resources + file_name)
 
 func _ready() -> void:
 	_load_resouces()
@@ -70,7 +68,7 @@ func _height_spread(hand_ratio : float, card : Card) -> void:
 
 func _length_spread(hand_ratio : float, card : Card) -> void:
 	var card_x = card_spread.card_length_spread.sample(hand_ratio)
-	card.move( Vector2(card_x * max_width,card.position.y))
+	card.move(Vector2(card_x * max_width,card.position.y))
 
 func set_card_back_in_hand(card : Card) -> void:
 	var hand_ratio = 0.5
