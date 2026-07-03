@@ -1,8 +1,8 @@
 [gd_resource type="Resource" script_class="CharacterInfo" format=3 uid="uid://bccvyyfmqoxem"]
 
 [ext_resource type="Script" uid="uid://ckioiofe6srfe" path="res://Game/Characters/Scripts/CharacterInfo.gd" id="1_qkynh"]
-[ext_resource type="Texture2D" uid="uid://dei8xx3pgubhx" path="res://Sprites/Characters/Snob.png" id="2_1vfib"]
-[ext_resource type="Texture2D" uid="uid://gxlqgi5j571g" path="res://Sprites/Characters/SnobDead.png" id="3_fa2dx"]
+[ext_resource type="Texture2D" uid="uid://dei8xx3pgubhx" path="res://Game/Characters/Sprites/Snob.png" id="2_1vfib"]
+[ext_resource type="Texture2D" uid="uid://gxlqgi5j571g" path="res://Game/Characters/Sprites/SnobDead.png" id="3_fa2dx"]
 
 [resource]
 script = ExtResource("1_qkynh")

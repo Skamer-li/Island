@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://vggw1mdejafx"
-path="res://.godot/imported/CherpackDead.png-346de6f38e860ed789b81a361cbf35d2.ctex"
+uid="uid://cveoxhqlk34h0"
+path="res://.godot/imported/Cherpack.png-6711664c7c6bb3bb2243f94f4e8ce993.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Sprites/Characters/CherpackDead.png"
-dest_files=["res://.godot/imported/CherpackDead.png-346de6f38e860ed789b81a361cbf35d2.ctex"]
+source_file="res://Game/Characters/Sprites/Cherpack.png"
+dest_files=["res://.godot/imported/Cherpack.png-6711664c7c6bb3bb2243f94f4e8ce993.ctex"]
 
 [params]
 

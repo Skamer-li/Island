@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bpfhwre6wh43f"
-path="res://.godot/imported/BeachClosed.png-ee0113bc9d01eea667a10413c4a60757.ctex"
+uid="uid://8e5e76qoagu4"
+path="res://.godot/imported/Milady.png-1b48a6872f447000419e5da832201c6a.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Sprites/Locations/BeachClosed.png"
-dest_files=["res://.godot/imported/BeachClosed.png-ee0113bc9d01eea667a10413c4a60757.ctex"]
+source_file="res://Game/Characters/Sprites/Milady.png"
+dest_files=["res://.godot/imported/Milady.png-1b48a6872f447000419e5da832201c6a.ctex"]
 
 [params]
 

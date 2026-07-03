@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bargsj4ng7q5n"
-path="res://.godot/imported/TheKid.png-2b9e8db49a51da2385ebdef7e2db0adc.ctex"
+uid="uid://dxykyem73jp8w"
+path="res://.godot/imported/HillClosed.png-9427feb6909002e3d1633feb78349920.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Sprites/Characters/TheKid.png"
-dest_files=["res://.godot/imported/TheKid.png-2b9e8db49a51da2385ebdef7e2db0adc.ctex"]
+source_file="res://Game/Locations/Sprites/HillClosed.png"
+dest_files=["res://.godot/imported/HillClosed.png-9427feb6909002e3d1633feb78349920.ctex"]
 
 [params]
 

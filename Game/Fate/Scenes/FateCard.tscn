@@ -5,7 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://d1l4s0p3m3y4j" path="res://Sprites/Noise.tres" id="3_jb18g"]
 [ext_resource type="Script" uid="uid://c4vbjuil2buy4" path="res://Game/Fate/Scripts/FateCard.gd" id="4_jb18g"]
 [ext_resource type="Script" uid="uid://duay6lrejvn08" path="res://CardSystem/Scripts/CardInfo.gd" id="4_xrmba"]
-[ext_resource type="Texture2D" uid="uid://dchvkoprv1jaa" path="res://Sprites/Characters/AHAB.png" id="5_ej3hm"]
+[ext_resource type="Texture2D" uid="uid://dchvkoprv1jaa" path="res://Game/Characters/Sprites/AHAB.png" id="5_ej3hm"]
 [ext_resource type="Texture2D" uid="uid://vq4k8cwe5g5l" path="res://Game/Fate/Sprites/FateCardBase.png" id="6_c4o0t"]
 [ext_resource type="FontFile" uid="uid://n74n6xtrnr73" path="res://UI/Fonts/arial_narrow_7.ttf" id="8_xrmba"]
 

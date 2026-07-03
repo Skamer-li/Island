@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cyydk5bcbxgbm"
-path="res://.godot/imported/Hill.png-139ef56121fdf5f116101c5a80cee5af.ctex"
+path="res://.godot/imported/Hill.png-3b731e871769f3991ed2435a60810d5c.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Sprites/Locations/Hill.png"
-dest_files=["res://.godot/imported/Hill.png-139ef56121fdf5f116101c5a80cee5af.ctex"]
+source_file="res://Game/Locations/Sprites/Hill.png"
+dest_files=["res://.godot/imported/Hill.png-3b731e871769f3991ed2435a60810d5c.ctex"]
 
 [params]
 

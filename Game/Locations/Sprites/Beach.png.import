@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cveoxhqlk34h0"
-path="res://.godot/imported/Cherpack.png-ce3aa8389f73581595a93f43a8e39a91.ctex"
+uid="uid://b7iedns5oniff"
+path="res://.godot/imported/Beach.png-e9a0a1b24362077eec8184e7a8cf5856.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Sprites/Characters/Cherpack.png"
-dest_files=["res://.godot/imported/Cherpack.png-ce3aa8389f73581595a93f43a8e39a91.ctex"]
+source_file="res://Game/Locations/Sprites/Beach.png"
+dest_files=["res://.godot/imported/Beach.png-e9a0a1b24362077eec8184e7a8cf5856.ctex"]
 
 [params]
 

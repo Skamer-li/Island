@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://8e5e76qoagu4"
-path="res://.godot/imported/Milady.png-ae37246c5c671ac72c7d3924b5261e2b.ctex"
+uid="uid://vvpuahsuexr8"
+path="res://.godot/imported/FirstMateDead.png-f18d4b4e7149aedd7997e5bd62882699.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Sprites/Characters/Milady.png"
-dest_files=["res://.godot/imported/Milady.png-ae37246c5c671ac72c7d3924b5261e2b.ctex"]
+source_file="res://Game/Characters/Sprites/FirstMateDead.png"
+dest_files=["res://.godot/imported/FirstMateDead.png-f18d4b4e7149aedd7997e5bd62882699.ctex"]
 
 [params]
 

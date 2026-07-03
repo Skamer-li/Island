@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://gxlqgi5j571g"
-path="res://.godot/imported/SnobDead.png-be02c26966784905a95dae255cbf4584.ctex"
+uid="uid://cqgvf3ask3ohv"
+path="res://.godot/imported/Swamp.png-7affe7f9e80e6395d6d0a49edb3a74ab.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Sprites/Characters/SnobDead.png"
-dest_files=["res://.godot/imported/SnobDead.png-be02c26966784905a95dae255cbf4584.ctex"]
+source_file="res://Game/Locations/Sprites/Swamp.png"
+dest_files=["res://.godot/imported/Swamp.png-7affe7f9e80e6395d6d0a49edb3a74ab.ctex"]
 
 [params]
 

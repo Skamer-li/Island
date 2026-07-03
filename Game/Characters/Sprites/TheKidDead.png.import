@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://datlu5mwxcadd"
-path="res://.godot/imported/Spring.png-0decdb3282ab0a0ba29118cebf1293dc.ctex"
+uid="uid://br6u1np6a6c20"
+path="res://.godot/imported/TheKidDead.png-66e04cba2c1a8d295ddddafde3cfe177.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Sprites/Locations/Spring.png"
-dest_files=["res://.godot/imported/Spring.png-0decdb3282ab0a0ba29118cebf1293dc.ctex"]
+source_file="res://Game/Characters/Sprites/TheKidDead.png"
+dest_files=["res://.godot/imported/TheKidDead.png-66e04cba2c1a8d295ddddafde3cfe177.ctex"]
 
 [params]
 

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://br6u1np6a6c20"
-path="res://.godot/imported/TheKidDead.png-158f43590a23af091f6c238b7489b700.ctex"
+uid="uid://gxlqgi5j571g"
+path="res://.godot/imported/SnobDead.png-4f1498f7b7ffbcf5a7731ad6da5d0ed8.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Sprites/Characters/TheKidDead.png"
-dest_files=["res://.godot/imported/TheKidDead.png-158f43590a23af091f6c238b7489b700.ctex"]
+source_file="res://Game/Characters/Sprites/SnobDead.png"
+dest_files=["res://.godot/imported/SnobDead.png-4f1498f7b7ffbcf5a7731ad6da5d0ed8.ctex"]
 
 [params]
 

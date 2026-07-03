@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dchvkoprv1jaa"
-path="res://.godot/imported/AHAB.png-518b4586683120d307d40857c19fb529.ctex"
+uid="uid://c5srfax4ti1"
+path="res://.godot/imported/TheCaptain.png-c346e3862883cf37e041b47070aa2e47.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Sprites/Characters/AHAB.png"
-dest_files=["res://.godot/imported/AHAB.png-518b4586683120d307d40857c19fb529.ctex"]
+source_file="res://Game/Characters/Sprites/TheCaptain.png"
+dest_files=["res://.godot/imported/TheCaptain.png-c346e3862883cf37e041b47070aa2e47.ctex"]
 
 [params]
 

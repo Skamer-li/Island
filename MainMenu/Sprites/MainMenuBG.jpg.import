@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dei8xx3pgubhx"
-path="res://.godot/imported/Snob.png-36a62fbea2a0ee68b99378a43c2665c7.ctex"
+uid="uid://ca0qakce34alr"
+path="res://.godot/imported/MainMenuBG.jpg-b58d8950469040ce6807276109bf2432.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Sprites/Characters/Snob.png"
-dest_files=["res://.godot/imported/Snob.png-36a62fbea2a0ee68b99378a43c2665c7.ctex"]
+source_file="res://MainMenu/Sprites/MainMenuBG.jpg"
+dest_files=["res://.godot/imported/MainMenuBG.jpg-b58d8950469040ce6807276109bf2432.ctex"]
 
 [params]
 

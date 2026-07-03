@@ -1,8 +1,8 @@
 [gd_resource type="Resource" script_class="LocationInfo" format=3 uid="uid://bemjhnbrc8j2b"]
 
 [ext_resource type="Script" uid="uid://c7hna4q2ymod6" path="res://Game/Locations/Scripts/LocationInfo.gd" id="1_es1ff"]
-[ext_resource type="Texture2D" uid="uid://buox3l7b7of3x" path="res://Sprites/Locations/Jungle.png" id="2_402kl"]
-[ext_resource type="Texture2D" uid="uid://ds2vj735xwy1b" path="res://Sprites/Locations/JungleClosed.png" id="3_mkjjm"]
+[ext_resource type="Texture2D" uid="uid://buox3l7b7of3x" path="res://Game/Locations/Sprites/Jungle.png" id="2_402kl"]
+[ext_resource type="Texture2D" uid="uid://ds2vj735xwy1b" path="res://Game/Locations/Sprites/JungleClosed.png" id="3_mkjjm"]
 
 [resource]
 script = ExtResource("1_es1ff")

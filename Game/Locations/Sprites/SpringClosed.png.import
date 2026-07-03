@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://m14k12ub8pql"
-path="res://.godot/imported/SpringClosed.png-0c215c374674eb617d15c460ca3acc37.ctex"
+path="res://.godot/imported/SpringClosed.png-1bb15f3664bcbf4dfff8d295a3a829b9.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Sprites/Locations/SpringClosed.png"
-dest_files=["res://.godot/imported/SpringClosed.png-0c215c374674eb617d15c460ca3acc37.ctex"]
+source_file="res://Game/Locations/Sprites/SpringClosed.png"
+dest_files=["res://.godot/imported/SpringClosed.png-1bb15f3664bcbf4dfff8d295a3a829b9.ctex"]
 
 [params]
 

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cgldtyphesoeo"
-path="res://.godot/imported/SwampClosed.png-2cf8537aa33d026f2c20461319b800d2.ctex"
+uid="uid://dchvkoprv1jaa"
+path="res://.godot/imported/AHAB.png-e068bb99563d4961c7e2f6634f482a37.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Sprites/Locations/SwampClosed.png"
-dest_files=["res://.godot/imported/SwampClosed.png-2cf8537aa33d026f2c20461319b800d2.ctex"]
+source_file="res://Game/Characters/Sprites/AHAB.png"
+dest_files=["res://.godot/imported/AHAB.png-e068bb99563d4961c7e2f6634f482a37.ctex"]
 
 [params]
 

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://beqdqw4nn4mgw"
-path="res://.godot/imported/MiladyDead.png-bd45bf03d1cb5724d3cc421791f2df78.ctex"
+uid="uid://cgldtyphesoeo"
+path="res://.godot/imported/SwampClosed.png-d5f5e254b4aaad5ff2d8efdd996b9532.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Sprites/Characters/MiladyDead.png"
-dest_files=["res://.godot/imported/MiladyDead.png-bd45bf03d1cb5724d3cc421791f2df78.ctex"]
+source_file="res://Game/Locations/Sprites/SwampClosed.png"
+dest_files=["res://.godot/imported/SwampClosed.png-d5f5e254b4aaad5ff2d8efdd996b9532.ctex"]
 
 [params]
 

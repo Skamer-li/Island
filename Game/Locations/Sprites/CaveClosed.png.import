@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://buox3l7b7of3x"
-path="res://.godot/imported/Jungle.png-790e639a3edfb6414eedacad11ec2edc.ctex"
+uid="uid://1tb6osoatqsq"
+path="res://.godot/imported/CaveClosed.png-652fd0c68acf7869c0b42b533e710375.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Sprites/Locations/Jungle.png"
-dest_files=["res://.godot/imported/Jungle.png-790e639a3edfb6414eedacad11ec2edc.ctex"]
+source_file="res://Game/Locations/Sprites/CaveClosed.png"
+dest_files=["res://.godot/imported/CaveClosed.png-652fd0c68acf7869c0b42b533e710375.ctex"]
 
 [params]
 

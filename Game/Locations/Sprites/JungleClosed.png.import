@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bpj4jhfo8mcjg"
-path="res://.godot/imported/FirstMate.png-4feec19e7e341523a234335f09de2b61.ctex"
+uid="uid://ds2vj735xwy1b"
+path="res://.godot/imported/JungleClosed.png-baad2aabfe417443cda3166dd5093ad3.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Sprites/Characters/FirstMate.png"
-dest_files=["res://.godot/imported/FirstMate.png-4feec19e7e341523a234335f09de2b61.ctex"]
+source_file="res://Game/Locations/Sprites/JungleClosed.png"
+dest_files=["res://.godot/imported/JungleClosed.png-baad2aabfe417443cda3166dd5093ad3.ctex"]
 
 [params]
 

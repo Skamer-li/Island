@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c5srfax4ti1"
-path="res://.godot/imported/TheCaptain.png-e2c4b06ea057e2edb3a8df486499a210.ctex"
+uid="uid://buox3l7b7of3x"
+path="res://.godot/imported/Jungle.png-09c4cbe87c36bf1cf0c758f301c23e78.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Sprites/Characters/TheCaptain.png"
-dest_files=["res://.godot/imported/TheCaptain.png-e2c4b06ea057e2edb3a8df486499a210.ctex"]
+source_file="res://Game/Locations/Sprites/Jungle.png"
+dest_files=["res://.godot/imported/Jungle.png-09c4cbe87c36bf1cf0c758f301c23e78.ctex"]
 
 [params]
 
