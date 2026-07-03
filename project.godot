@@ -19,6 +19,7 @@ config/icon="res://Sprites/icon.svg"
 
 MultiplayerManager="*uid://b3lr7ko45gmny"
 Serializer="*uid://b72gp7ar6wkd5"
+Globals="*uid://c1gvebke82i28"
 
 [display]
 

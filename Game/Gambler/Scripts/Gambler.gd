@@ -4,7 +4,6 @@ var _rand = RandomNumberGenerator.new()
 
 const ITEM_DECK_SIZE: int = 30
 const MAX_CHAR_AMOUNT: int = 6
-const FATE_CARD_SYMBOLS: Array[String] = ["Torch", "Boards", "Ship"]
 func _init(_seed: int = 0) -> void:
 	if _seed != 0:
 		_rand.seed = _seed
@@ -42,11 +41,12 @@ func create_item_deck(item_distribution: Dictionary[String, int]) -> Array[Strin
 func create_fate_deck(fate_types: Array[String], characters: Array[String]) -> Array[String]:
 	var fate_deck: Array[String]
 	for fate in fate_types:
-		for i in MAX_CHAR_AMOUNT:
-			var character = pick_random(characters)
-			characters.erase(character)
+		var characters_array = characters.duplicate(true)
+		for i in len(characters):
+			var character = pick_random(characters_array)
+			characters_array.erase(character)
 			
-			var symbol = pick_random(FATE_CARD_SYMBOLS)
+			var symbol = pick_random(Globals.FATE_CARD_SYMBOLS)
 			
 			var fate_card = fate + "_" + character + "_" + symbol + "_" + str(i + 1)
 			

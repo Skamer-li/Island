@@ -2,14 +2,16 @@ extends CardManager
 
 const FATE_ATTRIBUTES_AMOUNT := 4
 @onready var _fate_card_scene : PackedScene = load("res://Game/Fate/Scenes/FateCard.tscn")
-var _gambler : Gambler
+var _gambler : Gambler = null
 var _fate_deck : Array[String] = []
 var _fate_cards : Array[FateCard]
 
 func set_gambler(gambler : Gambler) -> void:
 	_gambler = gambler
 
-func spawn_fate_card() -> void:
+func spawn_fate_card() -> FateCard:
+	assert(_gambler != null, "set gambler first")
+	
 	if _fate_deck.is_empty():
 		_update_fate_deck()
 		
@@ -21,12 +23,12 @@ func spawn_fate_card() -> void:
 		return 
 	
 	var card : FateCard = spawn_card(parsed_fate.fate, _fate_card_scene)
-	card.setup(parsed_fate.value, parsed_fate.character, parsed_fate.symbol)
+	card.setup(int(parsed_fate.value), parsed_fate.character, parsed_fate.symbol)
 	_fate_cards.append(card)
+	return card
 
-func _update_fate_deck():
-	_fate_deck = _gambler.create_fate_deck(["Monkeys", "Rats", "Tsunami", "Malaria", "Boar"], 
-		["Cherpack", "Snob", "Milady", "First Mate", "The Captain", "The Kid"])
+func _update_fate_deck() -> void:
+	_fate_deck = _gambler.create_fate_deck(Globals.FATE_TYPES, Globals.CHARACTERS)
 
 func _parse_fate_card_info(info : String) -> Dictionary:
 	var string_parts = info.split("_")
