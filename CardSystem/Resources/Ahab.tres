@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="CardInfo" format=3 uid="uid://swj0x86q4841"]
 
 [ext_resource type="Script" uid="uid://duay6lrejvn08" path="res://CardSystem/Scripts/CardInfo.gd" id="1_pd5yw"]
-[ext_resource type="Texture2D" uid="uid://dchvkoprv1jaa" path="res://Sprites/Characters/AHAB.png" id="2_424ub"]
+[ext_resource type="Texture2D" uid="uid://dchvkoprv1jaa" path="res://Game/Characters/Sprites/AHAB.png" id="2_424ub"]
 
 [resource]
 resource_local_to_scene = true

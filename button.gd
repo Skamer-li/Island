@@ -6,7 +6,7 @@ func _on_pressed() -> void:
 	var chars = $"../Chars"
 	var hand = $"../Hand"
 	for i in 6:
-	  var gambler = Gambler.new(deck_set,4,1)
+		var gambler = Gambler.new(1)
 	for i in 5:
 		chars.spawn_card("Ahab.tres")
 		hand.spawn_card("Ahab.tres")
