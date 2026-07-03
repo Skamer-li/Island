@@ -13,7 +13,8 @@ func spawn_characters(characters_locations_dict : Dictionary[String, int]) -> vo
 		var location_index = i + 1
 		for character_name in characters_locations_dict.keys():
 			if characters_locations_dict[character_name] == location_index:
-				spawn_card(character_name.remove_chars(" "))
+				var character = spawn_card(character_name.remove_chars(" ")) as CharacterCard
+				character.init_attributes()
 				break
 
 func kill_character(character_name : String) -> void:
