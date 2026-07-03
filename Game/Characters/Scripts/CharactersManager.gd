@@ -16,6 +16,7 @@ func spawn_characters(characters_locations_dict : Dictionary[String, int]) -> vo
 		for character_name in characters_locations_dict.keys():
 			if characters_locations_dict[character_name] == location_index:
 				_characters[character_name] = spawn_card(character_name.remove_chars(" "))
+				_characters[character_name].init_attributes()
 				break
 
 func kill_character(character_name : String) -> void:
