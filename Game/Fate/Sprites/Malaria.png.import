@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dawp3xyrkihmi"
-path="res://.godot/imported/Rat.png-0bd3440ab36c8438077aaae75ae80b1f.ctex"
+uid="uid://rhpl3kb4vari"
+path="res://.godot/imported/Malaria.png-3923c6c4143440c0efaf6b769537dec4.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Game/Fate/Sprites/Rat.png"
-dest_files=["res://.godot/imported/Rat.png-0bd3440ab36c8438077aaae75ae80b1f.ctex"]
+source_file="res://Game/Fate/Sprites/Malaria.png"
+dest_files=["res://.godot/imported/Malaria.png-3923c6c4143440c0efaf6b769537dec4.ctex"]
 
 [params]
 

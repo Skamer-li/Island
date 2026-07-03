@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://rhpl3kb4vari"
-path="res://.godot/imported/Mosquito.png-d1a4dc9d0b50d068aabed8b66b46b57c.ctex"
+uid="uid://dawp3xyrkihmi"
+path="res://.godot/imported/Rats.png-57de0bb3bc4aa4191656c7543218ef7d.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Game/Fate/Sprites/Mosquito.png"
-dest_files=["res://.godot/imported/Mosquito.png-d1a4dc9d0b50d068aabed8b66b46b57c.ctex"]
+source_file="res://Game/Fate/Sprites/Rats.png"
+dest_files=["res://.godot/imported/Rats.png-57de0bb3bc4aa4191656c7543218ef7d.ctex"]
 
 [params]
 

@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="FateInfo" format=3 uid="uid://2icijerea6ta"]
+
+[ext_resource type="Script" uid="uid://dq1uv2d4jyjt7" path="res://Game/Fate/Scripts/FateInfo.gd" id="1_cf5ln"]
+[ext_resource type="Texture2D" uid="uid://vq4k8cwe5g5l" path="res://Game/Fate/Sprites/FateCardBase.png" id="2_pl8c2"]
+
+[resource]
+script = ExtResource("1_cf5ln")
+name = "Malaria"
+texture = ExtResource("2_pl8c2")
+metadata/_custom_type_script = "uid://dq1uv2d4jyjt7"
