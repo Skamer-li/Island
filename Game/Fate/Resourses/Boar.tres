@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="FateInfo" format=3 uid="uid://boqwg5c3t7jsr"]
+
+[ext_resource type="Script" uid="uid://dq1uv2d4jyjt7" path="res://Game/Fate/Scripts/FateInfo.gd" id="1_hq73i"]
+
+[resource]
+script = ExtResource("1_hq73i")
+name = "Boar"
+metadata/_custom_type_script = "uid://dq1uv2d4jyjt7"
