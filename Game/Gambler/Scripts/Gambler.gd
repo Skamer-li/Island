@@ -3,7 +3,6 @@ class_name Gambler
 var _rand = RandomNumberGenerator.new()
 
 const ITEM_DECK_SIZE: int = 30
-const MAX_CHAR_AMOUNT: int = 6
 func _init(_seed: int = 0) -> void:
 	if _seed != 0:
 		_rand.seed = _seed
