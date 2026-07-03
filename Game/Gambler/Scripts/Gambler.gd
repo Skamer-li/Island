@@ -50,7 +50,7 @@ func create_fate_deck(fate_types: Array[String], characters: Array[String]) -> A
 			var fate_card = fate + "_" + character + "_" + symbol + "_" + str(i + 1)
 			
 			fate_deck.append(fate_card)
-	return fate_deck
+	return fate_deck 
 	
 func create_players_to_chars(player_ids: Array[int], characters: Array[String]) -> Dictionary[int,String]:
 	var player_to_char: Dictionary[int,String]

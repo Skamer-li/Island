@@ -15,7 +15,7 @@ func spawn_fate_card() -> FateCard:
 	assert(_gambler != null, "set gambler first")
 	
 	if _fate_deck.is_empty():
-		_update_fate_deck()
+		_generate_fate_deck()
 		
 	var fate_card_string : String = _fate_deck.pop_front()
 	
@@ -29,8 +29,9 @@ func spawn_fate_card() -> FateCard:
 	_current_fate_cards.append(card)
 	return card
 
-func _update_fate_deck() -> void:
-	_fate_deck = _gambler.create_fate_deck(Globals.FATE_TYPES, Globals.CHARACTERS)
+func _generate_fate_deck() -> void:
+	_fate_deck = _gambler.create_fate_deck(Globals.FATE_TYPES, Globals.CHARACTERS)	
+	_fate_deck.assign(_gambler.shuffle(_fate_deck)) 
 
 func _parse_fate_card_info(info : String) -> Dictionary:
 	var string_parts = info.split("_")

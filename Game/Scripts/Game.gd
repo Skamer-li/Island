@@ -14,4 +14,5 @@ func _ready() -> void:
 
 
 func _on_button_pressed() -> void:
+	%CharactersManager.test()
 	%FateManager.spawn_fate_card()

@@ -22,3 +22,8 @@ func spawn_characters(characters_locations_dict : Dictionary[String, int]) -> vo
 func kill_character(character_name : String) -> void:
 	if _characters.has(character_name):
 		_characters[character_name].die()
+
+@rpc("any_peer","call_local")
+func test() -> void:
+	_characters["Cherpack"].hp -= 2
+	
