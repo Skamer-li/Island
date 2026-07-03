@@ -44,7 +44,7 @@ func create_fate_deck(fate_types: Array[String], characters: Array[String]) -> A
 	for fate in fate_types:
 		for i in MAX_CHAR_AMOUNT:
 			var character = pick_random(characters)
-			character.erase(character)
+			characters.erase(character)
 			
 			var symbol = pick_random(FATE_CARD_SYMBOLS)
 			

@@ -8,4 +8,6 @@ func _ready() -> void:
 	# OI oI OIiii oi
 	var gambler = Gambler.new(228)
 	%CharactersManager.spawn_characters(gambler.create_chars_to_locs(arr))
+	%CharactersManager.kill_character("Cherpack")
+	%FateManager.set_gambler(gambler)
 	%FateManager.spawn_fate_card()
