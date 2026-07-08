@@ -2,6 +2,7 @@ extends Node2D
 
 var _gambler : Gambler = Gambler.new(228)
 var _fate_deck : Array[String] = []
+var _chars_to_players : Dictionary[String, int] = {}
 
 func _ready() -> void:
 	if multiplayer.is_server():
@@ -17,10 +18,10 @@ func _initialize_game() -> void:
 	var locations = Globals.LOCATIONS.duplicate(true)
 	locations.resize(players_amount)
 	
-	var chars_to_locs := _gambler.create_chars_to_locs(characters, locations)
-	var chars_to_players := _gambler.create_chars_to_players(characters, MultiplayerManager.players.keys())
-	%CharactersManager.spawn_characters.rpc(chars_to_locs, chars_to_players)
+	_chars_to_players = _gambler.create_chars_to_players(characters, MultiplayerManager.players.keys())
 	
+	var chars_to_locs := _gambler.create_chars_to_locs(characters, locations)
+	%CharactersManager.spawn_characters.rpc(chars_to_locs)
 	%LocationsManager.spawn_locations.rpc(players_amount)
 
 func _spawn_fate_card():
