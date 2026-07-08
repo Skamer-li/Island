@@ -10,14 +10,16 @@ func _ready() -> void:
 	
 func _initialize_game() -> void:
 	var players_amount = MultiplayerManager.players.size()
+	
 	var characters = Globals.CHARACTERS.duplicate(true)
 	characters.resize(players_amount)
 	
-	var chars_to_loc_dict := _gambler.create_chars_to_locs(characters.duplicate(true))
-	%CharactersManager.spawn_characters.rpc(chars_to_loc_dict)
+	var locations = Globals.LOCATIONS.duplicate(true)
+	locations.resize(players_amount)
 	
-	var players_to_chars = _gambler.create_players_to_chars(MultiplayerManager.players.keys(), characters)
-	%CharactersManager.set_ids_to_characters(players_to_chars)
+	var chars_to_locs := _gambler.create_chars_to_locs(characters, locations)
+	var chars_to_players := _gambler.create_chars_to_players(characters, MultiplayerManager.players.keys())
+	%CharactersManager.spawn_characters.rpc(chars_to_locs, chars_to_players)
 	
 	%LocationsManager.spawn_locations.rpc(players_amount)
 
