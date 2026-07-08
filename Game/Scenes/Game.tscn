@@ -39,6 +39,8 @@ card_spread = ExtResource("3_h0auy")
 path_to_resources = "res://Game/Characters/Resources/"
 _card_script = ExtResource("6_ydfsb")
 max_width = 1200.0
+top_height = null
+max_rotation = null
 
 [node name="FateManager" type="Control" parent="." unique_id=177185836]
 unique_name_in_owner = true

@@ -52,24 +52,24 @@ func create_fate_deck(fate_types: Array[String], characters: Array[String]) -> A
 			fate_deck.append(fate_card)
 	return fate_deck 
 	
-func create_players_to_chars(player_ids: Array[int], characters: Array[String]) -> Dictionary[int,String]:
-	var player_to_char: Dictionary[int,String]
+func create_chars_to_players(characters: Array[String], player_ids: Array[int]) -> Dictionary[String, int]:
+	var chars_to_players : Dictionary[String, int]
+	var characters_copy = characters.duplicate(true)
+	
 	for id in player_ids: 
-		var character = pick_random(characters)
-		characters.erase(character)
-		
-		player_to_char[id] = character
+		var character = pick_random(characters_copy)
+		characters_copy.erase(character)
+		chars_to_players[character] = id
 	
-	return player_to_char
+	return chars_to_players
 
-func create_chars_to_locs(characters: Array[String]) -> Dictionary[String,int]:
-	var chars_to_locs : Dictionary[String, int]
+func create_chars_to_locs(characters : Array[String], locations : Array[String]) -> Dictionary[String, String]:
+	var chars_to_locs : Dictionary[String, String]
+	var characters_copy = characters.duplicate(true)
 	
-	for i in characters.size():
-		var character = pick_random(characters)
-		characters.erase(character)
-		
-		chars_to_locs[character] = i + 1
-		
+	for location in locations:
+		var character = pick_random(characters_copy)
+		characters_copy.erase(character)
+		chars_to_locs[character] = location
+	
 	return chars_to_locs
-	
