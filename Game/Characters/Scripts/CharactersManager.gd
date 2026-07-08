@@ -3,6 +3,7 @@ class_name CharacterManager
 
 var _characters : Dictionary[String, CharacterCard]
 
+@rpc ("call_local", "reliable")
 func spawn_characters(characters_locations_dict : Dictionary[String, int]) -> void:
 	var characters_amount := characters_locations_dict.size()
 	
@@ -18,6 +19,12 @@ func spawn_characters(characters_locations_dict : Dictionary[String, int]) -> vo
 				_characters[character_name] = spawn_card(character_name.remove_chars(" "))
 				_characters[character_name].init_attributes()
 				break
+				
+func set_ids_to_characters(players_to_chars : Dictionary[int, String]):
+	for id in players_to_chars.keys():
+		var character_name = players_to_chars[id]
+		if _characters.has(character_name):
+			_characters[character_name].player_id = id
 
 func kill_character(character_name : String) -> void:
 	if _characters.has(character_name):

@@ -3,6 +3,7 @@ class_name LocationManager
 
 var _locations : Dictionary[String, LocationCard]
 
+@rpc ("call_local", "reliable")
 func spawn_locations(amount : int):
 	assert(amount >= 1 and amount <= 6, "Invalid locations amount")
 	for i in range(amount):
