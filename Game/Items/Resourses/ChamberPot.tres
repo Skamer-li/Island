@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ItemInfo" format=3 uid="uid://iyoqmtvo5ls5"]
+
+[ext_resource type="Script" uid="uid://fixelyfa53p4" path="res://Game/Items/Scripts/ItemInfo.gd" id="1_a416j"]
+[ext_resource type="Texture2D" uid="uid://bj2age1peinba" path="res://Game/Items/Sprites/ChamberPot.png" id="2_vbd5w"]
+
+[resource]
+script = ExtResource("1_a416j")
+type = 3
+name = "Chamber Pot"
+texture = ExtResource("2_vbd5w")
+metadata/_custom_type_script = "uid://fixelyfa53p4"

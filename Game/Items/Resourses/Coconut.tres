@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="ItemInfo" format=3 uid="uid://cfg45e70saxbn"]
+
+[ext_resource type="Script" uid="uid://fixelyfa53p4" path="res://Game/Items/Scripts/ItemInfo.gd" id="1_v7ayy"]
+[ext_resource type="Texture2D" uid="uid://6dg8vy5uuplf" path="res://Game/Items/Sprites/Coconut.png" id="2_0a2l5"]
+
+[resource]
+script = ExtResource("1_v7ayy")
+name = "Coconut"
+texture = ExtResource("2_0a2l5")
+metadata/_custom_type_script = "uid://fixelyfa53p4"

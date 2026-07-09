@@ -35,8 +35,13 @@ func _generate_fate_deck() -> void:
 	_fate_deck = _gambler.create_fate_deck(Globals.FATE_TYPES, Globals.CHARACTERS)	
 	_fate_deck.assign(_gambler.shuffle(_fate_deck)) 
 
+func _add_card_to(character : String, card : String) -> void:
+	%ItemsManager.spawn_item_card.rpc_id(_chars_to_players[character], card)
+
 func _on_button_pressed() -> void:
 	_spawn_fate_card()
+	if multiplayer.is_server():
+		_add_card_to("First Mate", "Coconut")
 
 func _test() -> void:
 	%LocationsManager.spawn_locations(4)

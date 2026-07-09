@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ItemInfo" format=3 uid="uid://dip785o38ro6u"]
+
+[ext_resource type="Script" uid="uid://fixelyfa53p4" path="res://Game/Items/Scripts/ItemInfo.gd" id="1_2dutp"]
+[ext_resource type="Texture2D" uid="uid://c2shxmx6mmxp" path="res://Game/Items/Sprites/Tent.png" id="2_nhb5n"]
+
+[resource]
+script = ExtResource("1_2dutp")
+type = 2
+name = "Tent"
+texture = ExtResource("2_nhb5n")
+metadata/_custom_type_script = "uid://fixelyfa53p4"

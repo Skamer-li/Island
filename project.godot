@@ -37,7 +37,7 @@ naming/script_name_casing=1
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/godot-neovim/plugin.cfg")
+enabled=PackedStringArray()
 
 [global_group]
 

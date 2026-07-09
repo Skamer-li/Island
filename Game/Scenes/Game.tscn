@@ -8,32 +8,21 @@
 [ext_resource type="Script" uid="uid://oae0wk5sq2ss" path="res://Game/Characters/Scripts/CharacterCard.gd" id="6_ydfsb"]
 [ext_resource type="Script" uid="uid://brwt4owin5qff" path="res://Game/Fate/Scripts/FateManager.gd" id="7_ydfsb"]
 [ext_resource type="Script" uid="uid://c4vbjuil2buy4" path="res://Game/Fate/Scripts/FateCard.gd" id="8_t2xws"]
+[ext_resource type="Script" uid="uid://yj2grwqm0tkj" path="res://Game/Items/Scripts/ItemsManager.gd" id="9_w76w2"]
+[ext_resource type="Resource" uid="uid://dv8d7vx8toa1i" path="res://CardSystem/Spreads/HandSpread.tres" id="10_qagud"]
+[ext_resource type="Script" uid="uid://cfjc7mny570s6" path="res://Game/Items/Scripts/ItemCard.gd" id="11_dd4jq"]
 
 [node name="Game" type="Node2D" unique_id=614642981]
 script = ExtResource("1_f48nx")
-
-[node name="LocationsManager" type="Control" parent="." unique_id=736450881]
-unique_name_in_owner = true
-layout_mode = 3
-anchors_preset = 0
-offset_left = 260.0
-offset_top = 490.0
-offset_right = 260.0
-offset_bottom = 490.0
-script = ExtResource("2_4hm0i")
-card_spread = ExtResource("3_h0auy")
-path_to_resources = "res://Game/Locations/Resources/"
-_card_script = ExtResource("4_6socv")
-max_width = 1200.0
 
 [node name="CharactersManager" type="Control" parent="." unique_id=2130983092]
 unique_name_in_owner = true
 layout_mode = 3
 anchors_preset = 0
 offset_left = 260.0
-offset_top = 170.0
+offset_top = 50.0
 offset_right = 260.0
-offset_bottom = 170.0
+offset_bottom = 50.0
 script = ExtResource("5_6socv")
 card_spread = ExtResource("3_h0auy")
 path_to_resources = "res://Game/Characters/Resources/"
@@ -42,19 +31,46 @@ max_width = 1200.0
 top_height = null
 max_rotation = null
 
+[node name="LocationsManager" type="Control" parent="." unique_id=736450881]
+unique_name_in_owner = true
+layout_mode = 3
+anchors_preset = 0
+offset_left = 260.0
+offset_top = 370.0
+offset_right = 260.0
+offset_bottom = 370.0
+script = ExtResource("2_4hm0i")
+card_spread = ExtResource("3_h0auy")
+path_to_resources = "res://Game/Locations/Resources/"
+_card_script = ExtResource("4_6socv")
+max_width = 1200.0
+
 [node name="FateManager" type="Control" parent="." unique_id=177185836]
 unique_name_in_owner = true
 layout_mode = 3
 anchors_preset = 0
 offset_left = 260.0
-offset_top = 810.0
+offset_top = 690.0
 offset_right = 260.0
-offset_bottom = 810.0
+offset_bottom = 690.0
 script = ExtResource("7_ydfsb")
 card_spread = ExtResource("3_h0auy")
 path_to_resources = "res://Game/Fate/Resourses/"
 _card_script = ExtResource("8_t2xws")
 max_width = 1200.0
+
+[node name="ItemsManager" type="Control" parent="." unique_id=630789365]
+unique_name_in_owner = true
+layout_mode = 3
+anchors_preset = 0
+offset_left = 260.0
+offset_top = 1020.0
+offset_right = 260.0
+offset_bottom = 1020.0
+script = ExtResource("9_w76w2")
+card_spread = ExtResource("10_qagud")
+path_to_resources = "res://Game/Items/Resourses/"
+_card_script = ExtResource("11_dd4jq")
 
 [node name="Button" type="Button" parent="." unique_id=1533858730]
 offset_left = 19.0

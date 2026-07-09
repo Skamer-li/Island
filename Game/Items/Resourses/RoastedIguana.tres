@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="ItemInfo" format=3 uid="uid://b61kc7n8n2i74"]
+
+[ext_resource type="Script" uid="uid://fixelyfa53p4" path="res://Game/Items/Scripts/ItemInfo.gd" id="1_6e2b5"]
+[ext_resource type="Texture2D" uid="uid://jhhspdobjs6m" path="res://Game/Items/Sprites/RoastedIguana.png" id="2_fga14"]
+
+[resource]
+script = ExtResource("1_6e2b5")
+name = "Roasted Iguana"
+texture = ExtResource("2_fga14")
+metadata/_custom_type_script = "uid://fixelyfa53p4"
