@@ -23,6 +23,20 @@ func _initialize_game() -> void:
 	var chars_to_locs := _gambler.create_chars_to_locs(characters, locations)
 	%CharactersManager.spawn_characters.rpc(chars_to_locs)
 	%LocationsManager.spawn_locations.rpc(players_amount)
+	
+	await get_tree().create_timer(1).timeout
+	
+	for character in _chars_to_players:
+		var player_id = _chars_to_players[character]
+		initialize_hud.rpc_id(player_id, character, MultiplayerManager.players[player_id].player_name)
+
+@rpc ("reliable", "call_local")
+func initialize_hud(character_name : String, player_name : String):
+	%CharacterHUD.initialize(%CharactersManager.get_character(character_name), player_name)
+
+func _generate_fate_deck() -> void:
+	_fate_deck = _gambler.create_fate_deck(Globals.FATE_TYPES, Globals.CHARACTERS)	
+	_fate_deck.assign(_gambler.shuffle(_fate_deck)) 
 
 func _spawn_fate_card():
 	if multiplayer.is_server():
@@ -30,10 +44,6 @@ func _spawn_fate_card():
 			_generate_fate_deck()
 		var fate_card_string : String = _fate_deck.pop_front()
 		%FateManager.spawn_fate_card.rpc(fate_card_string)
-
-func _generate_fate_deck() -> void:
-	_fate_deck = _gambler.create_fate_deck(Globals.FATE_TYPES, Globals.CHARACTERS)	
-	_fate_deck.assign(_gambler.shuffle(_fate_deck)) 
 
 func _add_card_to(character : String, card : String) -> void:
 	%ItemsManager.spawn_item_card.rpc_id(_chars_to_players[character], card)

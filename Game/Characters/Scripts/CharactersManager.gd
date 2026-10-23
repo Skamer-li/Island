@@ -3,6 +3,9 @@ class_name CharacterManager
 
 var _characters : Dictionary[String, CharacterCard]
 
+func get_character(character_name : String):
+	return _characters[character_name]
+
 @rpc ("call_local", "reliable")
 func spawn_characters(chars_to_locs : Dictionary[String, String]) -> void:
 	# we assume here that given loactions are in the right order

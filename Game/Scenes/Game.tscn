@@ -11,6 +11,7 @@
 [ext_resource type="Script" uid="uid://yj2grwqm0tkj" path="res://Game/Items/Scripts/ItemsManager.gd" id="9_w76w2"]
 [ext_resource type="Resource" uid="uid://dv8d7vx8toa1i" path="res://CardSystem/Spreads/HandSpread.tres" id="10_qagud"]
 [ext_resource type="Script" uid="uid://cfjc7mny570s6" path="res://Game/Items/Scripts/ItemCard.gd" id="11_dd4jq"]
+[ext_resource type="PackedScene" uid="uid://c5pi06dddwcoq" path="res://Game/Characters/Scenes/CharacterHud.tscn" id="12_dd4jq"]
 
 [node name="Game" type="Node2D" unique_id=614642981]
 script = ExtResource("1_f48nx")
@@ -28,8 +29,6 @@ card_spread = ExtResource("3_h0auy")
 path_to_resources = "res://Game/Characters/Resources/"
 _card_script = ExtResource("6_ydfsb")
 max_width = 1200.0
-top_height = null
-max_rotation = null
 
 [node name="LocationsManager" type="Control" parent="." unique_id=736450881]
 unique_name_in_owner = true
@@ -63,10 +62,10 @@ max_width = 1200.0
 unique_name_in_owner = true
 layout_mode = 3
 anchors_preset = 0
-offset_left = 260.0
-offset_top = 1020.0
-offset_right = 260.0
-offset_bottom = 1020.0
+offset_left = 500.0
+offset_top = 600.0
+offset_right = 500.0
+offset_bottom = 600.0
 script = ExtResource("9_w76w2")
 card_spread = ExtResource("10_qagud")
 path_to_resources = "res://Game/Items/Resourses/"
@@ -77,5 +76,17 @@ offset_left = 19.0
 offset_top = 369.0
 offset_right = 89.0
 offset_bottom = 450.0
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=1623497596]
+
+[node name="CharacterHUD" parent="UI" unique_id=467003597 instance=ExtResource("12_dd4jq")]
+unique_name_in_owner = true
+anchors_preset = 2
+anchor_top = 1.0
+anchor_right = 0.0
+offset_top = -300.0
+offset_right = 450.0
+grow_horizontal = 1
+grow_vertical = 0
 
 [connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
