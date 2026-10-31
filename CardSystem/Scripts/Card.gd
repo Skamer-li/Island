@@ -27,6 +27,7 @@ signal set_pos_back(Card)
 signal adjust_index_on_pos(Card)
 
 func _ready() -> void:
+	print("Card._ready on ", name, " | info = ", info, " | texture node = ", texture)
 	# Code expects Card Manager to be a parent of the cards, if you want to change it, notify me (@UglRar)	
 	assert(get_parent() is CardManager, "Cards can only be children of a hand node")
 	assert(info)

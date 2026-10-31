@@ -2,22 +2,23 @@
 
 [ext_resource type="Script" uid="uid://wfr00bcrnvrg" path="res://Game/Characters/Scripts/CharacterInfoSetter.gd" id="1_8af64"]
 
-[node name="CharacterHUD" type="Control" unique_id=467003597 node_paths=PackedStringArray("character_name_label", "power_label", "food_label", "visible_items_label", "hidden_items_label")]
-custom_minimum_size = Vector2(450, 300)
+[node name="CharacterHUD" type="Control" unique_id=467003597 node_paths=PackedStringArray("character_name_label", "hp_label", "power_label", "food_label", "equipment_label", "hidden_items_label")]
+custom_minimum_size = Vector2(450, 350)
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_top = 780.0
+offset_top = 730.0
 offset_right = -1470.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_8af64")
 character_name_label = NodePath("Panel/MarginContainer/VBoxContainer/CharName")
+hp_label = NodePath("Panel/MarginContainer/VBoxContainer/Hp")
 power_label = NodePath("Panel/MarginContainer/VBoxContainer/Power")
 food_label = NodePath("Panel/MarginContainer/VBoxContainer/Food")
-visible_items_label = NodePath("Panel/MarginContainer/VBoxContainer/VisibleItems")
-hidden_items_label = NodePath("Panel/MarginContainer/VBoxContainer/HiddenItems")
+equipment_label = NodePath("Panel/MarginContainer/VBoxContainer/Equipment")
+hidden_items_label = NodePath("Panel/MarginContainer/VBoxContainer/Hidden Items")
 
 [node name="Panel" type="Panel" parent="." unique_id=920742939]
 layout_mode = 1
@@ -50,6 +51,11 @@ theme_override_font_sizes/font_size = 36
 text = "Cherpack"
 horizontal_alignment = 1
 
+[node name="Hp" type="Label" parent="Panel/MarginContainer/VBoxContainer" unique_id=1817721502]
+layout_mode = 2
+theme_override_font_sizes/font_size = 36
+text = "Hp : 228"
+
 [node name="Power" type="Label" parent="Panel/MarginContainer/VBoxContainer" unique_id=1276617743]
 layout_mode = 2
 theme_override_font_sizes/font_size = 36
@@ -60,12 +66,12 @@ layout_mode = 2
 theme_override_font_sizes/font_size = 36
 text = "Food : 0"
 
-[node name="VisibleItems" type="Label" parent="Panel/MarginContainer/VBoxContainer" unique_id=1347152146]
+[node name="Equipment" type="Label" parent="Panel/MarginContainer/VBoxContainer" unique_id=1347152146]
 layout_mode = 2
 theme_override_font_sizes/font_size = 36
-text = "Visible Items : 0"
+text = "Equipment : 0"
 
-[node name="HiddenItems" type="Label" parent="Panel/MarginContainer/VBoxContainer" unique_id=1321389291]
+[node name="Hidden Items" type="Label" parent="Panel/MarginContainer/VBoxContainer" unique_id=1321389291]
 layout_mode = 2
 theme_override_font_sizes/font_size = 36
 text = "Hidden Items : 0"

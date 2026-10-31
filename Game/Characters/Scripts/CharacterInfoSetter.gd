@@ -3,9 +3,10 @@ class_name CharacterInfoSetter
 
 @export var player_name_label : Label
 @export var character_name_label : Label
+@export var hp_label : Label
 @export var power_label : Label
 @export var food_label : Label
-@export var visible_items_label : Label
+@export var equipment_label : Label
 @export var hidden_items_label : Label
 
 var character : CharacterCard
@@ -23,7 +24,8 @@ func initialize(character : CharacterCard, player_name : String):
 	_set_info()
 
 func _set_info():
+	hp_label.text = "Hp : " + str(character.hp)
 	power_label.text = "Power : " + str(character.strength)
 	food_label.text = "Food : " + str(character.food)
-	visible_items_label.text = "Visible Items : " + str(character.visible_items.size())
-	hidden_items_label.text = "Hidden Items : " + str(character.hidden_items.size())
+	equipment_label.text = "Equipment : " + str(character.equipement.size())
+	hidden_items_label.text = "Hidden Items : " + str(character.hand_items.size())

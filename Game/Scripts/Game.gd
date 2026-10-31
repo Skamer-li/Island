@@ -23,14 +23,12 @@ func _initialize_game() -> void:
 	var chars_to_locs := _gambler.create_chars_to_locs(characters, locations)
 	%CharactersManager.spawn_characters.rpc(chars_to_locs)
 	%LocationsManager.spawn_locations.rpc(players_amount)
-	
-	await get_tree().create_timer(1).timeout
-	
+		
 	for character in _chars_to_players:
 		var player_id = _chars_to_players[character]
 		initialize_hud.rpc_id(player_id, character, MultiplayerManager.players[player_id].player_name)
 
-@rpc ("reliable", "call_local")
+@rpc ("call_local", "reliable")
 func initialize_hud(character_name : String, player_name : String):
 	%CharacterHUD.initialize(%CharactersManager.get_character(character_name), player_name)
 
@@ -45,18 +43,17 @@ func _spawn_fate_card():
 		var fate_card_string : String = _fate_deck.pop_front()
 		%FateManager.spawn_fate_card.rpc(fate_card_string)
 
-func _add_card_to(character : String, card : String) -> void:
-	%ItemsManager.spawn_item_card.rpc_id(_chars_to_players[character], card)
+func _add_item_to_character(character_name : String, item_name : String) -> void:
+	if multiplayer.is_server():
+		var player_id := _chars_to_players[character_name]
+		%ItemsManager.spawn_item_card.rpc_id(player_id, item_name)
+		%CharactersManager.add_item_to_character.rpc_id(player_id, character_name, item_name)
 
 func _on_button_pressed() -> void:
 	_spawn_fate_card()
-	if multiplayer.is_server():
-		_add_card_to("First Mate", "Coconut")
+	_add_item_to_character("First Mate", "Coconut")
 
 func _test() -> void:
 	%LocationsManager.spawn_locations(4)
 	%LocationsManager.close_location("Beach")
 	var arr :Array[String]= ["Cherpack" , "First Mate", "Milady", "The Kid"]
-	# OI oI OIiii oi
-	
-	%CharactersManager.kill_character("Cherpack")

@@ -1,4 +1,5 @@
 extends CardManager
+class_name  FateManager
 
 const FATE_ATTRIBUTES_AMOUNT := 4
 
