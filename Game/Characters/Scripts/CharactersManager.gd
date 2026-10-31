@@ -14,7 +14,6 @@ func spawn_characters(chars_to_locs : Dictionary[String, String]) -> void:
 		_characters[character_name] = spawn_card(character_name.remove_chars(" "))
 		_characters[character_name].initialize(chars_to_locs[character_name])
 
-@rpc ("call_local", "reliable")
 func add_item_to_character(character_name : String, item_name : String):
 	assert(_characters.has(character_name), "Invalid character")
 	_characters[character_name].add_item(item_name)

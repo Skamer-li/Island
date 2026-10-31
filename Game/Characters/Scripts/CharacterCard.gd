@@ -14,9 +14,7 @@ var is_alive : bool = true
 var location : String
 
 var hand_items : Array[String]
-var equipement : Array[String]
-
-var sync_config := SceneReplicationConfig.new()
+var equipment : Array[String]
 
 signal update_hud # for the future hud updated when character takes damage, recieves a card, etc...
 
@@ -32,28 +30,42 @@ func get_character_name() -> String:
 func get_power() -> int:
 	return strength # termorary, will be replaced by strength + item bonuses
 
-func _init_sync_config() -> void:	
-	sync_config.add_property(".:hp")
-	sync_config.add_property(".:food")
-	sync_config.add_property(".:is_alive")
-	sync_config.add_property(".:location")
+func _refresh_visuals() -> void:
+	if not is_alive:
+		texture.texture = _card_info.texture_dead
 
-func _create_multiplayer_synchronizer() -> void:
-	var multiplayer_sync = MultiplayerSynchronizer.new()
-	multiplayer_sync.replication_config = sync_config
-	add_child(multiplayer_sync)	
+@rpc ("authority", "call_remote", "reliable")
+func sync_info(new_hp : int, 
+			new_food : int, 
+			new_is_alive : bool, 
+			new_location : String, 
+			new_hand_items : Array[String],
+			new_equipment : Array[String]) -> void:
+	hp = new_hp
+	food = new_food
+	is_alive = new_is_alive
+	location = new_location
+	hand_items.assign(new_hand_items)
+	equipment.assign(new_equipment)
+	_refresh_visuals()
+	update_hud.emit()
+
+func sync_and_update():
+	if not multiplayer.is_server():
+		return
+	sync_info.rpc(hp, food, is_alive, location, hand_items, equipment)
+	_refresh_visuals()
+	update_hud.emit()
 
 func initialize(location : String) -> void:
 	self.location = location
-	_init_sync_config()
-	_create_multiplayer_synchronizer()
+	sync_and_update()
 
-@rpc ("call_local", "reliable")
 func add_item(item_name : String) -> void:
 	hand_items.append(item_name)
-	update_hud.emit()
+	sync_and_update()
 
 func die() -> void:
-	texture.texture = _card_info.texture_dead
 	is_alive = false
+	sync_and_update()
 	

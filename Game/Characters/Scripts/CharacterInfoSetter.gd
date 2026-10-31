@@ -27,5 +27,5 @@ func _set_info():
 	hp_label.text = "Hp : " + str(character.hp)
 	power_label.text = "Power : " + str(character.strength)
 	food_label.text = "Food : " + str(character.food)
-	equipment_label.text = "Equipment : " + str(character.equipement.size())
+	equipment_label.text = "Equipment : " + str(character.equipment.size())
 	hidden_items_label.text = "Hidden Items : " + str(character.hand_items.size())

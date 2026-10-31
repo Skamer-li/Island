@@ -47,7 +47,7 @@ func _add_item_to_character(character_name : String, item_name : String) -> void
 	if multiplayer.is_server():
 		var player_id := _chars_to_players[character_name]
 		%ItemsManager.spawn_item_card.rpc_id(player_id, item_name)
-		%CharactersManager.add_item_to_character.rpc_id(player_id, character_name, item_name)
+		%CharactersManager.add_item_to_character(character_name, item_name)
 
 func _on_button_pressed() -> void:
 	_spawn_fate_card()
