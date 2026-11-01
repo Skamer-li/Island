@@ -7,7 +7,7 @@
 [resource]
 script = ExtResource("1_qkynh")
 texture_dead = ExtResource("3_fa2dx")
-strength = 6
+strength = 5
 name = "Snob"
 texture = ExtResource("2_1vfib")
 metadata/_custom_type_script = "uid://ckioiofe6srfe"

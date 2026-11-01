@@ -12,14 +12,14 @@ func _ready() -> void:
 		MultiplayerManager.player_connected.connect(_show_start_button)
 		MultiplayerManager.player_disconnected.connect(_remove_player)
 		_add_player(1, MultiplayerManager.player_info) # Add host
-		%RoomName.text = MultiplayerManager.player_info.get_player_name() + "'s room"
+		%RoomName.text = MultiplayerManager.player_info.player_name + "'s room"
 	else:
 		MultiplayerManager.server_disconnected.connect(_on_disconnect_pressed)
 
 func _add_player(player_id: int, player_info: PlayerInfo) -> void:
 	if multiplayer.is_server():
 		var player_to_add = _player_node.instantiate()
-		player_to_add.set_player_name(player_info.get_player_name())
+		player_to_add.set_player_name(player_info.player_name)
 		%PlayerContainer.add_child(player_to_add, true)
 		_player_nodes[player_id] = player_to_add
 		

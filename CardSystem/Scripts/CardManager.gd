@@ -23,6 +23,7 @@ func _ready() -> void:
 	assert(!_card_types.is_empty(),"There are no card resources loaded. Card cannot be drawn without them")
 
 func spawn_card(card_info_key : String, card_scene := _card_scene) -> Card:
+	assert(_card_types.has(card_info_key), "Wrong card name")
 	var card = card_scene.instantiate()
 	card.set_script(_card_script)
 	card.info = _card_types[card_info_key]
@@ -30,9 +31,6 @@ func spawn_card(card_info_key : String, card_scene := _card_scene) -> Card:
 	card.adjust_index_on_pos.connect(adjust_card_index)
 	add_child(card)
 	return card
-	
-# func remove_card() -> void:
-# 	pass
 
 func swap_card_indices(card1 : Card, card2: Card) -> void:
 	var i1 = card1.get_index()

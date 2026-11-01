@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="ItemInfo" format=3 uid="uid://dnv06hybvox5i"]
+
+[ext_resource type="Script" uid="uid://fixelyfa53p4" path="res://Game/Items/Scripts/ItemInfo.gd" id="1_4bmwh"]
+[ext_resource type="Texture2D" uid="uid://bqk3jhra2h6tw" path="res://Game/Items/Sprites/Medicine.png" id="2_ljjqs"]
+
+[resource]
+script = ExtResource("1_4bmwh")
+name = "Medicine"
+texture = ExtResource("2_ljjqs")
+metadata/_custom_type_script = "uid://fixelyfa53p4"

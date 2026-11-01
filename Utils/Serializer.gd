@@ -34,7 +34,7 @@ func _parse_json_string(json_string: String) -> Dictionary:
 
 func _serialize_player_info(object: PlayerInfo) -> String:
 	var dict = {
-		player_name = object.get_player_name()
+		player_name = object.player_name
 	}
 	return JSON.stringify(dict)
 	

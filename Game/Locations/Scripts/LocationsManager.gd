@@ -13,6 +13,6 @@ func spawn_locations(amount : int):
 				_locations[location_info.name] = spawn_card(location_info.name)
 				break
 
-func close_location(location : String):
-	if _locations.has(location):
-		_locations[location].close()
+func close_location(location_name : String):
+	assert(_locations.has(location_name), "Invalid location")
+	_locations[location_name].close()

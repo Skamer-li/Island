@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ItemInfo" format=3 uid="uid://b2lvcv0yj2t3q"]
+
+[ext_resource type="Script" uid="uid://fixelyfa53p4" path="res://Game/Items/Scripts/ItemInfo.gd" id="1_ns6o5"]
+[ext_resource type="Texture2D" uid="uid://dbkhewrcr8fng" path="res://Game/Items/Sprites/Monocle.png" id="2_qwrru"]
+
+[resource]
+script = ExtResource("1_ns6o5")
+type = 1
+name = "Monocle"
+texture = ExtResource("2_qwrru")
+metadata/_custom_type_script = "uid://fixelyfa53p4"
