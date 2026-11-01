@@ -12,6 +12,7 @@
 [ext_resource type="Resource" uid="uid://dv8d7vx8toa1i" path="res://CardSystem/Spreads/HandSpread.tres" id="10_qagud"]
 [ext_resource type="Script" uid="uid://cfjc7mny570s6" path="res://Game/Items/Scripts/ItemCard.gd" id="11_dd4jq"]
 [ext_resource type="PackedScene" uid="uid://c5pi06dddwcoq" path="res://Game/Characters/Scenes/CharacterHud.tscn" id="12_dd4jq"]
+[ext_resource type="PackedScene" uid="uid://cq56mvpqlsbwd" path="res://Game/PlayerTurnPhase/Scenes/PlayerTurnPhase.tscn" id="12_nraes"]
 
 [node name="Game" type="Node2D" unique_id=614642981]
 script = ExtResource("1_f48nx")
@@ -70,6 +71,9 @@ script = ExtResource("9_w76w2")
 card_spread = ExtResource("10_qagud")
 path_to_resources = "res://Game/Items/Resourses/"
 _card_script = ExtResource("11_dd4jq")
+
+[node name="PlayerTurnPhase" parent="." unique_id=99245748 instance=ExtResource("12_nraes")]
+unique_name_in_owner = true
 
 [node name="Button" type="Button" parent="." unique_id=1533858730]
 offset_left = 19.0

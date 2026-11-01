@@ -3,6 +3,7 @@ extends Node2D
 var _gambler : Gambler = Gambler.new(228)
 var _fate_deck : Array[String] = []
 var _chars_to_players : Dictionary[String, int] = {}
+var _locations : Array[String]
 
 # GAME INITIALIZATION
 
@@ -19,11 +20,11 @@ func _initialize_game() -> void:
 	var players_amount = MultiplayerManager.players.size()
 	var characters = Globals.CHARACTERS.duplicate(true)
 	characters.resize(players_amount)
-	var locations = Globals.LOCATIONS.duplicate(true)
-	locations.resize(players_amount)
+	_locations = Globals.LOCATIONS.duplicate(true)
+	_locations.resize(players_amount)
 	
 	_chars_to_players = _gambler.create_chars_to_players(characters, MultiplayerManager.players.keys())
-	var chars_to_locs := _gambler.create_chars_to_locs(characters, locations)
+	var chars_to_locs := _gambler.create_chars_to_locs(characters, _locations)
 	
 	# spawn characters and locations
 	%CharactersManager.spawn_characters.rpc(chars_to_locs)
@@ -39,7 +40,15 @@ func _initialize_game() -> void:
 
 func _loop():
 	while true:
-		pass
+		# player turns
+		for location_name in _locations:
+			if %LocationsManager.is_location_open(location_name):
+				var character : CharacterCard = %CharactersManager.get_character_by_location(location_name)
+				assert(character != null, "Character with this location wans't found")
+				assert(character.is_alive, "This character is dead")
+				%PlayerTurnPhase.execute(character)
+				
+		
 
 
 # FATE MANAGEMENT
@@ -70,7 +79,7 @@ func _add_item_to_character(character_name : String, item_name : String) -> void
 func _on_button_pressed() -> void:
 	_spawn_fate_card()
 	_add_item_to_character("First Mate", "Coconut")
-	%LocationsManager.close_location("Beach")
+	#%LocationsManager.close_location("Beach")
 
 func _test() -> void:
 	%LocationsManager.spawn_locations(4)

@@ -6,6 +6,12 @@ var _characters : Dictionary[String, CharacterCard]
 func get_character(character_name : String) -> CharacterCard:
 	assert(_characters.has(character_name), "Invalid character")
 	return _characters[character_name]
+	
+func get_character_by_location(location_name : String) -> CharacterCard:
+	for character : CharacterCard in _characters.values():
+		if character.location == location_name:
+			return character
+	return null
 
 @rpc ("call_local", "reliable")
 func spawn_characters(chars_to_locs : Dictionary[String, String]) -> void:
