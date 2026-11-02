@@ -11,7 +11,7 @@ func _ready() -> void:
 		MultiplayerManager.all_players_loaded.connect(_initialize_game)
 	MultiplayerManager.player_loaded.rpc()
 
-@rpc ("call_local", "reliable")
+@rpc("authority", "call_local", "reliable")
 func _initialize_hud(character_name : String, player_name : String):
 	%CharacterHUD.initialize(%CharactersManager.get_character(character_name), player_name)
 
@@ -26,8 +26,8 @@ func _initialize_game() -> void:
 	var chars_to_locs := _gambler.create_chars_to_locs(characters, _locations)
 	
 	# spawn characters and locations
-	%CharactersManager.spawn_characters.rpc(chars_to_locs)
-	%LocationsManager.spawn_locations.rpc(players_amount)
+	%CharactersManager.spawn_characters(chars_to_locs)
+	%LocationsManager.spawn_locations(players_amount)
 	
 	# hud initialization for each player
 	for character in _chars_to_players:
@@ -64,7 +64,7 @@ func _loop():
 		%HungerPhase.execute(characters)
 		
 		# end turn 
-		%FateManager.clear_fate_cards.rpc()
+		%FateManager.clear_fate_cards()
 		# plus add some animation or whatever
 
 
@@ -81,7 +81,7 @@ func _spawn_fate_card() -> void:
 func _add_item_to_character(character_name : String, item_name : String) -> void:
 	if multiplayer.is_server():
 		var player_id := _chars_to_players[character_name]
-		%ItemsManager.spawn_item_card.rpc_id(player_id, item_name)
+		%ItemsManager.spawn_item_card(player_id, item_name)
 		%CharactersManager.add_item_to_character(character_name, item_name)
 
 
