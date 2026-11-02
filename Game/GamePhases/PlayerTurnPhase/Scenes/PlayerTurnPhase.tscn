@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cq56mvpqlsbwd"]
 
-[ext_resource type="Script" uid="uid://b2bmjhft3gm1b" path="res://Game/PlayerTurnPhase/Scripts/PlayerTurnPhase.gd" id="1_3lrta"]
+[ext_resource type="Script" uid="uid://b2bmjhft3gm1b" path="res://Game/GamePhases/PlayerTurnPhase/Scripts/PlayerTurnPhase.gd" id="1_3lrta"]
 
 [node name="PlayerTurnPhase" type="Control" unique_id=99245748]
 layout_mode = 3

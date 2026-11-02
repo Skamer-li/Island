@@ -49,8 +49,17 @@ func _loop():
 				%PlayerTurnPhase.execute(character)
 				
 		# lookout
+		var signal_fire_amount = 0 # will be replaced by a proper signal fire logic aka %SignalFire.amount
+		%LookoutPhase.execute(signal_fire_amount)
 		
-
+		# fate resolving
+		var characters : Array[CharacterCard] = %CharactersManager.get_alive_characters()
+		var locations : Array[LocationCard] = %LocationsManager.get_open_locations()
+		var fate : Array[FateCard] = %FateManager.get_current_fate_cards()
+		assert(characters.size() == locations.size() and locations.size() == fate.size(), "amount of all attributes should be the same")
+		
+		%FatePhase.execute(characters, locations, fate)
+		
 
 # FATE MANAGEMENT
 

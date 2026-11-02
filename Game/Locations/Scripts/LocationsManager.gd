@@ -3,6 +3,13 @@ class_name LocationManager
 
 var _locations : Dictionary[String, LocationCard]
 
+func get_open_locations() -> Array[LocationCard]:
+	var locations : Array[LocationCard] = []
+	for location : LocationCard in _locations.values():
+		if location.is_open:
+			locations.append(location)
+	return locations
+
 @rpc ("call_local", "reliable")
 func spawn_locations(amount : int) -> void:
 	assert(amount >= 1 and amount <= 6, "Invalid locations amount")

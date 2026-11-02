@@ -12,6 +12,13 @@ func get_character_by_location(location_name : String) -> CharacterCard:
 		if character.location == location_name:
 			return character
 	return null
+	
+func get_alive_characters() -> Array[CharacterCard]:
+	var characters : Array[CharacterCard] = []
+	for character : CharacterCard in _characters.values():
+		if character.is_alive:
+			characters.append(character)
+	return characters
 
 @rpc ("call_local", "reliable")
 func spawn_characters(chars_to_locs : Dictionary[String, String]) -> void:

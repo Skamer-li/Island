@@ -7,6 +7,9 @@ const FATE_ATTRIBUTES_AMOUNT := 4
 
 var _current_fate_cards : Array[FateCard]
 
+func get_current_fate_cards() -> Array[FateCard]:
+	return _current_fate_cards
+
 @rpc ("call_local", "reliable")
 func spawn_fate_card(fate_card_string : String) -> FateCard:	
 	var parsed_fate = _parse_fate_card_info(fate_card_string)
