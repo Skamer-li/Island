@@ -15,6 +15,7 @@
 [ext_resource type="PackedScene" uid="uid://cq56mvpqlsbwd" path="res://Game/GamePhases/PlayerTurnPhase/Scenes/PlayerTurnPhase.tscn" id="12_nraes"]
 [ext_resource type="PackedScene" uid="uid://mujthr1ogmni" path="res://Game/GamePhases/LookoutPhase/Scenes/LookoutPhase.tscn" id="13_kytnq"]
 [ext_resource type="PackedScene" uid="uid://qya6yxa8n1kl" path="res://Game/GamePhases/FatePhase/Scenes/FatePhase.tscn" id="14_ryapu"]
+[ext_resource type="PackedScene" uid="uid://bxlgm1uk3t0o4" path="res://Game/GamePhases/HungerPhase/Scenes/HungerPhase.tscn" id="15_dxc54"]
 
 [node name="Game" type="Node2D" unique_id=614642981]
 script = ExtResource("1_f48nx")
@@ -81,6 +82,9 @@ unique_name_in_owner = true
 unique_name_in_owner = true
 
 [node name="FatePhase" parent="." unique_id=1781845741 instance=ExtResource("14_ryapu")]
+unique_name_in_owner = true
+
+[node name="HungerPhase" parent="." unique_id=1988898448 instance=ExtResource("15_dxc54")]
 unique_name_in_owner = true
 
 [node name="Button" type="Button" parent="." unique_id=1533858730]

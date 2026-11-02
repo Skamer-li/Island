@@ -60,6 +60,13 @@ func _loop():
 		
 		%FatePhase.execute(characters, locations, fate)
 		
+		# hunger 
+		characters = %CharactersManager.get_alive_characters()
+		%HungerPhase.execute(characters)
+		
+		# end turn 
+		%FateManager.clear_fate_cards.rpc()
+		
 
 # FATE MANAGEMENT
 

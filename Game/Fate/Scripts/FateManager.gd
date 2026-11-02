@@ -31,6 +31,7 @@ func _parse_fate_card_info(info : String) -> Dictionary:
 		symbol = string_parts[2],
 		value = string_parts[3] }
 
+@rpc ("reliable", "call_local")
 func clear_fate_cards() -> void:
 	for fate_card in _current_fate_cards:
 		fate_card.queue_free()
