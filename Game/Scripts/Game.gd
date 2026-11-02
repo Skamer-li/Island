@@ -48,6 +48,7 @@ func _loop():
 				assert(character.is_alive, "This character is dead")
 				%PlayerTurnPhase.execute(character)
 				
+		# lookout
 		
 
 
