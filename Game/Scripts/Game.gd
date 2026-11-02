@@ -1,7 +1,6 @@
 extends Node2D
 
 var _gambler : Gambler = Gambler.new(228)
-var _fate_deck : Array[String] = []
 var _chars_to_players : Dictionary[String, int] = {}
 var _locations : Array[String]
 
@@ -34,7 +33,7 @@ func _initialize_game() -> void:
 	for character in _chars_to_players:
 		var player_id = _chars_to_players[character]
 		_initialize_hud.rpc_id(player_id, character, MultiplayerManager.players[player_id].player_name)
-		
+
 
 # MAIN LOOP
 
@@ -66,20 +65,15 @@ func _loop():
 		
 		# end turn 
 		%FateManager.clear_fate_cards.rpc()
-		
+		# plus add some animation or whatever
+
 
 # FATE MANAGEMENT
 
-func _generate_fate_deck() -> void:
-	_fate_deck = _gambler.create_fate_deck(Globals.FATE_TYPES, Globals.CHARACTERS)	
-	_fate_deck.assign(_gambler.shuffle(_fate_deck)) 
-
-func _spawn_fate_card():
-	if multiplayer.is_server():
-		if _fate_deck.is_empty():
-			_generate_fate_deck()
-		var fate_card_string : String = _fate_deck.pop_front()
-		%FateManager.spawn_fate_card.rpc(fate_card_string)
+func _spawn_fate_card() -> void:
+	if not multiplayer.is_server():
+		return
+	%FateManager.spawn_fate_card(_gambler)
 
 
 # ITEM MANAGEMENT
