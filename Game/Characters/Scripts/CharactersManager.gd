@@ -13,6 +13,7 @@ func get_character(character_name : String) -> CharacterCard:
 	return _characters[character_name]
 	
 func get_character_by_location(location_name : String) -> CharacterCard:
+	assert(Globals.LOCATIONS.has(location_name), "Invalid location name")
 	for character : CharacterCard in _characters.values():
 		if character.location == location_name:
 			return character

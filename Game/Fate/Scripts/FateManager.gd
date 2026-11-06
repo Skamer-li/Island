@@ -29,7 +29,8 @@ func _generate_fate_deck(gambler : Gambler) -> void:
 	_fate_deck.assign(gambler.shuffle(_fate_deck)) 
 
 func _parse_fate_card_info(info : String) -> Dictionary:
-	var string_parts = info.split("_")
+	var string_parts := info.split("_")
+	assert(len(string_parts) == FATE_ATTRIBUTES_AMOUNT)
 	if len(string_parts) != FATE_ATTRIBUTES_AMOUNT:
 		return {}
 	return { fate = string_parts[0],
@@ -37,7 +38,7 @@ func _parse_fate_card_info(info : String) -> Dictionary:
 		symbol = string_parts[2],
 		value = string_parts[3] }
 
-@rpc ("reliable", "call_local")
+@rpc ("authority", "call_local", "reliable")
 func _spawn_fate_card(fate_card_string : String) -> FateCard:	
 	var parsed_fate = _parse_fate_card_info(fate_card_string)
 	if parsed_fate == {}:
@@ -49,7 +50,7 @@ func _spawn_fate_card(fate_card_string : String) -> FateCard:
 	_current_fate_cards.append(card)
 	return card
 
-@rpc ("reliable", "call_local")
+@rpc ("authority", "call_local", "reliable")
 func _clear_fate_cards() -> void:
 	for fate_card in _current_fate_cards:
 		fate_card.queue_free()

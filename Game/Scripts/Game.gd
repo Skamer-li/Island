@@ -66,7 +66,7 @@ func _loop():
 		# end turn 
 		%FateManager.clear_fate_cards()
 		# plus add some animation or whatever
-
+	print("THE END!")
 
 # FATE MANAGEMENT
 
