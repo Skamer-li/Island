@@ -22,7 +22,41 @@
 [node name="Game" type="Node2D" unique_id=614642981]
 script = ExtResource("1_f48nx")
 
-[node name="CharacterManager" type="Control" parent="." unique_id=2130983092]
+[node name="PhaseManager" type="Node" parent="." unique_id=1937544185 node_paths=PackedStringArray("initial_phase")]
+script = ExtResource("13_3nrck")
+initial_phase = NodePath("PlayerTurnPhase")
+metadata/_custom_type_script = "uid://dth0txkavaadl"
+
+[node name="PlayerTurnPhase" parent="PhaseManager" unique_id=99245748 node_paths=PackedStringArray("character_manager", "location_manager") instance=ExtResource("12_nraes")]
+unique_name_in_owner = true
+character_manager = NodePath("../../UI/CharacterManager")
+location_manager = NodePath("../../UI/LocationManager")
+next_phase = "LookoutPhase"
+
+[node name="LookoutPhase" parent="PhaseManager" unique_id=994115554 instance=ExtResource("13_kytnq")]
+unique_name_in_owner = true
+next_phase = "FatePhase"
+
+[node name="FatePhase" parent="PhaseManager" unique_id=1781845741 node_paths=PackedStringArray("character_manager", "location_manager", "fate_manager") instance=ExtResource("14_ryapu")]
+unique_name_in_owner = true
+character_manager = NodePath("../../UI/CharacterManager")
+location_manager = NodePath("../../UI/LocationManager")
+fate_manager = NodePath("../../UI/FateManager")
+next_phase = "HungerPhase"
+
+[node name="HungerPhase" parent="PhaseManager" unique_id=1988898448 node_paths=PackedStringArray("character_manager") instance=ExtResource("15_dxc54")]
+unique_name_in_owner = true
+character_manager = NodePath("../../UI/CharacterManager")
+next_phase = "EndPhase"
+
+[node name="EndPhase" parent="PhaseManager" unique_id=385313285 node_paths=PackedStringArray("fate_manager") instance=ExtResource("16_88nt1")]
+unique_name_in_owner = true
+fate_manager = NodePath("../../UI/FateManager")
+next_phase = "PlayerTurnPhase"
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=1623497596]
+
+[node name="CharacterManager" type="Control" parent="UI" unique_id=2130983092]
 unique_name_in_owner = true
 layout_mode = 3
 anchors_preset = 0
@@ -36,7 +70,7 @@ path_to_resources = "res://Game/Characters/Resources/"
 _card_script = ExtResource("6_ydfsb")
 max_width = 1200.0
 
-[node name="LocationManager" type="Control" parent="." unique_id=736450881]
+[node name="LocationManager" type="Control" parent="UI" unique_id=736450881]
 unique_name_in_owner = true
 layout_mode = 3
 anchors_preset = 0
@@ -50,7 +84,7 @@ path_to_resources = "res://Game/Locations/Resources/"
 _card_script = ExtResource("4_6socv")
 max_width = 1200.0
 
-[node name="FateManager" type="Control" parent="." unique_id=177185836]
+[node name="FateManager" type="Control" parent="UI" unique_id=177185836]
 unique_name_in_owner = true
 layout_mode = 3
 anchors_preset = 0
@@ -64,7 +98,7 @@ path_to_resources = "res://Game/Fate/Resourses/"
 _card_script = ExtResource("8_t2xws")
 max_width = 1200.0
 
-[node name="ItemManager" type="Control" parent="." unique_id=630789365]
+[node name="ItemManager" type="Control" parent="UI" unique_id=630789365]
 unique_name_in_owner = true
 layout_mode = 3
 anchors_preset = 0
@@ -77,54 +111,20 @@ card_spread = ExtResource("10_qagud")
 path_to_resources = "res://Game/Items/Resourses/"
 _card_script = ExtResource("11_dd4jq")
 
-[node name="PhaseManager" type="Node" parent="." unique_id=1937544185 node_paths=PackedStringArray("initial_phase")]
-script = ExtResource("13_3nrck")
-initial_phase = NodePath("PlayerTurnPhase")
-metadata/_custom_type_script = "uid://dth0txkavaadl"
-
-[node name="PlayerTurnPhase" parent="PhaseManager" unique_id=99245748 node_paths=PackedStringArray("character_manager", "location_manager") instance=ExtResource("12_nraes")]
-unique_name_in_owner = true
-character_manager = NodePath("../../CharacterManager")
-location_manager = NodePath("../../LocationManager")
-next_phase = "LookoutPhase"
-
-[node name="LookoutPhase" parent="PhaseManager" unique_id=994115554 instance=ExtResource("13_kytnq")]
-unique_name_in_owner = true
-next_phase = "FatePhase"
-
-[node name="FatePhase" parent="PhaseManager" unique_id=1781845741 node_paths=PackedStringArray("character_manager", "location_manager", "fate_manager") instance=ExtResource("14_ryapu")]
-unique_name_in_owner = true
-character_manager = NodePath("../../CharacterManager")
-location_manager = NodePath("../../LocationManager")
-fate_manager = NodePath("../../FateManager")
-next_phase = "HungerPhase"
-
-[node name="HungerPhase" parent="PhaseManager" unique_id=1988898448 node_paths=PackedStringArray("character_manager") instance=ExtResource("15_dxc54")]
-unique_name_in_owner = true
-character_manager = NodePath("../../CharacterManager")
-next_phase = "EndPhase"
-
-[node name="EndPhase" parent="PhaseManager" unique_id=385313285 node_paths=PackedStringArray("fate_manager") instance=ExtResource("16_88nt1")]
-unique_name_in_owner = true
-fate_manager = NodePath("../../FateManager")
-next_phase = "PlayerTurnPhase"
-
-[node name="Button" type="Button" parent="." unique_id=1533858730]
-offset_left = 19.0
-offset_top = 369.0
-offset_right = 89.0
-offset_bottom = 450.0
-
-[node name="UI" type="CanvasLayer" parent="." unique_id=1623497596]
-
 [node name="CharacterHUD" parent="UI" unique_id=467003597 instance=ExtResource("12_dd4jq")]
 unique_name_in_owner = true
 anchors_preset = 2
 anchor_top = 1.0
 anchor_right = 0.0
-offset_top = -300.0
+offset_top = -350.0
 offset_right = 450.0
 grow_horizontal = 1
 grow_vertical = 0
 
-[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
+[node name="Button" type="Button" parent="UI" unique_id=1533858730]
+offset_left = 19.0
+offset_top = 369.0
+offset_right = 89.0
+offset_bottom = 450.0
+
+[connection signal="pressed" from="UI/Button" to="." method="_on_button_pressed"]
