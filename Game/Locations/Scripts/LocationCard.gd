@@ -5,6 +5,9 @@ class_name LocationCard
 
 var is_open := true
 
+func get_location_name() -> String:
+	return _location_info.name
+
 func _refresh_visuals() -> void:
 	if not is_open:
 		texture.texture = _location_info.texture_closed

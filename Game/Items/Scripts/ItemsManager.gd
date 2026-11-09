@@ -1,5 +1,5 @@
 extends CardManager
-class_name ItemsManager
+class_name ItemManager
 
 var _current_item_cards : Array[ItemCard]
 

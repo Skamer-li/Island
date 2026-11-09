@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://sm6xvwfbpmxr"]
+
+[ext_resource type="Script" uid="uid://dp61ahvvne1di" path="res://Game/GamePhases/EndPhase/Scripts/EndPhase.gd" id="1_8di8d"]
+
+[node name="EndPhase" type="Control" unique_id=385313285]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_8di8d")
