@@ -4,6 +4,7 @@ class_name CharacterCard
 @onready var _card_info := info as CharacterInfo
 
 # constant values initialized on creation
+var owner_id : int
 var max_hp : int
 var strength : int
 
@@ -57,7 +58,8 @@ func sync_and_update():
 	_refresh_visuals()
 	update_hud.emit()
 
-func initialize(location : String) -> void:
+func initialize(owner_id : int, location : String) -> void:
+	self.owner_id = owner_id
 	self.location = location
 	sync_and_update()
 
