@@ -29,16 +29,14 @@ func _initialize_game() -> void:
 	_chars_to_players = _gambler.create_chars_to_players(characters, MultiplayerManager.players.keys())
 	var chars_to_locs := _gambler.create_chars_to_locs(characters, _locations)
 	
-	# spawn characters and locations
-	%CharacterManager.spawn_characters(_chars_to_players, chars_to_locs)
-	%LocationManager.spawn_locations(players_amount)
+	#%CharacterManager.spawn_characters(_chars_to_players, chars_to_locs)
+	%LocationManager.spawn_locations(_locations)
 	
-	# hud initialization for each player
-	for character in _chars_to_players:
-		var player_id = _chars_to_players[character]
-		_initialize_hud.rpc_id(player_id, character, MultiplayerManager.players[player_id].player_name)
+	#for character in _chars_to_players:
+		#var player_id = _chars_to_players[character]
+		#_initialize_hud.rpc_id(player_id, character, MultiplayerManager.players[player_id].player_name)
 	
-	game_ready.emit()
+	# game_ready.emit()
 
 
 func _spawn_fate_card() -> void:
@@ -54,8 +52,9 @@ func _add_item_to_character(character_name : String, item_name : String) -> void
 
 
 func _on_button_pressed() -> void:
-	_spawn_fate_card()
-	_add_item_to_character("First Mate", "Coconut")
+	$LocationManager.close_location("Beach")
+	#_spawn_fate_card()
+	#_add_item_to_character("First Mate", "Coconut")
 	#%LocationsManager.close_location("Beach")
 
 

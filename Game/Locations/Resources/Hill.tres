@@ -6,7 +6,6 @@
 
 [resource]
 script = ExtResource("1_b3fsy")
-index = 5
 texture_closed = ExtResource("3_k2ajy")
 name = "Hill"
 texture = ExtResource("2_qx30p")

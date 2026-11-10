@@ -18,14 +18,14 @@ func _ready() -> void:
 	await (owner as Game).game_ready
 	
 	current_phase = initial_phase
-	_transition_to_next_phase(initial_phase.name)
+	current_phase.enter()
 
 func _transition_to_next_phase(next_phase : String) -> void:
 	if not has_node(next_phase):
 		printerr("Phase " + next_phase + " doesn't exist.")
 		return 
 	
-	await get_tree().create_timer(25).timeout # some delay
+	await get_tree().create_timer(5).timeout # some delay
 	
 	current_phase.exit()
 	current_phase = get_node(next_phase)
