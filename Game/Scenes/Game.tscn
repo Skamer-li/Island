@@ -124,7 +124,7 @@ card_spread = ExtResource("10_qagud")
 path_to_resources = "res://Game/Items/Resourses/"
 _card_script = ExtResource("11_dd4jq")
 
-[node name="CharacterHUD" parent="UI" unique_id=467003597 instance=ExtResource("12_dd4jq")]
+[node name="CharacterHUD" parent="UI" unique_id=467003597 node_paths=PackedStringArray("character_manager") instance=ExtResource("12_dd4jq")]
 unique_name_in_owner = true
 anchors_preset = 2
 anchor_top = 1.0
@@ -133,6 +133,7 @@ offset_top = -350.0
 offset_right = 450.0
 grow_horizontal = 1
 grow_vertical = 0
+character_manager = NodePath("../../CharacterManager")
 
 [node name="Button" type="Button" parent="UI" unique_id=1533858730]
 offset_left = 19.0

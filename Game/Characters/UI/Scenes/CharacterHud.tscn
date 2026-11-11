@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://wfr00bcrnvrg" path="res://Game/Characters/UI/Scripts/CharacterInfoSetter.gd" id="1_8af64"]
 
-[node name="CharacterHUD" type="Control" unique_id=467003597 node_paths=PackedStringArray("character_name_label", "hp_label", "power_label", "food_label", "equipment_label", "hidden_items_label")]
+[node name="CharacterHUD" type="Control" unique_id=467003597 node_paths=PackedStringArray("character_name_label", "hp_label", "food_label", "equipment_label", "hidden_items_label")]
 custom_minimum_size = Vector2(450, 350)
 layout_mode = 3
 anchors_preset = 15
@@ -15,7 +15,6 @@ grow_vertical = 2
 script = ExtResource("1_8af64")
 character_name_label = NodePath("Panel/MarginContainer/VBoxContainer/CharName")
 hp_label = NodePath("Panel/MarginContainer/VBoxContainer/Hp")
-power_label = NodePath("Panel/MarginContainer/VBoxContainer/Power")
 food_label = NodePath("Panel/MarginContainer/VBoxContainer/Food")
 equipment_label = NodePath("Panel/MarginContainer/VBoxContainer/Equipment")
 hidden_items_label = NodePath("Panel/MarginContainer/VBoxContainer/Hidden Items")
@@ -55,11 +54,6 @@ horizontal_alignment = 1
 layout_mode = 2
 theme_override_font_sizes/font_size = 36
 text = "Hp : 228"
-
-[node name="Power" type="Label" parent="Panel/MarginContainer/VBoxContainer" unique_id=1276617743]
-layout_mode = 2
-theme_override_font_sizes/font_size = 36
-text = "Power : 322"
 
 [node name="Food" type="Label" parent="Panel/MarginContainer/VBoxContainer" unique_id=1894294740]
 layout_mode = 2

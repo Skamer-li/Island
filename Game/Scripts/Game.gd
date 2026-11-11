@@ -7,17 +7,10 @@ var _locations : Array[String]
 
 signal game_ready
 
-
 func _ready() -> void:
 	if multiplayer.is_server():
 		MultiplayerManager.all_players_loaded.connect(_initialize_game)
 	MultiplayerManager.player_loaded.rpc()
-
-
-@rpc("authority", "call_local", "reliable")
-func _initialize_hud(character_name : String, player_name : String):
-	%CharacterHUD.initialize(%CharacterManager.get_character(character_name), player_name)
-
 
 func _initialize_game() -> void:
 	var players_amount = MultiplayerManager.players.size()
@@ -31,10 +24,6 @@ func _initialize_game() -> void:
 	
 	%CharacterManager.spawn_characters(_chars_to_players, chars_to_locs)
 	%LocationManager.spawn_locations(_locations)
-	
-	#for character in _chars_to_players:
-		#var player_id = _chars_to_players[character]
-		#_initialize_hud.rpc_id(player_id, character, MultiplayerManager.players[player_id].player_name)
 	
 	# game_ready.emit()
 
@@ -58,9 +47,3 @@ func _on_button_pressed() -> void:
 	#_spawn_fate_card()
 	#_add_item_to_character("First Mate", "Coconut")
 	#%LocationsManager.close_location("Beach")
-
-
-func _test() -> void:
-	%LocationManager.spawn_locations(4)
-	%LocationManager.close_location("Beach")
-	var arr :Array[String]= ["Cherpack" , "First Mate", "Milady", "The Kid"]

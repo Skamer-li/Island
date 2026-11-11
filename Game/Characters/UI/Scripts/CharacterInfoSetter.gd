@@ -1,31 +1,45 @@
 extends Control
 class_name CharacterInfoSetter
 
-@export var player_name_label : Label
+@export var character_manager : CharacterManager
+
 @export var character_name_label : Label
 @export var hp_label : Label
-@export var power_label : Label
 @export var food_label : Label
 @export var equipment_label : Label
 @export var hidden_items_label : Label
 
-var character : CharacterCard
+var character : Character
 
-func initialize(character : CharacterCard, player_name : String):
-	# these infos can be left null if they aren't provided
-	if (player_name_label != null and player_name != null): 
-		player_name_label.text = player_name
-		
+func _ready() -> void:
+	character_manager.attach(_set_character)
+
+func _set_character(character : Character) -> void:
+	if character.owner_id != multiplayer.get_unique_id():
+		return 
 	self.character = character
-	character_name_label.text = character.get_character_name()
-		
-	character.update_hud.connect(_set_info)
+	self.character.attribute_changed.connect(_set_attribute)
+	_set_all_attributes()
 	
-	_set_info()
+func _set_all_attributes() -> void:
+	character_name_label.text = character.character_name
+	hp_label.text = _format("Hp", character.hp)
+	food_label.text = _format("Food", character.food)
+	hidden_items_label.text = _format("Hidden Items", character.hand_items.size())
+	equipment_label.text = _format("Equipped Items", character.equipped_items.size())
+	
 
-func _set_info():
-	hp_label.text = "Hp : " + str(character.hp)
-	power_label.text = "Power : " + str(character.strength)
-	food_label.text = "Food : " + str(character.food)
-	equipment_label.text = "Equipment : " + str(character.equipment.size())
-	hidden_items_label.text = "Hidden Items : " + str(character.hand_items.size())
+func _set_attribute(attribute_name : String, new_value : Variant):
+	match attribute_name:
+		"hp": 
+			hp_label.text = _format("Hp", new_value)
+		"food":
+			food_label.text = _format("Food", new_value)
+		"hand_items":
+			hidden_items_label.text = _format("Hidden Items", new_value.size())
+		"equipped_items": 
+			equipment_label.text = _format("Equipped Items", new_value.size())
+
+
+func _format(attribute_name : String, value : Variant) -> String:
+	return "%s : %s" % [attribute_name, str(value)]
