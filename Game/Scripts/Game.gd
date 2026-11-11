@@ -29,7 +29,7 @@ func _initialize_game() -> void:
 	_chars_to_players = _gambler.create_chars_to_players(characters, MultiplayerManager.players.keys())
 	var chars_to_locs := _gambler.create_chars_to_locs(characters, _locations)
 	
-	#%CharacterManager.spawn_characters(_chars_to_players, chars_to_locs)
+	%CharacterManager.spawn_characters(_chars_to_players, chars_to_locs)
 	%LocationManager.spawn_locations(_locations)
 	
 	#for character in _chars_to_players:

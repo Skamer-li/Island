@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c5srfax4ti1"
-path="res://.godot/imported/TheCaptain.png-c346e3862883cf37e041b47070aa2e47.ctex"
+uid="uid://beqdqw4nn4mgw"
+path="res://.godot/imported/MiladyDead.png-9d5d70636352529ad2dc1f7bdb843f9d.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Game/Characters/Sprites/TheCaptain.png"
-dest_files=["res://.godot/imported/TheCaptain.png-c346e3862883cf37e041b47070aa2e47.ctex"]
+source_file="res://Game/Characters/UI/Sprites/MiladyDead.png"
+dest_files=["res://.godot/imported/MiladyDead.png-9d5d70636352529ad2dc1f7bdb843f9d.ctex"]
 
 [params]
 

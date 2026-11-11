@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://c5pi06dddwcoq"]
 
-[ext_resource type="Script" uid="uid://wfr00bcrnvrg" path="res://Game/Characters/Scripts/CharacterInfoSetter.gd" id="1_8af64"]
+[ext_resource type="Script" uid="uid://wfr00bcrnvrg" path="res://Game/Characters/UI/Scripts/CharacterInfoSetter.gd" id="1_8af64"]
 
 [node name="CharacterHUD" type="Control" unique_id=467003597 node_paths=PackedStringArray("character_name_label", "hp_label", "power_label", "food_label", "equipment_label", "hidden_items_label")]
 custom_minimum_size = Vector2(450, 350)

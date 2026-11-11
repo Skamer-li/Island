@@ -1,0 +1,38 @@
+extends Spawner
+class_name CharacterManager
+
+var _characters : Dictionary[String, Character]
+
+func spawn_characters(chars_to_players : Dictionary[String, int], chars_to_locs : Dictionary[String, String]) -> void:
+	if not multiplayer.is_server():
+		return
+	
+	var characters := chars_to_players.keys()
+	for character in characters:
+		var character_info : CharacterInfo = _resources[character.remove_chars(" ")]
+		var owner_id := chars_to_players[character]
+		var location := chars_to_locs[character]
+		spawn_character(owner_id, character_info.name, character_info.strength, location)
+
+func spawn_character(owner_id : int, character_name : String, strength : int, location : String):
+	if !multiplayer.is_server():
+		return
+	var data := {
+		"owner_id" : owner_id,
+		"character_name" : character_name,
+		"strength" : strength,
+		"location" : location
+	}
+	_spawner.spawn(data)
+
+func _spawn(data : Variant) -> Node:
+	var character = Character.new(
+		data.owner_id,
+		data.character_name,
+		data.strength, 
+		data.location
+	)
+	character.name = str(data.owner_id)
+	_characters[data.character_name] = character
+	node_spawned.emit(character)
+	return character

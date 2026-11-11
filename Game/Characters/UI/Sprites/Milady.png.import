@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://8e5e76qoagu4"
-path="res://.godot/imported/Milady.png-1b48a6872f447000419e5da832201c6a.ctex"
+path="res://.godot/imported/Milady.png-1f9add4287efd6f950ead79fe6fee13d.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Game/Characters/Sprites/Milady.png"
-dest_files=["res://.godot/imported/Milady.png-1b48a6872f447000419e5da832201c6a.ctex"]
+source_file="res://Game/Characters/UI/Sprites/Milady.png"
+dest_files=["res://.godot/imported/Milady.png-1f9add4287efd6f950ead79fe6fee13d.ctex"]
 
 [params]
 

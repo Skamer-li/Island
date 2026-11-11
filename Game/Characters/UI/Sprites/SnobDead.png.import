@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://vvpuahsuexr8"
-path="res://.godot/imported/FirstMateDead.png-f18d4b4e7149aedd7997e5bd62882699.ctex"
+uid="uid://gxlqgi5j571g"
+path="res://.godot/imported/SnobDead.png-e11222782f4a2d6310c1743d2391e2a9.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Game/Characters/Sprites/FirstMateDead.png"
-dest_files=["res://.godot/imported/FirstMateDead.png-f18d4b4e7149aedd7997e5bd62882699.ctex"]
+source_file="res://Game/Characters/UI/Sprites/SnobDead.png"
+dest_files=["res://.godot/imported/SnobDead.png-e11222782f4a2d6310c1743d2391e2a9.ctex"]
 
 [params]
 

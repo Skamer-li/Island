@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://br6u1np6a6c20"
-path="res://.godot/imported/TheKidDead.png-66e04cba2c1a8d295ddddafde3cfe177.ctex"
+uid="uid://dchvkoprv1jaa"
+path="res://.godot/imported/AHAB.png-77ba533a02778760c12fc31de1e2becc.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Game/Characters/Sprites/TheKidDead.png"
-dest_files=["res://.godot/imported/TheKidDead.png-66e04cba2c1a8d295ddddafde3cfe177.ctex"]
+source_file="res://Game/Characters/UI/Sprites/AHAB.png"
+dest_files=["res://.godot/imported/AHAB.png-77ba533a02778760c12fc31de1e2becc.ctex"]
 
 [params]
 

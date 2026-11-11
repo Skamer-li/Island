@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://gxlqgi5j571g"
-path="res://.godot/imported/SnobDead.png-4f1498f7b7ffbcf5a7731ad6da5d0ed8.ctex"
+uid="uid://cveoxhqlk34h0"
+path="res://.godot/imported/Cherpack.png-1a7435e7c97aa57f5d7c83e01ff0121a.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Game/Characters/Sprites/SnobDead.png"
-dest_files=["res://.godot/imported/SnobDead.png-4f1498f7b7ffbcf5a7731ad6da5d0ed8.ctex"]
+source_file="res://Game/Characters/UI/Sprites/Cherpack.png"
+dest_files=["res://.godot/imported/Cherpack.png-1a7435e7c97aa57f5d7c83e01ff0121a.ctex"]
 
 [params]
 

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bpj4jhfo8mcjg"
-path="res://.godot/imported/FirstMate.png-9405071e4c6c3ed5c4b0808b021f111a.ctex"
+uid="uid://brgsg6n7hplav"
+path="res://.godot/imported/TheCaptainDead.png-cd3e2a419500eff7411ac8bf4c9c6a23.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Game/Characters/Sprites/FirstMate.png"
-dest_files=["res://.godot/imported/FirstMate.png-9405071e4c6c3ed5c4b0808b021f111a.ctex"]
+source_file="res://Game/Characters/UI/Sprites/TheCaptainDead.png"
+dest_files=["res://.godot/imported/TheCaptainDead.png-cd3e2a419500eff7411ac8bf4c9c6a23.ctex"]
 
 [params]
 

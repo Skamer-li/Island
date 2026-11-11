@@ -1,13 +1,11 @@
-[gd_resource type="Resource" script_class="CharacterInfo" format=3 uid="uid://bsf2e0til6mc7"]
+[gd_resource type="Resource" script_class="CharacterInfo" format=3 uid="uid://bcoyb22yj57ev"]
 
-[ext_resource type="Script" uid="uid://ckioiofe6srfe" path="res://Game/Characters/Scripts/CharacterInfo.gd" id="1_0qgix"]
-[ext_resource type="Texture2D" uid="uid://c5srfax4ti1" path="res://Game/Characters/Sprites/TheCaptain.png" id="2_ap5q0"]
-[ext_resource type="Texture2D" uid="uid://brgsg6n7hplav" path="res://Game/Characters/Sprites/TheCaptainDead.png" id="3_cwwfm"]
+[ext_resource type="Script" uid="uid://dk3a2e4ek67u7" path="res://Game/Characters/Scripts/CharacterInfo.gd" id="1_0qgix"]
 
 [resource]
 script = ExtResource("1_0qgix")
-texture_dead = ExtResource("3_cwwfm")
-strength = 7
 name = "The Captain"
-texture = ExtResource("2_ap5q0")
-metadata/_custom_type_script = "uid://ckioiofe6srfe"
+strength = 7
+survival_points = 5
+death_points = 7
+metadata/_custom_type_script = "uid://dk3a2e4ek67u7"

@@ -1,13 +1,11 @@
-[gd_resource type="Resource" script_class="CharacterInfo" format=3 uid="uid://cf8ixe48jrtdo"]
+[gd_resource type="Resource" script_class="CharacterInfo" format=3 uid="uid://73lyi1cy7c40"]
 
-[ext_resource type="Script" uid="uid://ckioiofe6srfe" path="res://Game/Characters/Scripts/CharacterInfo.gd" id="1_7epmm"]
-[ext_resource type="Texture2D" uid="uid://bargsj4ng7q5n" path="res://Game/Characters/Sprites/TheKid.png" id="2_iq7ci"]
-[ext_resource type="Texture2D" uid="uid://br6u1np6a6c20" path="res://Game/Characters/Sprites/TheKidDead.png" id="3_28lp7"]
+[ext_resource type="Script" uid="uid://dk3a2e4ek67u7" path="res://Game/Characters/Scripts/CharacterInfo.gd" id="1_7epmm"]
 
 [resource]
 script = ExtResource("1_7epmm")
-texture_dead = ExtResource("3_28lp7")
-strength = 4
 name = "The Kid"
-texture = ExtResource("2_iq7ci")
-metadata/_custom_type_script = "uid://ckioiofe6srfe"
+strength = 4
+survival_points = 8
+death_points = 4
+metadata/_custom_type_script = "uid://dk3a2e4ek67u7"
