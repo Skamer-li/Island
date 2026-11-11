@@ -15,7 +15,7 @@ func spawn_characters(chars_to_players : Dictionary[String, int], chars_to_locs 
 		spawn_character(owner_id, character_info.name, character_info.strength, location)
 
 func spawn_character(owner_id : int, character_name : String, strength : int, location : String):
-	if !multiplayer.is_server():
+	if not multiplayer.is_server():
 		return
 	var data := {
 		"owner_id" : owner_id,
@@ -24,6 +24,12 @@ func spawn_character(owner_id : int, character_name : String, strength : int, lo
 		"location" : location
 	}
 	_spawner.spawn(data)
+
+func kill_character(character_name : String) -> void:
+	if not multiplayer.is_server() or not _characters.has(character_name):
+		return 
+	var character := _characters[character_name]
+	character.take_damage(character.hp)
 
 func _spawn(data : Variant) -> Node:
 	var character = Character.new(

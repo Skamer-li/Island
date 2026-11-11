@@ -21,7 +21,7 @@
 [ext_resource type="PackedScene" uid="uid://sm6xvwfbpmxr" path="res://Game/GamePhases/EndPhase/Scenes/EndPhase.tscn" id="16_88nt1"]
 [ext_resource type="Script" uid="uid://nay7dt13m85j" path="res://Game/Locations/Scripts/LocationManager.gd" id="19_sulgr"]
 
-[node name="Game" type="Node2D" unique_id=614642981 groups=["Locations"]]
+[node name="Game" type="Node2D" unique_id=614642981 groups=["Characters", "Locations"]]
 script = ExtResource("1_f48nx")
 
 [node name="LocationManager" type="Node" parent="." unique_id=824190442]

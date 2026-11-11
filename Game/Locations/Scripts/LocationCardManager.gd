@@ -7,7 +7,7 @@ var _current_location_cards : Dictionary[String, LocationCard]
 
 func _ready() -> void:
 	super()
-	location_manager.location_spawned.connect(_spawn_location_card)
+	location_manager.attach(_spawn_location_card)
 	
 func _spawn_location_card(location : Location) -> void:
 	var location_name := location.location_name
@@ -15,4 +15,4 @@ func _spawn_location_card(location : Location) -> void:
 	_current_location_cards[location_name] = location_card
 	
 	# connection of location signals that change UI
-	location.location_closed.connect(location_card.close)
+	location.closed.connect(location_card.close)

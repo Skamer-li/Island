@@ -13,6 +13,8 @@ func attach(callable : Callable):
 	node_spawned.connect(callable)
 
 func _load_resouces() -> void:
+	if path_to_resources == "":
+		return 
 	for file_name in DirAccess.get_files_at(path_to_resources):
 		_resources[file_name.get_basename()] = ResourceLoader.load(path_to_resources + file_name)
 

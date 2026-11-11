@@ -52,7 +52,9 @@ func _add_item_to_character(character_name : String, item_name : String) -> void
 
 
 func _on_button_pressed() -> void:
-	$LocationManager.close_location("Beach")
+	%LocationManager.close_location("Beach")
+	%CharacterManager.kill_character("Cherpack")
+	%CharacterManager.kill_character("Snob")
 	#_spawn_fate_card()
 	#_add_item_to_character("First Mate", "Coconut")
 	#%LocationsManager.close_location("Beach")

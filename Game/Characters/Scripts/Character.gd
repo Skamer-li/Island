@@ -91,6 +91,9 @@ func add_item(item : String) -> void:
 	items.append(item)
 	hand_items = items
 	
+func _ready() -> void:
+	add_to_group("Characters")
+	
 func _init(owner_id : int, character_name : String, strength : int, location : String, food : int = DEFAULT_FOOD) -> void:
 	self.owner_id = owner_id
 	self.character_name = character_name
