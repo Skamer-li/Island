@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="ItemInfo" format=3 uid="uid://beso5ur4dnb7t"]
 
-[ext_resource type="Script" uid="uid://bnrc3u148cxxg" path="res://Game/Items/Scripts/ItemEffect.gd" id="1_5xrac"]
-[ext_resource type="Script" uid="uid://c2gimtyyohkj7" path="res://Game/Items/Scripts/HungerEffect.gd" id="2_me5kt"]
+[ext_resource type="Script" uid="uid://bnrc3u148cxxg" path="res://Game/Items/Scripts/Effects/ItemEffect.gd" id="1_5xrac"]
+[ext_resource type="Script" uid="uid://c2gimtyyohkj7" path="res://Game/Items/Scripts/Effects/HungerEffect.gd" id="2_me5kt"]
 [ext_resource type="Script" uid="uid://fixelyfa53p4" path="res://Game/Items/Scripts/ItemInfo.gd" id="3_i5gfu"]
 
 [sub_resource type="Resource" id="Resource_1ujjo"]

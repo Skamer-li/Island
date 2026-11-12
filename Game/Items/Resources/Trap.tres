@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="ItemInfo" format=3 uid="uid://mxelb6w13one"]
 
-[ext_resource type="Script" uid="uid://bnrc3u148cxxg" path="res://Game/Items/Scripts/ItemEffect.gd" id="1_ldg62"]
-[ext_resource type="Script" uid="uid://c1botjp0goi1p" path="res://Game/Items/Scripts/DefenceEffect.gd" id="2_x50wg"]
+[ext_resource type="Script" uid="uid://bnrc3u148cxxg" path="res://Game/Items/Scripts/Effects/ItemEffect.gd" id="1_ldg62"]
+[ext_resource type="Script" uid="uid://c1botjp0goi1p" path="res://Game/Items/Scripts/Effects/DefenceEffect.gd" id="2_x50wg"]
 [ext_resource type="Script" uid="uid://fixelyfa53p4" path="res://Game/Items/Scripts/ItemInfo.gd" id="3_qej30"]
 
 [sub_resource type="Resource" id="Resource_bd5ru"]

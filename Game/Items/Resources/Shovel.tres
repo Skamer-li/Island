@@ -1,8 +1,8 @@
 [gd_resource type="Resource" script_class="ItemInfo" format=3 uid="uid://c3af2iebridi1"]
 
-[ext_resource type="Script" uid="uid://bnrc3u148cxxg" path="res://Game/Items/Scripts/ItemEffect.gd" id="1_bv48u"]
-[ext_resource type="Script" uid="uid://c70rmyeoeah8k" path="res://Game/Items/Scripts/ArmEffect.gd" id="2_xg4ol"]
-[ext_resource type="Script" uid="uid://dc38rdykg7glq" path="res://Game/Items/Scripts/ForageEffect.gd" id="3_brxal"]
+[ext_resource type="Script" uid="uid://bnrc3u148cxxg" path="res://Game/Items/Scripts/Effects/ItemEffect.gd" id="1_bv48u"]
+[ext_resource type="Script" uid="uid://c70rmyeoeah8k" path="res://Game/Items/Scripts/Effects/ArmEffect.gd" id="2_xg4ol"]
+[ext_resource type="Script" uid="uid://dc38rdykg7glq" path="res://Game/Items/Scripts/Effects/ForageEffect.gd" id="3_brxal"]
 [ext_resource type="Script" uid="uid://fixelyfa53p4" path="res://Game/Items/Scripts/ItemInfo.gd" id="4_vrksu"]
 
 [sub_resource type="Resource" id="Resource_hqe6j"]
