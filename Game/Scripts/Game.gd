@@ -1,7 +1,7 @@
 extends Node2D
 class_name Game
 
-var _gambler : Gambler = Gambler.new(228)
+var _gambler : = GameGambler.new(228)
 var _chars_to_players : Dictionary[String, int] = {}
 var _locations : Array[String]
 
@@ -31,7 +31,7 @@ func _initialize_game() -> void:
 func _spawn_fate_card() -> void:
 	if not multiplayer.is_server():
 		return
-	%FateManager.spawn_fate_card(_gambler)
+	%FateManager.spawn_fate_card()
 
 
 func _add_item_to_character(character_name : String, item_name : String) -> void:
@@ -41,9 +41,9 @@ func _add_item_to_character(character_name : String, item_name : String) -> void
 
 
 func _on_button_pressed() -> void:
-	%LocationManager.close_location("Beach")
-	%CharacterManager.kill_character("Cherpack")
-	%CharacterManager.kill_character("Snob")
-	#_spawn_fate_card()
+	#%LocationManager.close_location("Beach")
+	#%CharacterManager.kill_character("Cherpack")
+	#%CharacterManager.kill_character("Snob")
+	_spawn_fate_card()
 	#_add_item_to_character("First Mate", "Coconut")
 	#%LocationsManager.close_location("Beach")

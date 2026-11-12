@@ -5,7 +5,6 @@ const FATE_ATTRIBUTES_AMOUNT := 4
 
 @onready var _fate_card_scene : PackedScene = load("res://Game/Fate/Scenes/FateCard.tscn")
 
-var _fate_deck : Array[String] = []
 var _current_fate_cards : Array[FateCard]
 
 func get_current_fate_cards() -> Array[FateCard]:

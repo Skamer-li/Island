@@ -2,7 +2,7 @@
 extends Node
 class_name Spawner
 
-@export var path_to_resources : String
+@export var path_to_resources : String = ""
 
 var _spawner : MultiplayerSpawner
 var _resources : Dictionary[String, Resource]
