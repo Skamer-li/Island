@@ -4,10 +4,20 @@ class_name Character
 const DEFAULT_FOOD := 4
 
 # constant values 
+var info : CharacterInfo
 var owner_id : int
-var character_name : String
-var strength : int 
-var max_hp : int
+
+var character_name : String:
+	get():
+		return info.name
+		
+var strength : int:
+	get():
+		return info.strength
+
+var max_hp : int:
+	get():
+		return info.strength
 
 #synced values
 var hp : int: 
@@ -122,11 +132,9 @@ func unequip_item(item : String) -> void:
 func _ready() -> void:
 	add_to_group("Characters")
 	
-func _init(owner_id : int, character_name : String, strength : int, location : String, food : int = DEFAULT_FOOD) -> void:
+func _init(owner_id : int, info : CharacterInfo, location : String, food : int = DEFAULT_FOOD) -> void:
+	self.info = info # must be set first because of dependencies
 	self.owner_id = owner_id
-	self.character_name = character_name
-	self.strength = strength
-	self.max_hp = strength # must be set before hp
 	
 	self.hp = max_hp
 	self.food = food
