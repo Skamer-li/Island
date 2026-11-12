@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ItemInfo" format=3 uid="uid://8w2o858lrygg"]
+
+[ext_resource type="Script" uid="uid://bnrc3u148cxxg" path="res://Game/Items/Scripts/ItemEffect.gd" id="1_ivsb5"]
+[ext_resource type="Script" uid="uid://bi4oldc35v8r5" path="res://Game/Items/Scripts/HealEffect.gd" id="2_86tlx"]
+[ext_resource type="Script" uid="uid://fixelyfa53p4" path="res://Game/Items/Scripts/ItemInfo.gd" id="3_uuo8s"]
+
+[sub_resource type="Resource" id="Resource_3yn4f"]
+script = ExtResource("2_86tlx")
+amount = 1
+metadata/_custom_type_script = "uid://bi4oldc35v8r5"
+
+[resource]
+script = ExtResource("3_uuo8s")
+item_id = "Medicine"
+type = 1
+effects = Array[ExtResource("1_ivsb5")]([SubResource("Resource_3yn4f")])
+metadata/_custom_type_script = "uid://fixelyfa53p4"

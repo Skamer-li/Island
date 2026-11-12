@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="ItemInfo" format=3 uid="uid://lis662w7t4pr"]
+
+[ext_resource type="Script" uid="uid://bnrc3u148cxxg" path="res://Game/Items/Scripts/ItemEffect.gd" id="1_0ykyf"]
+[ext_resource type="Script" uid="uid://fixelyfa53p4" path="res://Game/Items/Scripts/ItemInfo.gd" id="2_8ubfn"]
+
+[resource]
+script = ExtResource("2_8ubfn")
+item_id = "Candelabrum"
+victory_points = 6

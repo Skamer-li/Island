@@ -1,9 +1,0 @@
-[gd_resource type="Resource" script_class="CardInfo" format=3 uid="uid://bgb0k0ljys4of"]
-
-[ext_resource type="Script" uid="uid://duay6lrejvn08" path="res://CardSystem/Scripts/CardInfo.gd" id="1_0madf"]
-[ext_resource type="Texture2D" uid="uid://vq4k8cwe5g5l" path="res://Game/Fate/Sprites/FateCardBase.png" id="2_0madf"]
-
-[resource]
-script = ExtResource("1_0madf")
-name = "Rats"
-texture = ExtResource("2_0madf")

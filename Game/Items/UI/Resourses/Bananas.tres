@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="ItemCardInfo" format=3 uid="uid://dowm5oigxribe"]
+
+[ext_resource type="Script" uid="uid://byovb2rgxpbx6" path="res://Game/Items/UI/Scripts/ItemCardInfo.gd" id="1_iux36"]
+[ext_resource type="Texture2D" uid="uid://chhdq5o1fmhs6" path="res://Game/Items/UI/Sprites/Bananas.png" id="2_rsnxp"]
+
+[resource]
+script = ExtResource("1_iux36")
+name = "Bananas"
+texture = ExtResource("2_rsnxp")

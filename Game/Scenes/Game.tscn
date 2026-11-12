@@ -7,9 +7,9 @@
 [ext_resource type="Script" uid="uid://cd1mgkkuctjv1" path="res://Game/Locations/Scripts/LocationCard.gd" id="4_6socv"]
 [ext_resource type="Script" uid="uid://cdkgxhrtylrg3" path="res://Game/Characters/UI/Scripts/CharacterCardManager.gd" id="5_6socv"]
 [ext_resource type="Script" uid="uid://oae0wk5sq2ss" path="res://Game/Characters/UI/Scripts/CharacterCard.gd" id="6_ydfsb"]
-[ext_resource type="Script" uid="uid://yj2grwqm0tkj" path="res://Game/Items/Scripts/ItemsManager.gd" id="9_w76w2"]
+[ext_resource type="Script" uid="uid://yj2grwqm0tkj" path="res://Game/Items/UI/Scripts/ItemCardManager.gd" id="9_w76w2"]
 [ext_resource type="Resource" uid="uid://dv8d7vx8toa1i" path="res://CardSystem/Spreads/HandSpread.tres" id="10_qagud"]
-[ext_resource type="Script" uid="uid://cfjc7mny570s6" path="res://Game/Items/Scripts/ItemCard.gd" id="11_dd4jq"]
+[ext_resource type="Script" uid="uid://cfjc7mny570s6" path="res://Game/Items/UI/Scripts/ItemCard.gd" id="11_dd4jq"]
 [ext_resource type="PackedScene" uid="uid://c5pi06dddwcoq" path="res://Game/Characters/UI/Scenes/CharacterHud.tscn" id="12_dd4jq"]
 [ext_resource type="PackedScene" uid="uid://cq56mvpqlsbwd" path="res://Game/GamePhases/PlayerTurnPhase/Scenes/PlayerTurnPhase.tscn" id="12_nraes"]
 [ext_resource type="Script" uid="uid://dth0txkavaadl" path="res://Game/GamePhases/Scripts/PhaseManager.gd" id="13_3nrck"]
@@ -17,9 +17,9 @@
 [ext_resource type="PackedScene" uid="uid://qya6yxa8n1kl" path="res://Game/GamePhases/FatePhase/Scenes/FatePhase.tscn" id="14_ryapu"]
 [ext_resource type="PackedScene" uid="uid://bxlgm1uk3t0o4" path="res://Game/GamePhases/HungerPhase/Scenes/HungerPhase.tscn" id="15_dxc54"]
 [ext_resource type="PackedScene" uid="uid://sm6xvwfbpmxr" path="res://Game/GamePhases/EndPhase/Scenes/EndPhase.tscn" id="16_88nt1"]
-[ext_resource type="Script" uid="uid://cq02jt71hhcnx" path="res://Game/Fate/Scripts/FateCardManager.gd" id="16_jcuve"]
+[ext_resource type="Script" uid="uid://cq02jt71hhcnx" path="res://Game/Fate/UI/Scripts/FateCardManager.gd" id="16_jcuve"]
 [ext_resource type="Script" uid="uid://brwt4owin5qff" path="res://Game/Fate/Scripts/FateManager.gd" id="16_rkkfu"]
-[ext_resource type="Script" uid="uid://c4vbjuil2buy4" path="res://Game/Fate/Scripts/FateCard.gd" id="17_mu73b"]
+[ext_resource type="Script" uid="uid://c4vbjuil2buy4" path="res://Game/Fate/UI/Scripts/FateCard.gd" id="17_mu73b"]
 [ext_resource type="Script" uid="uid://nay7dt13m85j" path="res://Game/Locations/Scripts/LocationManager.gd" id="19_sulgr"]
 
 [node name="Game" type="Node2D" unique_id=614642981 groups=["Characters", "Locations"]]
@@ -111,7 +111,7 @@ offset_bottom = 690.0
 script = ExtResource("16_jcuve")
 fate_manager = NodePath("../../FateManager")
 card_spread = ExtResource("3_h0auy")
-path_to_resources = "res://Game/Fate/Resourses/"
+path_to_resources = "res://Game/Fate/UI/Resourses/"
 _card_script = ExtResource("17_mu73b")
 max_width = 1200.0
 

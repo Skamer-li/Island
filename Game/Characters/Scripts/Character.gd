@@ -49,7 +49,6 @@ var equipped_items : Array[String] = []:
 		equipped_items = value
 		attribute_changed.emit("equipped_items", equipped_items)
 
-
 signal attribute_changed(attribute_name : String, new_value : Variant)
 signal died
 
@@ -67,6 +66,12 @@ func heal(amount : int) -> void:
 	if !multiplayer.is_server() or amount <= 0:
 		return
 	hp += amount
+
+func add_food(amount : int) -> void:
+	assert(amount > 0, "Invalid food amount.")
+	if !multiplayer.is_server() or amount <= 0:
+		return
+	food += amount
 
 # spends food, if there isn't enough, the character starves (1 dmg)
 func consume_food(amount : int) -> void:
@@ -91,6 +96,29 @@ func add_item(item : String) -> void:
 	items.append(item)
 	hand_items = items
 	
+func remove_item(item : String) -> void:
+	if not multiplayer.is_server() or not hand_items.has(item):
+		return 
+	var items := hand_items.duplicate()
+	items.erase(item)
+	hand_items = items
+	
+func equip_item(item : String) -> void:
+	if not multiplayer.is_server() or not hand_items.has(item):
+		return 
+	remove_item(item)
+	var items := equipped_items.duplicate()
+	items.append(item)
+	equipped_items = items
+	
+func unequip_item(item : String) -> void:
+	if not multiplayer.is_server() or not equipped_items.has(item):
+		return 
+	var items := equipped_items.duplicate()
+	items.erase(item)
+	equipped_items = items
+	add_item(item)
+
 func _ready() -> void:
 	add_to_group("Characters")
 	

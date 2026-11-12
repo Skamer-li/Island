@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ItemInfo" format=3 uid="uid://cdyjcqmkey765"]
+
+[ext_resource type="Script" uid="uid://bnrc3u148cxxg" path="res://Game/Items/Scripts/ItemEffect.gd" id="1_r0ss6"]
+[ext_resource type="Script" uid="uid://ctubbbdnjsqfx" path="res://Game/Items/Scripts/FoodEffect.gd" id="2_ord8m"]
+[ext_resource type="Script" uid="uid://fixelyfa53p4" path="res://Game/Items/Scripts/ItemInfo.gd" id="3_xr3wb"]
+
+[sub_resource type="Resource" id="Resource_3iwkq"]
+script = ExtResource("2_ord8m")
+amount = 5
+metadata/_custom_type_script = "uid://ctubbbdnjsqfx"
+
+[resource]
+script = ExtResource("3_xr3wb")
+item_id = "Sprats"
+type = 1
+effects = Array[ExtResource("1_r0ss6")]([SubResource("Resource_3iwkq")])
+metadata/_custom_type_script = "uid://fixelyfa53p4"

@@ -30,6 +30,11 @@ func kill_character(character_name : String) -> void:
 		return 
 	var character := _characters[character_name]
 	character.take_damage(character.hp)
+	
+func add_item_to_character(character_name : String, item_name : String) -> void:
+	if not multiplayer.is_server() or not _characters.has(character_name):
+		return 
+	_characters[character_name].add_item(item_name)
 
 func _spawn(data : Variant) -> Node:
 	var character = Character.new(

@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ItemInfo" format=3 uid="uid://ntw8rbpusmr3"]
+
+[ext_resource type="Script" uid="uid://bnrc3u148cxxg" path="res://Game/Items/Scripts/ItemEffect.gd" id="1_j55js"]
+[ext_resource type="Script" uid="uid://b6k05htf1ewca" path="res://Game/Items/Scripts/SignalFireEffect.gd" id="2_2mkgi"]
+[ext_resource type="Script" uid="uid://fixelyfa53p4" path="res://Game/Items/Scripts/ItemInfo.gd" id="2_4lkxc"]
+
+[sub_resource type="Resource" id="Resource_6ivun"]
+script = ExtResource("2_2mkgi")
+signal_fire_bonus = 1
+metadata/_custom_type_script = "uid://b6k05htf1ewca"
+
+[resource]
+script = ExtResource("2_4lkxc")
+item_id = "Monocle"
+type = 2
+effects = Array[ExtResource("1_j55js")]([SubResource("Resource_6ivun")])
+victory_points = 1
+metadata/_custom_type_script = "uid://fixelyfa53p4"

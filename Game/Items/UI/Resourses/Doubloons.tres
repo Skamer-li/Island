@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ItemInfo" format=3 uid="uid://c5hqxlvsmql3u"]
+
+[ext_resource type="Script" uid="uid://byovb2rgxpbx6" path="res://Game/Items/UI/Scripts/ItemCardInfo.gd" id="1_2f6hf"]
+[ext_resource type="Texture2D" uid="uid://dy32mg0bw3v4w" path="res://Game/Items/UI/Sprites/Doubloons.png" id="2_4v7ve"]
+
+[resource]
+script = ExtResource("1_2f6hf")
+type = 3
+name = "Doubloons"
+texture = ExtResource("2_4v7ve")
+metadata/_custom_type_script = "uid://fixelyfa53p4"

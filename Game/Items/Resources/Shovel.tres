@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="ItemInfo" format=3 uid="uid://c3af2iebridi1"]
+
+[ext_resource type="Script" uid="uid://bnrc3u148cxxg" path="res://Game/Items/Scripts/ItemEffect.gd" id="1_bv48u"]
+[ext_resource type="Script" uid="uid://c70rmyeoeah8k" path="res://Game/Items/Scripts/ArmEffect.gd" id="2_xg4ol"]
+[ext_resource type="Script" uid="uid://dc38rdykg7glq" path="res://Game/Items/Scripts/ForageEffect.gd" id="3_brxal"]
+[ext_resource type="Script" uid="uid://fixelyfa53p4" path="res://Game/Items/Scripts/ItemInfo.gd" id="4_vrksu"]
+
+[sub_resource type="Resource" id="Resource_hqe6j"]
+script = ExtResource("2_xg4ol")
+attack_bonus = 2
+metadata/_custom_type_script = "uid://c70rmyeoeah8k"
+
+[sub_resource type="Resource" id="Resource_e46gi"]
+script = ExtResource("3_brxal")
+forage_bonus = 2
+metadata/_custom_type_script = "uid://dc38rdykg7glq"
+
+[resource]
+script = ExtResource("4_vrksu")
+item_id = "Shovel"
+type = 2
+effects = Array[ExtResource("1_bv48u")]([SubResource("Resource_hqe6j"), SubResource("Resource_e46gi")])
+metadata/_custom_type_script = "uid://fixelyfa53p4"

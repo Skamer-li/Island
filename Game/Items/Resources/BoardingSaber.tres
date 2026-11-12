@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="ItemInfo" format=3 uid="uid://ooaf3loby1wl"]
+
+[ext_resource type="Script" uid="uid://bnrc3u148cxxg" path="res://Game/Items/Scripts/ItemEffect.gd" id="1_i1k42"]
+[ext_resource type="Script" uid="uid://c70rmyeoeah8k" path="res://Game/Items/Scripts/ArmEffect.gd" id="2_m7bff"]
+[ext_resource type="Script" uid="uid://fixelyfa53p4" path="res://Game/Items/Scripts/ItemInfo.gd" id="3_tdj3w"]
+
+[sub_resource type="Resource" id="Resource_d68de"]
+script = ExtResource("2_m7bff")
+attack_bonus = 4
+metadata/_custom_type_script = "uid://c70rmyeoeah8k"
+
+[resource]
+script = ExtResource("3_tdj3w")
+item_id = "Boarding Saber"
+type = 2
+effects = Array[ExtResource("1_i1k42")]([SubResource("Resource_d68de")])

@@ -1,5 +1,5 @@
-@abstract class_name ItemEffect
-extends Resource
-
 @abstract
-func use(target : Card)
+extends Resource
+class_name ItemEffect
+
+@abstract func apply(user: Character, target: Object) -> void

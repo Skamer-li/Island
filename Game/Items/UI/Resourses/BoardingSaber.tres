@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="ItemCardInfo" format=3 uid="uid://btph7o0kd52tk"]
+
+[ext_resource type="Script" uid="uid://byovb2rgxpbx6" path="res://Game/Items/UI/Scripts/ItemCardInfo.gd" id="1_afhcy"]
+[ext_resource type="Texture2D" uid="uid://bvixvjjyqee1f" path="res://Game/Items/UI/Sprites/BoardingSaber.png" id="2_eca07"]
+
+[resource]
+script = ExtResource("1_afhcy")
+name = "Boarding Saber"
+texture = ExtResource("2_eca07")

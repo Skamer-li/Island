@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="FateCardInfo" format=3 uid="uid://dcvov2stvt8na"]
+
+[ext_resource type="Script" uid="uid://b7ftf4b7wy8my" path="res://Game/Fate/UI/Scripts/FateCardInfo.gd" id="1_n3625"]
+[ext_resource type="Texture2D" uid="uid://vq4k8cwe5g5l" path="res://Game/Fate/UI/Sprites/FateCardBase.png" id="2_2xc4q"]
+
+[resource]
+script = ExtResource("1_n3625")
+name = "Tsunami"
+texture = ExtResource("2_2xc4q")

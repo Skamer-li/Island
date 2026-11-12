@@ -1,0 +1,2 @@
+extends CardInfo
+class_name ItemCardInfo

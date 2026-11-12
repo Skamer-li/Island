@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ItemInfo" format=3 uid="uid://dsfm0nhmbv3r7"]
+
+[ext_resource type="Script" uid="uid://bnrc3u148cxxg" path="res://Game/Items/Scripts/ItemEffect.gd" id="1_kedgm"]
+[ext_resource type="Script" uid="uid://b6k05htf1ewca" path="res://Game/Items/Scripts/SignalFireEffect.gd" id="2_vfehd"]
+[ext_resource type="Script" uid="uid://fixelyfa53p4" path="res://Game/Items/Scripts/ItemInfo.gd" id="3_17dsp"]
+
+[sub_resource type="Resource" id="Resource_na5pm"]
+script = ExtResource("2_vfehd")
+signal_fire_bonus = 1
+metadata/_custom_type_script = "uid://b6k05htf1ewca"
+
+[resource]
+script = ExtResource("3_17dsp")
+item_id = "Spotting Scope"
+type = 2
+effects = Array[ExtResource("1_kedgm")]([SubResource("Resource_na5pm")])
+victory_points = 2
+metadata/_custom_type_script = "uid://fixelyfa53p4"
