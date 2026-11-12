@@ -23,6 +23,8 @@ var tween_dissolve : Tween
 
 var effect : Effect
 
+var reference_node : Node
+
 signal set_pos_back(Card)
 signal adjust_index_on_pos(Card)
 

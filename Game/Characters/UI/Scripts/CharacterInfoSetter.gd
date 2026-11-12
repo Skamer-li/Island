@@ -12,7 +12,7 @@ class_name CharacterInfoSetter
 var character : Character
 
 func _ready() -> void:
-	character_manager.attach(_set_character)
+	character_manager.attach_spawn(_set_character)
 
 func _set_character(character : Character) -> void:
 	if character.owner_id != multiplayer.get_unique_id():

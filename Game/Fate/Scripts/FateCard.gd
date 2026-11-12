@@ -3,13 +3,12 @@ class_name FateCard
 
 @export var path_to_resources: String
 @onready var _card_info := info 
+@onready var _fate := reference_node as Fate 
 
-func setup(value: int, character: String, symbol: String) -> void:
-	%FateName.text = _card_info.name
-	%FateTexture.texture = ResourceLoader.load(path_to_resources + _card_info.name + ".png")
-	%FateValue.text = str(value)
-	_card_info.value = value
-	%CharacterName.text = character
-	_card_info.character = character
-	%SymbolTexture.texture = ResourceLoader.load(path_to_resources + symbol + ".png")
-	_card_info.symbol = symbol
+func _ready() -> void:
+	super()
+	%FateName.text = _fate.fate_name
+	%FateTexture.texture = ResourceLoader.load(path_to_resources + _fate.fate_name + ".png")
+	%FateValue.text = str(_fate.value)
+	%CharacterName.text = _fate.target_character
+	%SymbolTexture.texture = ResourceLoader.load(path_to_resources + _fate.escape_symbol + ".png")

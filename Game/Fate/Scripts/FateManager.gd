@@ -21,6 +21,13 @@ func spawn_fate_card() -> void:
 		
 	_spawner.spawn(fate_info)
 
+func remove_fate_cards() -> void:
+	if not multiplayer.is_server():
+		return 
+	for fate in _fate:
+		_despawn(fate)
+	_clear_fate.rpc()
+
 func _generate_fate_deck() -> void:
 	_fate_deck = _gambler.create_fate_deck(Globals.FATE_TYPES, Globals.CHARACTERS)
 	_fate_deck.assign(_gambler.shuffle(_fate_deck)) 
@@ -69,3 +76,7 @@ func _spawn(data : Variant) -> Node:
 	_fate.append(fate)
 	node_spawned.emit(fate)
 	return fate
+
+@rpc ("authority", "call_local", "reliable")
+func _clear_fate() -> void:
+	_fate.clear()
