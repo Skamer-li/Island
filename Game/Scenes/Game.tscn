@@ -8,6 +8,9 @@
 [ext_resource type="Script" uid="uid://cdkgxhrtylrg3" path="res://Game/Characters/UI/Scripts/CharacterCardManager.gd" id="5_6socv"]
 [ext_resource type="Script" uid="uid://cuicfnw6vrfdg" path="res://Game/Items/Scripts/ItemManager.gd" id="5_jcuve"]
 [ext_resource type="Script" uid="uid://oae0wk5sq2ss" path="res://Game/Characters/UI/Scripts/CharacterCard.gd" id="6_ydfsb"]
+[ext_resource type="Script" uid="uid://yj2grwqm0tkj" path="res://Game/Items/UI/Scripts/ItemCardManager.gd" id="9_w76w2"]
+[ext_resource type="Resource" uid="uid://dv8d7vx8toa1i" path="res://CardSystem/Spreads/HandSpread.tres" id="10_qagud"]
+[ext_resource type="Script" uid="uid://cfjc7mny570s6" path="res://Game/Items/UI/Scripts/ItemCard.gd" id="11_dd4jq"]
 [ext_resource type="PackedScene" uid="uid://c5pi06dddwcoq" path="res://Game/Characters/UI/Scenes/CharacterHud.tscn" id="12_dd4jq"]
 [ext_resource type="PackedScene" uid="uid://cq56mvpqlsbwd" path="res://Game/GamePhases/PlayerTurnPhase/Scenes/PlayerTurnPhase.tscn" id="12_nraes"]
 [ext_resource type="Script" uid="uid://dth0txkavaadl" path="res://Game/GamePhases/Scripts/PhaseManager.gd" id="13_3nrck"]
@@ -117,6 +120,20 @@ card_spread = ExtResource("3_h0auy")
 path_to_resources = "res://Game/Fate/UI/Resourses/"
 _card_script = ExtResource("17_mu73b")
 max_width = 1200.0
+
+[node name="ItemCardManager" type="Control" parent="UI" unique_id=1622622988 node_paths=PackedStringArray("item_manager")]
+unique_name_in_owner = true
+layout_mode = 3
+anchors_preset = 0
+offset_left = 786.0
+offset_top = 782.0
+offset_right = 786.0
+offset_bottom = 782.0
+script = ExtResource("9_w76w2")
+item_manager = NodePath("../../ItemManager")
+card_spread = ExtResource("10_qagud")
+path_to_resources = "res://Game/Items/UI/Resourses/"
+_card_script = ExtResource("11_dd4jq")
 
 [node name="CharacterHUD" parent="UI" unique_id=467003597 node_paths=PackedStringArray("character_manager") instance=ExtResource("12_dd4jq")]
 unique_name_in_owner = true

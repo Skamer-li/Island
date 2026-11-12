@@ -11,14 +11,14 @@ func add_item_to_character(character_name : String, item_id : String) -> void:
 		if character.character_name == character_name:
 			character.add_item(item_id)
 			_spawner.spawn({
-				"character_name" : character_name,
+				"owner_id" : character.owner_id,
 				"item_id" : item_id
 			})
 
 func _spawn(data : Variant) -> Node:
 	var info : ItemInfo = _resources[data.item_id.remove_chars(" ")]
 	var item := Item.new(
-		data.character_name, 
+		data.owner_id, 
 		info
 	)
 	item.name = item.info.item_id
