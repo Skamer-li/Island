@@ -4,6 +4,8 @@ class_name LocationManager
 var _locations : Dictionary[String, Location]
 
 func spawn_locations(locations : Array[String]) -> void:
+	if not multiplayer.is_server():
+		return 
 	for location_name in locations:
 		_spawner.spawn(location_name)
 

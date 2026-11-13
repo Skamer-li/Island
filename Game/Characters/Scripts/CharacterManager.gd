@@ -6,7 +6,6 @@ var _characters : Dictionary[String, Character]
 func spawn_characters(chars_to_players : Dictionary[String, int], chars_to_locs : Dictionary[String, String]) -> void:
 	if not multiplayer.is_server():
 		return
-	
 	var characters := chars_to_players.keys()
 	for character in characters:
 		var owner_id := chars_to_players[character]

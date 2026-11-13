@@ -66,27 +66,35 @@ func is_alive() -> bool:
 	return hp > 0
 	
 func take_damage(amount : int) -> void:
-	assert(amount > 0, "Invalid damage amount.")
-	if !multiplayer.is_server() or amount <= 0:
+	if not multiplayer.is_server():
+		return 
+	if amount <= 0:
+		assert(false, "Invalid damage amount.")
 		return
 	hp -= amount
 	
 func heal(amount : int) -> void:
-	assert(amount > 0, "Invalid heal amount.")
-	if !multiplayer.is_server() or amount <= 0:
+	if not multiplayer.is_server():
+		return
+	if amount <= 0:
+		assert(false, "Invalid heal amount.")
 		return
 	hp += amount
 
 func add_food(amount : int) -> void:
-	assert(amount > 0, "Invalid food amount.")
-	if !multiplayer.is_server() or amount <= 0:
+	if not multiplayer.is_server():
+		return
+	if amount <= 0:
+		assert(false, "Invalid food amount.")
 		return
 	food += amount
 
 # spends food, if there isn't enough, the character starves (1 dmg)
 func consume_food(amount : int) -> void:
-	assert(amount >= 0, "Invalid food amount.")
-	if !multiplayer.is_server() or amount < 0 :
+	if not multiplayer.is_server():
+		return 
+	if amount < 0: # not <= because food consumption can be reduced to 0
+		assert(false, "Invalid food amount.")
 		return
 	if food >= amount:
 		food -= amount
@@ -94,40 +102,30 @@ func consume_food(amount : int) -> void:
 		take_damage(1)
 
 func change_location(new_location : String) -> void:
-	assert(Globals.LOCATIONS.has(new_location), "Invalid location.")
-	if !multiplayer.is_server():
+	if not multiplayer.is_server():
+		return
+	if not Globals.LOCATIONS.has(new_location):
+		assert(false, "Invalid location.")
 		return
 	location = new_location
 	
 func add_item(item : String) -> void:
 	if not multiplayer.is_server():
 		return
+	# MUST ADD HERE CHECK FOR ITEMS, BUT FIRST ADD INTELIGENT FILL OF GLOBALS
 	var items := hand_items.duplicate()
 	items.append(item)
 	hand_items = items
 	
 func remove_item(item : String) -> void:
-	if not multiplayer.is_server() or not hand_items.has(item):
+	if not multiplayer.is_server():
+		return 
+	if not hand_items.has(item):
+		assert(false, "%s hasn't this item in the hand." % character_name)
 		return 
 	var items := hand_items.duplicate()
 	items.erase(item)
 	hand_items = items
-	
-func equip_item(item : String) -> void:
-	if not multiplayer.is_server() or not hand_items.has(item):
-		return 
-	remove_item(item)
-	var items := equipped_items.duplicate()
-	items.append(item)
-	equipped_items = items
-	
-func unequip_item(item : String) -> void:
-	if not multiplayer.is_server() or not equipped_items.has(item):
-		return 
-	var items := equipped_items.duplicate()
-	items.erase(item)
-	equipped_items = items
-	add_item(item)
 
 func _ready() -> void:
 	add_to_group("Characters")
