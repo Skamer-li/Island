@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="ItemCardInfo" format=3 uid="uid://cs0bet7hsuoi2"]
+
+[ext_resource type="Script" uid="uid://byovb2rgxpbx6" path="res://Game/Items/UI/Scripts/ItemCardInfo.gd" id="1_rcqku"]
+[ext_resource type="Texture2D" uid="uid://csbcrewgxntdv" path="res://Game/Items/UI/Sprites/Blunderbuss.png" id="2_ofd06"]
+
+[resource]
+script = ExtResource("1_rcqku")
+name = "Blunderbuss"
+texture = ExtResource("2_ofd06")

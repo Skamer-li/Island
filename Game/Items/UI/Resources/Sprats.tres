@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="ItemInfo" format=3 uid="uid://dujsscxlf4dk7"]
+
+[ext_resource type="Script" uid="uid://byovb2rgxpbx6" path="res://Game/Items/UI/Scripts/ItemCardInfo.gd" id="1_tcfbq"]
+[ext_resource type="Texture2D" uid="uid://diqs8754ap3e1" path="res://Game/Items/UI/Sprites/Sprats.png" id="2_yf71q"]
+
+[resource]
+script = ExtResource("1_tcfbq")
+name = "Sprats"
+texture = ExtResource("2_yf71q")
+metadata/_custom_type_script = "uid://fixelyfa53p4"

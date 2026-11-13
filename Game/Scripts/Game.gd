@@ -1,23 +1,16 @@
 extends Node2D
 class_name Game
 
-var _gambler : Gambler = Gambler.new(228)
+var _gambler : = GameGambler.new(Globals.SEED)
 var _chars_to_players : Dictionary[String, int] = {}
 var _locations : Array[String]
 
 signal game_ready
 
-
 func _ready() -> void:
 	if multiplayer.is_server():
 		MultiplayerManager.all_players_loaded.connect(_initialize_game)
 	MultiplayerManager.player_loaded.rpc()
-
-
-@rpc("authority", "call_local", "reliable")
-func _initialize_hud(character_name : String, player_name : String):
-	%CharacterHUD.initialize(%CharacterManager.get_character(character_name), player_name)
-
 
 func _initialize_game() -> void:
 	var players_amount = MultiplayerManager.players.size()
@@ -29,14 +22,8 @@ func _initialize_game() -> void:
 	_chars_to_players = _gambler.create_chars_to_players(characters, MultiplayerManager.players.keys())
 	var chars_to_locs := _gambler.create_chars_to_locs(characters, _locations)
 	
-	# spawn characters and locations
+	%LocationManager.spawn_locations(_locations)
 	%CharacterManager.spawn_characters(_chars_to_players, chars_to_locs)
-	%LocationManager.spawn_locations(players_amount)
-	
-	# hud initialization for each player
-	for character in _chars_to_players:
-		var player_id = _chars_to_players[character]
-		_initialize_hud.rpc_id(player_id, character, MultiplayerManager.players[player_id].player_name)
 	
 	game_ready.emit()
 
@@ -44,7 +31,7 @@ func _initialize_game() -> void:
 func _spawn_fate_card() -> void:
 	if not multiplayer.is_server():
 		return
-	%FateManager.spawn_fate_card(_gambler)
+	%FateManager.spawn_fate_card()
 
 
 func _add_item_to_character(character_name : String, item_name : String) -> void:
@@ -54,12 +41,10 @@ func _add_item_to_character(character_name : String, item_name : String) -> void
 
 
 func _on_button_pressed() -> void:
+	#%LocationManager.close_location("Beach")
+	#%CharacterManager.kill_character("Cherpack")
+	#%CharacterManager.kill_character("Snob")
 	_spawn_fate_card()
-	_add_item_to_character("First Mate", "Coconut")
-	#%LocationsManager.close_location("Beach")
-
-
-func _test() -> void:
-	%LocationManager.spawn_locations(4)
-	%LocationManager.close_location("Beach")
-	var arr :Array[String]= ["Cherpack" , "First Mate", "Milady", "The Kid"]
+	%ItemManager.add_item_to_character("Snob", "Bananas")
+	if %FateManager._fate.size() > 4:
+		%FateManager.remove_all_fate()

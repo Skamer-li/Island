@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="FateCardInfo" format=3 uid="uid://boqwg5c3t7jsr"]
+
+[ext_resource type="Script" uid="uid://b7ftf4b7wy8my" path="res://Game/Fate/UI/Scripts/FateCardInfo.gd" id="1_ghl6b"]
+[ext_resource type="Texture2D" uid="uid://vq4k8cwe5g5l" path="res://Game/Fate/UI/Sprites/FateCardBase.png" id="2_2e1pk"]
+
+[resource]
+script = ExtResource("1_ghl6b")
+name = "Boar"
+texture = ExtResource("2_2e1pk")

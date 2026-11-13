@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ItemInfo" format=3 uid="uid://c5u7njqkd34pl"]
+
+[ext_resource type="Script" uid="uid://bnrc3u148cxxg" path="res://Game/Items/Scripts/Effects/ItemEffect.gd" id="1_2o63p"]
+[ext_resource type="Script" uid="uid://c70rmyeoeah8k" path="res://Game/Items/Scripts/Effects/ArmEffect.gd" id="2_j5y6t"]
+[ext_resource type="Script" uid="uid://fixelyfa53p4" path="res://Game/Items/Scripts/ItemInfo.gd" id="3_1p4s7"]
+
+[sub_resource type="Resource" id="Resource_c32kp"]
+script = ExtResource("2_j5y6t")
+attack_bonus = 3
+metadata/_custom_type_script = "uid://c70rmyeoeah8k"
+
+[resource]
+script = ExtResource("3_1p4s7")
+item_id = "Spear"
+type = 2
+effects = Array[ExtResource("1_2o63p")]([SubResource("Resource_c32kp")])
+metadata/_custom_type_script = "uid://fixelyfa53p4"

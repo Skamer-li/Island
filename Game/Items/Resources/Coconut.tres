@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ItemInfo" format=3 uid="uid://db02hh4ome55b"]
+
+[ext_resource type="Script" uid="uid://bnrc3u148cxxg" path="res://Game/Items/Scripts/Effects/ItemEffect.gd" id="1_026wn"]
+[ext_resource type="Script" uid="uid://ctubbbdnjsqfx" path="res://Game/Items/Scripts/Effects/FoodEffect.gd" id="2_e4565"]
+[ext_resource type="Script" uid="uid://fixelyfa53p4" path="res://Game/Items/Scripts/ItemInfo.gd" id="3_07v8j"]
+
+[sub_resource type="Resource" id="Resource_qeyfr"]
+script = ExtResource("2_e4565")
+amount = 1
+metadata/_custom_type_script = "uid://ctubbbdnjsqfx"
+
+[resource]
+script = ExtResource("3_07v8j")
+item_id = "Coconut"
+type = 1
+effects = Array[ExtResource("1_026wn")]([SubResource("Resource_qeyfr")])
+metadata/_custom_type_script = "uid://fixelyfa53p4"

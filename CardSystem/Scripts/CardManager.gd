@@ -22,11 +22,12 @@ func _ready() -> void:
 	_load_resouces()
 	assert(!_card_types.is_empty(),"There are no card resources loaded. Card cannot be drawn without them")
 
-func spawn_card(card_info_key : String, card_scene := _card_scene) -> Card:
+func spawn_card(card_info_key : String, reference_node : Node, card_scene := _card_scene) -> Card:
 	assert(_card_types.has(card_info_key), "Wrong card name")
-	var card = card_scene.instantiate()
+	var card : Card = card_scene.instantiate()
 	card.set_script(_card_script)
 	card.info = _card_types[card_info_key]
+	card.reference_node = reference_node
 	card.set_pos_back.connect(set_card_back_in_hand)
 	card.adjust_index_on_pos.connect(adjust_card_index)
 	add_child(card)

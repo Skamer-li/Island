@@ -3,7 +3,7 @@
 [ext_resource type="Shader" uid="uid://dapxvl76jg8g4" path="res://Shaders/Dissolve.gdshader" id="1_7keyk"]
 [ext_resource type="Script" uid="uid://bkpsj24nrokq1" path="res://CardSystem/Scripts/Card.gd" id="1_njh3d"]
 [ext_resource type="Texture2D" uid="uid://d1l4s0p3m3y4j" path="res://Sprites/Noise.tres" id="2_h2m8j"]
-[ext_resource type="Resource" uid="uid://bgth25auaaye6" path="res://Game/Locations/Resources/Beach.tres" id="4_pr7nc"]
+[ext_resource type="Resource" uid="uid://bgth25auaaye6" path="res://Game/Locations/UI/Resources/Beach.tres" id="4_pr7nc"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_868uk"]
 resource_local_to_scene = true

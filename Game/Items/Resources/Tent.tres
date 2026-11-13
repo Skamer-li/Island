@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ItemInfo" format=3 uid="uid://beso5ur4dnb7t"]
+
+[ext_resource type="Script" uid="uid://bnrc3u148cxxg" path="res://Game/Items/Scripts/Effects/ItemEffect.gd" id="1_5xrac"]
+[ext_resource type="Script" uid="uid://c2gimtyyohkj7" path="res://Game/Items/Scripts/Effects/HungerEffect.gd" id="2_me5kt"]
+[ext_resource type="Script" uid="uid://fixelyfa53p4" path="res://Game/Items/Scripts/ItemInfo.gd" id="3_i5gfu"]
+
+[sub_resource type="Resource" id="Resource_1ujjo"]
+script = ExtResource("2_me5kt")
+hunger_bonus = 2
+metadata/_custom_type_script = "uid://c2gimtyyohkj7"
+
+[resource]
+script = ExtResource("3_i5gfu")
+item_id = "Tent"
+type = 3
+effects = Array[ExtResource("1_5xrac")]([SubResource("Resource_1ujjo")])
+metadata/_custom_type_script = "uid://fixelyfa53p4"

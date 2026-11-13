@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ItemInfo" format=3 uid="uid://bbc3ycrvjbxwd"]
+
+[ext_resource type="Script" uid="uid://byovb2rgxpbx6" path="res://Game/Items/UI/Scripts/ItemCardInfo.gd" id="1_niy32"]
+[ext_resource type="Texture2D" uid="uid://dj0p4hresl5eq" path="res://Game/Items/UI/Sprites/Cup.png" id="2_twwgf"]
+
+[resource]
+script = ExtResource("1_niy32")
+type = 3
+name = "Cup"
+texture = ExtResource("2_twwgf")
+metadata/_custom_type_script = "uid://fixelyfa53p4"

@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="ItemCardInfo" format=3 uid="uid://wcrxujvy5jaa"]
+
+[ext_resource type="Script" uid="uid://byovb2rgxpbx6" path="res://Game/Items/UI/Scripts/ItemCardInfo.gd" id="1_hkm1r"]
+[ext_resource type="Texture2D" uid="uid://b8uxugg4kmmo0" path="res://Game/Items/UI/Sprites/Candelabrum.png" id="2_gqwli"]
+
+[resource]
+script = ExtResource("1_hkm1r")
+name = "Candelabrum"
+texture = ExtResource("2_gqwli")

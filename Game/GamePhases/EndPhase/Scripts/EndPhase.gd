@@ -5,11 +5,15 @@ extends Phase
 func enter() -> void:
 	if not multiplayer.is_server():
 		return
+		
 	print("END PHASE START")
+	
 	_execute()
+	
 	print("END PHASE FINISH\n")
+	
 	finished.emit(next_phase)
 	
 func _execute() -> void:
-	fate_manager.clear_fate_cards()
+	fate_manager.remove_all_fate()
 	print("Fate cards are cleared")

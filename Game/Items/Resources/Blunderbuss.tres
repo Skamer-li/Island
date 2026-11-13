@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="ItemInfo" format=3 uid="uid://chkfytkqsh4br"]
+
+[ext_resource type="Script" uid="uid://bnrc3u148cxxg" path="res://Game/Items/Scripts/Effects/ItemEffect.gd" id="1_fbiu5"]
+[ext_resource type="Script" uid="uid://c70rmyeoeah8k" path="res://Game/Items/Scripts/Effects/ArmEffect.gd" id="2_wmsrb"]
+[ext_resource type="Script" uid="uid://fixelyfa53p4" path="res://Game/Items/Scripts/ItemInfo.gd" id="3_pjck4"]
+[ext_resource type="Script" uid="uid://c1botjp0goi1p" path="res://Game/Items/Scripts/Effects/DefenceEffect.gd" id="3_wmsrb"]
+
+[sub_resource type="Resource" id="Resource_m806x"]
+script = ExtResource("2_wmsrb")
+attack_bonus = 10
+metadata/_custom_type_script = "uid://c70rmyeoeah8k"
+
+[sub_resource type="Resource" id="Resource_pjck4"]
+script = ExtResource("3_wmsrb")
+game = 3
+metadata/_custom_type_script = "uid://c1botjp0goi1p"
+
+[resource]
+script = ExtResource("3_pjck4")
+item_id = "Blunderbuss"
+type = 2
+effects = Array[ExtResource("1_fbiu5")]([SubResource("Resource_m806x"), SubResource("Resource_pjck4")])

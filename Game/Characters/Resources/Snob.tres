@@ -1,13 +1,11 @@
-[gd_resource type="Resource" script_class="CharacterInfo" format=3 uid="uid://bccvyyfmqoxem"]
+[gd_resource type="Resource" script_class="CharacterInfo" format=3 uid="uid://cty5vmv0ngfxd"]
 
-[ext_resource type="Script" uid="uid://ckioiofe6srfe" path="res://Game/Characters/Scripts/CharacterInfo.gd" id="1_qkynh"]
-[ext_resource type="Texture2D" uid="uid://dei8xx3pgubhx" path="res://Game/Characters/Sprites/Snob.png" id="2_1vfib"]
-[ext_resource type="Texture2D" uid="uid://gxlqgi5j571g" path="res://Game/Characters/Sprites/SnobDead.png" id="3_fa2dx"]
+[ext_resource type="Script" uid="uid://dk3a2e4ek67u7" path="res://Game/Characters/Scripts/CharacterInfo.gd" id="1_qkynh"]
 
 [resource]
 script = ExtResource("1_qkynh")
-texture_dead = ExtResource("3_fa2dx")
-strength = 5
 name = "Snob"
-texture = ExtResource("2_1vfib")
-metadata/_custom_type_script = "uid://ckioiofe6srfe"
+strength = 5
+survival_points = 7
+death_points = 5
+metadata/_custom_type_script = "uid://dk3a2e4ek67u7"

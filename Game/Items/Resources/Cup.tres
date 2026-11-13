@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="ItemInfo" format=3 uid="uid://c4yy2a3ja7khj"]
+
+[ext_resource type="Script" uid="uid://bnrc3u148cxxg" path="res://Game/Items/Scripts/Effects/ItemEffect.gd" id="1_neaw7"]
+[ext_resource type="Script" uid="uid://fixelyfa53p4" path="res://Game/Items/Scripts/ItemInfo.gd" id="2_8dp10"]
+
+[resource]
+script = ExtResource("2_8dp10")
+item_id = "Cup"
+victory_points = 7
+metadata/_custom_type_script = "uid://fixelyfa53p4"

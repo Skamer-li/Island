@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ItemInfo" format=3 uid="uid://duqk1ns7p05s7"]
+
+[ext_resource type="Script" uid="uid://bnrc3u148cxxg" path="res://Game/Items/Scripts/Effects/ItemEffect.gd" id="1_8nea3"]
+[ext_resource type="Script" uid="uid://dc38rdykg7glq" path="res://Game/Items/Scripts/Effects/ForageEffect.gd" id="2_3f072"]
+[ext_resource type="Script" uid="uid://fixelyfa53p4" path="res://Game/Items/Scripts/ItemInfo.gd" id="3_u35kb"]
+
+[sub_resource type="Resource" id="Resource_8s13u"]
+script = ExtResource("2_3f072")
+forage_bonus = 2
+metadata/_custom_type_script = "uid://dc38rdykg7glq"
+
+[resource]
+script = ExtResource("3_u35kb")
+item_id = "Garden"
+type = 3
+effects = Array[ExtResource("1_8nea3")]([SubResource("Resource_8s13u")])
+metadata/_custom_type_script = "uid://fixelyfa53p4"

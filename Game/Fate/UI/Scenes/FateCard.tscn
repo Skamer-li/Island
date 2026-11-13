@@ -1,0 +1,102 @@
+[gd_scene format=3 uid="uid://ck3x7ysrfvffk"]
+
+[ext_resource type="PackedScene" uid="uid://fsefnlagnfo8" path="res://CardSystem/Scenes/Card.tscn" id="1_im64r"]
+[ext_resource type="Shader" uid="uid://dapxvl76jg8g4" path="res://Shaders/Dissolve.gdshader" id="2_qxyye"]
+[ext_resource type="Texture2D" uid="uid://d1l4s0p3m3y4j" path="res://Sprites/Noise.tres" id="3_yylva"]
+[ext_resource type="Script" uid="uid://c4vbjuil2buy4" path="res://Game/Fate/UI/Scripts/FateCard.gd" id="4_1cy8j"]
+[ext_resource type="Script" uid="uid://duay6lrejvn08" path="res://CardSystem/Scripts/CardInfo.gd" id="5_a3cum"]
+[ext_resource type="Texture2D" uid="uid://dchvkoprv1jaa" path="res://Game/Characters/UI/Sprites/AHAB.png" id="6_3010s"]
+[ext_resource type="Texture2D" uid="uid://vq4k8cwe5g5l" path="res://Game/Fate/UI/Sprites/FateCardBase.png" id="7_ds740"]
+[ext_resource type="FontFile" uid="uid://n74n6xtrnr73" path="res://UI/Fonts/arial_narrow_7.ttf" id="8_1gv55"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_im64r"]
+resource_local_to_scene = true
+shader = ExtResource("2_qxyye")
+shader_parameter/dissolve_value = 1.0
+shader_parameter/burn_size = 0.13999999687072
+shader_parameter/dissolve_texture = ExtResource("3_yylva")
+shader_parameter/burn_color = Color(0.38431373, 0, 0, 1)
+
+[sub_resource type="Resource" id="Resource_qxyye"]
+resource_local_to_scene = true
+script = ExtResource("5_a3cum")
+name = "Ahab"
+texture = ExtResource("6_3010s")
+metadata/_custom_type_script = "uid://duay6lrejvn08"
+
+[node name="FateCard" unique_id=915903165 instance=ExtResource("1_im64r")]
+material = SubResource("ShaderMaterial_im64r")
+script = ExtResource("4_1cy8j")
+path_to_resources = "res://Game/Fate/UI/Sprites/"
+info = SubResource("Resource_qxyye")
+
+[node name="Texture" parent="." index="1" unique_id=174944134]
+texture = ExtResource("7_ds740")
+
+[node name="FateTexture" type="TextureRect" parent="." index="2" unique_id=1245400547]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(130, 170)
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -64.0
+offset_top = -184.0
+offset_right = 66.0
+offset_bottom = -14.0
+grow_horizontal = 2
+grow_vertical = 0
+expand_mode = 3
+
+[node name="SymbolTexture" type="TextureRect" parent="." index="3" unique_id=1861180665]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 0
+offset_left = 130.0
+offset_top = 24.0
+offset_right = 166.0
+offset_bottom = 60.0
+expand_mode = 3
+
+[node name="CharacterName" type="Label" parent="." index="4" unique_id=1384667108]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 35.0
+offset_top = 44.0
+offset_right = 126.0
+offset_bottom = 67.0
+theme_override_fonts/font = ExtResource("8_1gv55")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="FateValue" type="Label" parent="." index="5" unique_id=310569336]
+unique_name_in_owner = true
+layout_mode = 1
+offset_left = 35.0
+offset_top = 20.0
+offset_right = 124.0
+offset_bottom = 43.0
+theme_override_fonts/font = ExtResource("8_1gv55")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="FateName" type="Label" parent="." index="6" unique_id=240364427]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(135, 0)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.35
+anchor_right = 0.5
+anchor_bottom = 0.35
+offset_left = -67.0
+offset_top = -21.0
+offset_right = 68.0
+offset_bottom = 2.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("8_1gv55")
+horizontal_alignment = 1
+vertical_alignment = 1
