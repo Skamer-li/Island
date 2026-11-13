@@ -1,7 +1,7 @@
 extends Card
 class_name LocationCard
 
-@onready var _location_info := info as LocationInfo
+@onready var _location_info := info as LocationCardInfo
 @onready var _location := reference_node as Location
 
 func _ready() -> void:

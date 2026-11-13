@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://buox3l7b7of3x"
-path="res://.godot/imported/Jungle.png-09c4cbe87c36bf1cf0c758f301c23e78.ctex"
+uid="uid://bpfhwre6wh43f"
+path="res://.godot/imported/BeachClosed.png-b8c11af5fab7c62a03053907d9b1ceba.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Game/Locations/Sprites/Jungle.png"
-dest_files=["res://.godot/imported/Jungle.png-09c4cbe87c36bf1cf0c758f301c23e78.ctex"]
+source_file="res://Game/Locations/UI/Sprites/BeachClosed.png"
+dest_files=["res://.godot/imported/BeachClosed.png-b8c11af5fab7c62a03053907d9b1ceba.ctex"]
 
 [params]
 

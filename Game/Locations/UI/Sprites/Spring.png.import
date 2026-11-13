@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cyydk5bcbxgbm"
-path="res://.godot/imported/Hill.png-3b731e871769f3991ed2435a60810d5c.ctex"
+uid="uid://datlu5mwxcadd"
+path="res://.godot/imported/Spring.png-8a14f469f265e42503527e38d381d25e.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Game/Locations/Sprites/Hill.png"
-dest_files=["res://.godot/imported/Hill.png-3b731e871769f3991ed2435a60810d5c.ctex"]
+source_file="res://Game/Locations/UI/Sprites/Spring.png"
+dest_files=["res://.godot/imported/Spring.png-8a14f469f265e42503527e38d381d25e.ctex"]
 
 [params]
 

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dxykyem73jp8w"
-path="res://.godot/imported/HillClosed.png-9427feb6909002e3d1633feb78349920.ctex"
+uid="uid://1tb6osoatqsq"
+path="res://.godot/imported/CaveClosed.png-1a7e6a71b407679f6670b2aa20816132.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Game/Locations/Sprites/HillClosed.png"
-dest_files=["res://.godot/imported/HillClosed.png-9427feb6909002e3d1633feb78349920.ctex"]
+source_file="res://Game/Locations/UI/Sprites/CaveClosed.png"
+dest_files=["res://.godot/imported/CaveClosed.png-1a7e6a71b407679f6670b2aa20816132.ctex"]
 
 [params]
 

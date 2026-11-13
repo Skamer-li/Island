@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://datlu5mwxcadd"
-path="res://.godot/imported/Spring.png-3afaf8bc68d97e8e565eab25872d983b.ctex"
+uid="uid://b7iedns5oniff"
+path="res://.godot/imported/Beach.png-2bf0de6d78b81d0b692c082f580d2a42.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Game/Locations/Sprites/Spring.png"
-dest_files=["res://.godot/imported/Spring.png-3afaf8bc68d97e8e565eab25872d983b.ctex"]
+source_file="res://Game/Locations/UI/Sprites/Beach.png"
+dest_files=["res://.godot/imported/Beach.png-2bf0de6d78b81d0b692c082f580d2a42.ctex"]
 
 [params]
 

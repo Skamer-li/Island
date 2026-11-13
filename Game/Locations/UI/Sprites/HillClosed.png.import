@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bpfhwre6wh43f"
-path="res://.godot/imported/BeachClosed.png-7a5bcf02979f2819a0ff7324e96c38e5.ctex"
+uid="uid://dxykyem73jp8w"
+path="res://.godot/imported/HillClosed.png-c098b09ee1606b02ea24e8db10a9ec6b.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Game/Locations/Sprites/BeachClosed.png"
-dest_files=["res://.godot/imported/BeachClosed.png-7a5bcf02979f2819a0ff7324e96c38e5.ctex"]
+source_file="res://Game/Locations/UI/Sprites/HillClosed.png"
+dest_files=["res://.godot/imported/HillClosed.png-c098b09ee1606b02ea24e8db10a9ec6b.ctex"]
 
 [params]
 

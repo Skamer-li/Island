@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cqgvf3ask3ohv"
-path="res://.godot/imported/Swamp.png-7affe7f9e80e6395d6d0a49edb3a74ab.ctex"
+uid="uid://buox3l7b7of3x"
+path="res://.godot/imported/Jungle.png-fa4a1ad1bffedea7ebac95c9b80d50ff.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Game/Locations/Sprites/Swamp.png"
-dest_files=["res://.godot/imported/Swamp.png-7affe7f9e80e6395d6d0a49edb3a74ab.ctex"]
+source_file="res://Game/Locations/UI/Sprites/Jungle.png"
+dest_files=["res://.godot/imported/Jungle.png-fa4a1ad1bffedea7ebac95c9b80d50ff.ctex"]
 
 [params]
 
