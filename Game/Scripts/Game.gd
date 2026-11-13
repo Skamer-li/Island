@@ -1,7 +1,7 @@
 extends Node2D
 class_name Game
 
-var _gambler : = GameGambler.new(228)
+var _gambler : = GameGambler.new(Globals.SEED)
 var _chars_to_players : Dictionary[String, int] = {}
 var _locations : Array[String]
 

@@ -23,7 +23,8 @@ var tween_dissolve : Tween
 
 var effect : Effect
 
-var reference_node : Node
+# used to connect signals and check info for ui interactions with logical script the ui component reffers
+var reference_node : Node 
 
 signal set_pos_back(Card)
 signal adjust_index_on_pos(Card)

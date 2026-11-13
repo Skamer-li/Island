@@ -3,7 +3,7 @@ class_name FateManager
 
 const FATE_ATTRIBUTES_AMOUNT := 4
 
-var _gambler := FateGambler.new(228)
+var _gambler := FateGambler.new(Globals.SEED)
 var _fate_deck : Array[String] = []
 var _fate : Array[Fate]
 
