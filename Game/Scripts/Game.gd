@@ -22,10 +22,10 @@ func _initialize_game() -> void:
 	_chars_to_players = _gambler.create_chars_to_players(characters, MultiplayerManager.players.keys())
 	var chars_to_locs := _gambler.create_chars_to_locs(characters, _locations)
 	
-	%CharacterManager.spawn_characters(_chars_to_players, chars_to_locs)
 	%LocationManager.spawn_locations(_locations)
+	%CharacterManager.spawn_characters(_chars_to_players, chars_to_locs)
 	
-	# game_ready.emit()
+	game_ready.emit()
 
 
 func _spawn_fate_card() -> void:
@@ -47,6 +47,4 @@ func _on_button_pressed() -> void:
 	_spawn_fate_card()
 	%ItemManager.add_item_to_character("Snob", "Bananas")
 	if %FateManager._fate.size() > 4:
-		%FateManager.remove_fate_cards()
-	#_add_item_to_character("First Mate", "Coconut")
-	#%LocationsManager.close_location("Beach")
+		%FateManager.remove_all_fate()

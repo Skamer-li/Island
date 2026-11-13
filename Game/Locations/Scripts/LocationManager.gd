@@ -3,6 +3,12 @@ class_name LocationManager
 
 var _locations : Dictionary[String, Location]
 
+func get_all_locations() -> Array[Location]:
+	return _locations.values()
+
+func get_open_locations() -> Array[Location]:
+	return get_all_locations().filter(func(l : Location) -> bool: return l.is_open)
+
 func spawn_locations(locations : Array[String]) -> void:
 	if not multiplayer.is_server():
 		return 

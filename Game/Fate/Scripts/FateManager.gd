@@ -7,6 +7,9 @@ var _gambler := FateGambler.new(228)
 var _fate_deck : Array[String] = []
 var _fate : Array[Fate]
 
+func get_all_fate() -> Array[Fate]:
+	return _fate
+
 func spawn_fate_card() -> void:
 	if not multiplayer.is_server():
 		return
@@ -21,7 +24,7 @@ func spawn_fate_card() -> void:
 		
 	_spawner.spawn(fate_info)
 
-func remove_fate_cards() -> void:
+func remove_all_fate() -> void:
 	if not multiplayer.is_server():
 		return 
 	for fate in _fate:

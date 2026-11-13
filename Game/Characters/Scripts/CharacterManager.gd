@@ -3,10 +3,22 @@ class_name CharacterManager
 
 var _characters : Dictionary[String, Character]
 
+func get_all_characters() -> Array[Character]:
+	return _characters.values()
+	
+func get_alive_characters() -> Array[Character]:
+	return get_all_characters().filter(func(c : Character) -> bool: return c.is_alive())
+
+func get_character_by_location(location_name : String) -> Character:
+	for character : Character in get_all_characters():
+		if character.location == location_name:
+			return character
+	return null
+	
 func spawn_characters(chars_to_players : Dictionary[String, int], chars_to_locs : Dictionary[String, String]) -> void:
 	if not multiplayer.is_server():
 		return
-	var characters := chars_to_players.keys()
+	var characters := chars_to_locs.keys() # locations must be in a right order
 	for character in characters:
 		var owner_id := chars_to_players[character]
 		var location := chars_to_locs[character]

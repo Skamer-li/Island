@@ -49,29 +49,31 @@ script = ExtResource("13_3nrck")
 initial_phase = NodePath("PlayerTurnPhase")
 metadata/_custom_type_script = "uid://dth0txkavaadl"
 
-[node name="PlayerTurnPhase" parent="PhaseManager" unique_id=99245748 node_paths=PackedStringArray("character_manager", "location_manager") instance=ExtResource("12_nraes")]
+[node name="PlayerTurnPhase" parent="PhaseManager" unique_id=99245748 node_paths=PackedStringArray("location_manager", "character_manager") instance=ExtResource("12_nraes")]
 unique_name_in_owner = true
-character_manager = NodePath("../../UI/CharacterCardManager")
-location_manager = NodePath("../../UI/LocationCardManager")
+location_manager = NodePath("../../LocationManager")
+character_manager = NodePath("../../CharacterManager")
 next_phase = "LookoutPhase"
 
 [node name="LookoutPhase" parent="PhaseManager" unique_id=994115554 instance=ExtResource("13_kytnq")]
 unique_name_in_owner = true
 next_phase = "FatePhase"
 
-[node name="FatePhase" parent="PhaseManager" unique_id=1781845741 node_paths=PackedStringArray("character_manager", "location_manager") instance=ExtResource("14_ryapu")]
+[node name="FatePhase" parent="PhaseManager" unique_id=1781845741 node_paths=PackedStringArray("location_manager", "character_manager", "fate_manager") instance=ExtResource("14_ryapu")]
 unique_name_in_owner = true
-character_manager = NodePath("../../UI/CharacterCardManager")
-location_manager = NodePath("../../UI/LocationCardManager")
+location_manager = NodePath("../../LocationManager")
+character_manager = NodePath("../../CharacterManager")
+fate_manager = NodePath("../../FateManager")
 next_phase = "HungerPhase"
 
 [node name="HungerPhase" parent="PhaseManager" unique_id=1988898448 node_paths=PackedStringArray("character_manager") instance=ExtResource("15_dxc54")]
 unique_name_in_owner = true
-character_manager = NodePath("../../UI/CharacterCardManager")
+character_manager = NodePath("../../CharacterManager")
 next_phase = "EndPhase"
 
-[node name="EndPhase" parent="PhaseManager" unique_id=385313285 instance=ExtResource("16_88nt1")]
+[node name="EndPhase" parent="PhaseManager" unique_id=385313285 node_paths=PackedStringArray("fate_manager") instance=ExtResource("16_88nt1")]
 unique_name_in_owner = true
+fate_manager = NodePath("../../FateManager")
 next_phase = "PlayerTurnPhase"
 
 [node name="UI" type="CanvasLayer" parent="." unique_id=1623497596]
