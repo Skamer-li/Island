@@ -1,6 +1,11 @@
 [gd_scene format=3 uid="uid://cq56mvpqlsbwd"]
 
 [ext_resource type="Script" uid="uid://b2bmjhft3gm1b" path="res://Game/GamePhases/PlayerTurnPhase/Scripts/PlayerTurnPhase.gd" id="1_3lrta"]
+[ext_resource type="Script" uid="uid://yj2grwqm0tkj" path="res://Game/Items/UI/Scripts/ItemCardManager.gd" id="2_5ae0o"]
+[ext_resource type="Script" uid="uid://cuicfnw6vrfdg" path="res://Game/Items/Scripts/ItemManager.gd" id="2_6bchw"]
+[ext_resource type="Script" uid="uid://cm1h18n8oo24g" path="res://Game/GamePhases/PlayerTurnPhase/Scripts/Scavenge.gd" id="2_t272s"]
+[ext_resource type="Resource" uid="uid://cn2jn0en0qdkd" path="res://CardSystem/Spreads/NormalSpread.tres" id="3_6bchw"]
+[ext_resource type="Script" uid="uid://cfjc7mny570s6" path="res://Game/Items/UI/Scripts/ItemCard.gd" id="4_t272s"]
 
 [node name="PlayerTurnPhase" type="Control" unique_id=99245748]
 layout_mode = 3
@@ -11,3 +16,31 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 1
 script = ExtResource("1_3lrta")
+
+[node name="Scavenge" type="Control" parent="." unique_id=1436729765]
+unique_name_in_owner = true
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("2_t272s")
+
+[node name="ScavengeItemManager" type="Node" parent="Scavenge" unique_id=2075418838]
+unique_name_in_owner = true
+script = ExtResource("2_6bchw")
+path_to_resources = "res://Game/Items/Resources/"
+metadata/_custom_type_script = "uid://cuicfnw6vrfdg"
+
+[node name="ScavengeItemCardManager" type="Control" parent="Scavenge" unique_id=723359231 node_paths=PackedStringArray("item_manager")]
+unique_name_in_owner = true
+anchors_preset = 0
+offset_left = 487.0
+offset_top = 689.0
+offset_right = 487.0
+offset_bottom = 689.0
+script = ExtResource("2_5ae0o")
+item_manager = NodePath("../ScavengeItemManager")
+card_spread = ExtResource("3_6bchw")
+path_to_resources = "res://Game/Items/UI/Resources/"
+_card_script = ExtResource("4_t272s")
+max_width = 1000.0
+metadata/_custom_type_script = "uid://yj2grwqm0tkj"

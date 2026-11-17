@@ -10,6 +10,8 @@ func enter() -> void:
 		
 	print("PLAYER TURN PHASE START")
 	
+	var is_first_turn := true
+	
 	var locations := location_manager.get_open_locations()
 	for location : Location in locations:
 		var character := character_manager.get_character_by_location(location.location_name)
@@ -19,11 +21,14 @@ func enter() -> void:
 		if not character.is_alive():
 			assert(false, "There is a dead character on the open location.")
 			return
-		_execute(character)
+		_execute(character, is_first_turn)
+		is_first_turn = false
 	
 	print("PLAYER TURN PHASE FINISH\n")
 	
 	finished.emit(next_phase)
 
-func _execute(character : Character):
+func _execute(character : Character, is_first_turn : bool):
 	print("Executing " + character.character_name + "'s turn")
+	if is_first_turn:
+		%Scavenge.execute(character)

@@ -6,7 +6,7 @@
 [ext_resource type="Resource" uid="uid://cn2jn0en0qdkd" path="res://CardSystem/Spreads/NormalSpread.tres" id="3_h0auy"]
 [ext_resource type="Script" uid="uid://cd1mgkkuctjv1" path="res://Game/Locations/UI/Scripts/LocationCard.gd" id="4_6socv"]
 [ext_resource type="Script" uid="uid://cdkgxhrtylrg3" path="res://Game/Characters/UI/Scripts/CharacterCardManager.gd" id="5_6socv"]
-[ext_resource type="Script" uid="uid://cuicfnw6vrfdg" path="res://Game/Items/Scripts/ItemManager.gd" id="5_jcuve"]
+[ext_resource type="Script" uid="uid://dl5h75y7mydch" path="res://Game/Items/Scripts/CharacterItemManager.gd" id="5_jcuve"]
 [ext_resource type="Script" uid="uid://oae0wk5sq2ss" path="res://Game/Characters/UI/Scripts/CharacterCard.gd" id="6_ydfsb"]
 [ext_resource type="Script" uid="uid://yj2grwqm0tkj" path="res://Game/Items/UI/Scripts/ItemCardManager.gd" id="9_w76w2"]
 [ext_resource type="Resource" uid="uid://dv8d7vx8toa1i" path="res://CardSystem/Spreads/HandSpread.tres" id="10_qagud"]
