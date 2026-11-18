@@ -50,7 +50,9 @@ script = ExtResource("13_3nrck")
 initial_phase = NodePath("ScavengePhase")
 metadata/_custom_type_script = "uid://dth0txkavaadl"
 
-[node name="ScavengePhase" parent="PhaseManager" unique_id=1630540582 instance=ExtResource("18_mu73b")]
+[node name="ScavengePhase" parent="PhaseManager" unique_id=1630540582 node_paths=PackedStringArray("location_manager", "character_manager") instance=ExtResource("18_mu73b")]
+location_manager = NodePath("../../LocationManager")
+character_manager = NodePath("../../CharacterManager")
 
 [node name="PlayerTurnPhase" parent="PhaseManager" unique_id=99245748 node_paths=PackedStringArray("location_manager", "character_manager") instance=ExtResource("12_nraes")]
 location_manager = NodePath("../../LocationManager")
