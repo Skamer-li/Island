@@ -11,5 +11,5 @@ func _ready() -> void:
 	
 func _spawn_item_card(item : Item) -> void:
 	if multiplayer.get_unique_id() == item.owner_id:
-		var item_card : ItemCard = spawn_card(item.info.item_id, item)
+		var item_card : ItemCard = spawn_card(item.info.item_id.remove_chars(" "), item)
 		_item_cards.append(item_card)

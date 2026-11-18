@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://bfqearh24ad62"]
+
+[ext_resource type="Script" uid="uid://vib544lv4il" path="res://Game/GamePhases/ScavengePhase/Scripts/ScavengePhase.gd" id="1_8fprc"]
+
+[node name="ScavengePhase" type="Node" unique_id=1630540582]
+script = ExtResource("1_8fprc")
+next_phase = "PlayerTurnPhase"

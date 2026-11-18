@@ -21,6 +21,7 @@
 [ext_resource type="Script" uid="uid://cq02jt71hhcnx" path="res://Game/Fate/UI/Scripts/FateCardManager.gd" id="16_jcuve"]
 [ext_resource type="Script" uid="uid://brwt4owin5qff" path="res://Game/Fate/Scripts/FateManager.gd" id="16_rkkfu"]
 [ext_resource type="Script" uid="uid://c4vbjuil2buy4" path="res://Game/Fate/UI/Scripts/FateCard.gd" id="17_mu73b"]
+[ext_resource type="PackedScene" uid="uid://bfqearh24ad62" path="res://Game/GamePhases/ScavengePhase/Scenes/ScavengePhase.tscn" id="18_mu73b"]
 [ext_resource type="Script" uid="uid://nay7dt13m85j" path="res://Game/Locations/Scripts/LocationManager.gd" id="19_sulgr"]
 
 [node name="Game" type="Node2D" unique_id=614642981]
@@ -46,35 +47,27 @@ path_to_resources = "res://Game/Items/Resources/"
 
 [node name="PhaseManager" type="Node" parent="." unique_id=1937544185 node_paths=PackedStringArray("initial_phase")]
 script = ExtResource("13_3nrck")
-initial_phase = NodePath("PlayerTurnPhase")
+initial_phase = NodePath("ScavengePhase")
 metadata/_custom_type_script = "uid://dth0txkavaadl"
 
+[node name="ScavengePhase" parent="PhaseManager" unique_id=1630540582 instance=ExtResource("18_mu73b")]
+
 [node name="PlayerTurnPhase" parent="PhaseManager" unique_id=99245748 node_paths=PackedStringArray("location_manager", "character_manager") instance=ExtResource("12_nraes")]
-unique_name_in_owner = true
 location_manager = NodePath("../../LocationManager")
 character_manager = NodePath("../../CharacterManager")
-next_phase = "LookoutPhase"
 
 [node name="LookoutPhase" parent="PhaseManager" unique_id=994115554 instance=ExtResource("13_kytnq")]
-unique_name_in_owner = true
-next_phase = "FatePhase"
 
 [node name="FatePhase" parent="PhaseManager" unique_id=1781845741 node_paths=PackedStringArray("location_manager", "character_manager", "fate_manager") instance=ExtResource("14_ryapu")]
-unique_name_in_owner = true
 location_manager = NodePath("../../LocationManager")
 character_manager = NodePath("../../CharacterManager")
 fate_manager = NodePath("../../FateManager")
-next_phase = "HungerPhase"
 
 [node name="HungerPhase" parent="PhaseManager" unique_id=1988898448 node_paths=PackedStringArray("character_manager") instance=ExtResource("15_dxc54")]
-unique_name_in_owner = true
 character_manager = NodePath("../../CharacterManager")
-next_phase = "EndPhase"
 
 [node name="EndPhase" parent="PhaseManager" unique_id=385313285 node_paths=PackedStringArray("fate_manager") instance=ExtResource("16_88nt1")]
-unique_name_in_owner = true
 fate_manager = NodePath("../../FateManager")
-next_phase = "PlayerTurnPhase"
 
 [node name="UI" type="CanvasLayer" parent="." unique_id=1623497596]
 
@@ -123,20 +116,6 @@ path_to_resources = "res://Game/Fate/UI/Resources/"
 _card_script = ExtResource("17_mu73b")
 max_width = 1200.0
 
-[node name="ItemCardManager" type="Control" parent="UI" unique_id=1622622988 node_paths=PackedStringArray("item_manager")]
-unique_name_in_owner = true
-layout_mode = 3
-anchors_preset = 0
-offset_left = 786.0
-offset_top = 782.0
-offset_right = 786.0
-offset_bottom = 782.0
-script = ExtResource("9_w76w2")
-item_manager = NodePath("../../ItemManager")
-card_spread = ExtResource("10_qagud")
-path_to_resources = "res://Game/Items/UI/Resources/"
-_card_script = ExtResource("11_dd4jq")
-
 [node name="CharacterHUD" parent="UI" unique_id=467003597 node_paths=PackedStringArray("character_manager") instance=ExtResource("12_dd4jq")]
 unique_name_in_owner = true
 anchors_preset = 2
@@ -153,5 +132,19 @@ offset_left = 19.0
 offset_top = 369.0
 offset_right = 89.0
 offset_bottom = 450.0
+
+[node name="ItemCardManager" type="Control" parent="UI" unique_id=1622622988 node_paths=PackedStringArray("item_manager")]
+unique_name_in_owner = true
+layout_mode = 3
+anchors_preset = 0
+offset_left = 786.0
+offset_top = 782.0
+offset_right = 786.0
+offset_bottom = 782.0
+script = ExtResource("9_w76w2")
+item_manager = NodePath("../../ItemManager")
+card_spread = ExtResource("10_qagud")
+path_to_resources = "res://Game/Items/UI/Resources/"
+_card_script = ExtResource("11_dd4jq")
 
 [connection signal="pressed" from="UI/Button" to="." method="_on_button_pressed"]

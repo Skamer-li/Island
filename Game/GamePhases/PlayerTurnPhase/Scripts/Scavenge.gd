@@ -1,9 +1,9 @@
 extends Control
 class_name Scavange
 
-func execute(character : Character):
+signal finished
+
+func execute(character : Character, characters_amount : int):
 	var player_id := character.owner_id
-	
-@rpc ("authority", "call_local", "reliable")
-func _spawn_items():
-	pass
+	for i in range(characters_amount):
+		%ItemManager.add_item(player_id)
