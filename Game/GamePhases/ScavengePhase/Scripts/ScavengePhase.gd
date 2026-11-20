@@ -31,6 +31,5 @@ func _get_first_character() -> Character:
 	return character_manager.get_character_by_location(first_open_location.location_name)
 
 func _execute(character : Character, characters_amount : int):
-	for i in range(characters_amount):
-		%ItemManager.draw_item(character.owner_id)
+	%ItemManager.draw_items(character.owner_id, characters_amount)
 	await  %ItemManager.all_cards_sent

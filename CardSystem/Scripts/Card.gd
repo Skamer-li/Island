@@ -28,6 +28,7 @@ var reference_node : Node
 
 signal set_pos_back(Card)
 signal adjust_index_on_pos(Card)
+signal deselected(card : Card)
 
 func _ready() -> void:
 	print("Card._ready on ", name, " | info = ", info, " | texture node = ", texture)
@@ -40,6 +41,8 @@ func _ready() -> void:
 	texture.texture = info.texture
 	shadow.texture = info.texture
 	position = Vector2.ZERO
+	
+	deselected.connect(_on_deselected)
 
 func _process(_delta: float) -> void:
 	_handle_shadow()
@@ -81,6 +84,13 @@ func _dissolve() -> void:
 	
 	tween_dissolve = create_tween()
 	tween_dissolve.tween_method(_update_dissolve, 1.0, 0.0, DISSOLVE_TWEEN_TIME)
+	
+func _on_deselected(card : Card) -> void:
+	var target : CardHitbox = %Collider.get_target()
+	if target == null:
+		return
+	target.apply.emit(self, target.card)
+	print("APPLY %s to %s" % [self.name, target.card.name])
 
 func discard() -> void:
 	_dissolve()
@@ -98,3 +108,6 @@ func rotate(angle : float) -> void:
 		tween_rot.kill()
 	tween_rot = create_tween().set_ease(Tween.EASE_IN_OUT).set_trans(Tween.TRANS_CUBIC)
 	tween_rot.tween_property(self, "rotation_degrees", angle, ROTATION_TWEEN_TIME)
+
+func _on_button_up() -> void:
+	deselected.emit(self)
