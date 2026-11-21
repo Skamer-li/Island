@@ -1,5 +1,7 @@
 extends Area2D
 class_name CardHitbox
 
-@export var card : Card
-signal apply(source_card : Card, destination_card : Card)
+@onready var card : Card = owner as Card
+
+func _ready() -> void:
+	monitoring = false

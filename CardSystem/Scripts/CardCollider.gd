@@ -1,30 +1,22 @@
 extends Area2D
 class_name CardCollider
 
-@export var card : Card
+@onready var card : Card = owner as Card
+
+func _ready() -> void:
+	monitorable = false
 
 func get_target() -> CardHitbox:
-	var overlapping_hitboxes := get_overlapping_hitboxes()
-	if overlapping_hitboxes.size() == 0:
-		return null
-	
-	var nearest_hitbox = overlapping_hitboxes.pop_front()
-	var best_distance := get_distance_to_hitbox(nearest_hitbox)
-	
-	for hitbox : CardHitbox in overlapping_hitboxes:
-		var distance = get_distance_to_hitbox(hitbox)
-		if distance < best_distance:
-			best_distance = distance
-			nearest_hitbox = hitbox
+	var nearest : CardHitbox = null
+	var nearest_distance : float
 
-	return nearest_hitbox
-
-func get_overlapping_hitboxes() -> Array[CardHitbox]:
-	var overlapping_hitboxes : Array[CardHitbox] = []
 	for area in get_overlapping_areas():
-		if area is CardHitbox and (area as CardHitbox).card != card:
-			overlapping_hitboxes.append(area)
-	return overlapping_hitboxes
-	
-func get_distance_to_hitbox(hitbox : CardHitbox) -> float:
-	return global_position.distance_to(hitbox.global_position)
+		var hitbox := area as CardHitbox
+		if hitbox.card == card: # check for the the object itself
+			continue
+		var distance := global_position.distance_to(hitbox.global_position)
+		if nearest == null or distance < nearest_distance:
+			nearest = hitbox
+			nearest_distance = distance
+
+	return nearest

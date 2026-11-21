@@ -30,6 +30,7 @@ var reference_node : Node
 
 signal set_pos_back(Card)
 signal adjust_index_on_pos(Card)
+signal apply(source_card : Card, destination_card : Card)
 
 func _ready() -> void:
 	print("Card._ready on ", name, " | info = ", info, " | texture node = ", texture)
@@ -88,7 +89,7 @@ func _on_button_up() -> void:
 	var target : CardHitbox = %Collider.get_target()
 	if target == null:
 		return
-	target.apply.emit(self, target.card)
+	apply.emit(self, target.card)
 	print("APPLY %s to %s" % [self.name, target.card.name])
 
 func discard() -> void:

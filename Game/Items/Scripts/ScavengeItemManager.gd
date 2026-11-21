@@ -19,6 +19,7 @@ func draw_items(owner_id : int, characters_amount : int):
 		return
 	_characters_amount = characters_amount
 	node_despawned.connect(_on_item_despawned)
+	
 	for i in range(characters_amount):
 		_add_item(owner_id, _item_deck.pop_front())
 

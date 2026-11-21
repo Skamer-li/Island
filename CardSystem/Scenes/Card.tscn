@@ -58,23 +58,21 @@ offset_right = 200.0
 offset_bottom = 280.0
 expand_mode = 3
 
-[node name="Hitbox" type="Area2D" parent="." unique_id=1140712567 node_paths=PackedStringArray("card")]
+[node name="Hitbox" type="Area2D" parent="." unique_id=1140712567]
 unique_name_in_owner = true
 collision_layer = 0
 collision_mask = 0
 script = ExtResource("5_a6bfd")
-card = NodePath("..")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=511909617]
 position = Vector2(100, 140)
 shape = SubResource("RectangleShape2D_kvpy6")
 
-[node name="Collider" type="Area2D" parent="." unique_id=363256586 node_paths=PackedStringArray("card")]
+[node name="Collider" type="Area2D" parent="." unique_id=363256586]
 unique_name_in_owner = true
 collision_layer = 0
 collision_mask = 0
 script = ExtResource("6_kvpy6")
-card = NodePath("..")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Collider" unique_id=1675642177]
 position = Vector2(100, 140)
