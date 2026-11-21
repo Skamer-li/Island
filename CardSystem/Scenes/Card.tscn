@@ -60,6 +60,8 @@ expand_mode = 3
 
 [node name="Hitbox" type="Area2D" parent="." unique_id=1140712567 node_paths=PackedStringArray("card")]
 unique_name_in_owner = true
+collision_layer = 0
+collision_mask = 0
 script = ExtResource("5_a6bfd")
 card = NodePath("..")
 
@@ -69,6 +71,8 @@ shape = SubResource("RectangleShape2D_kvpy6")
 
 [node name="Collider" type="Area2D" parent="." unique_id=363256586 node_paths=PackedStringArray("card")]
 unique_name_in_owner = true
+collision_layer = 0
+collision_mask = 0
 script = ExtResource("6_kvpy6")
 card = NodePath("..")
 

@@ -6,6 +6,7 @@ class_name LocationCard
 
 func _ready() -> void:
 	super()
+	hitbox.set_collision_layer_value(Globals.LOCATIONS_COLLISION_INDEX, true)
 	_location.closed.connect(_close)
 
 func _close() -> void:

@@ -5,6 +5,10 @@ var locations_resources_path := "res://Game/Locations/UI/Resources/"
 var fate_resources_path := "res://Game/Fate/UI/Resources/"
 var items_resources_path := "res://Game/Items/Resources/"
 
+const ITEMS_COLLISION_INDEX := 1
+const CHARACTERS_COLLISION_INDEX := 2
+const LOCATIONS_COLLISION_INDEX := 3
+const FATE_COLLISION_INDEX := 4
 
 const SEED := 228
 var FATE_CARD_SYMBOLS: Array[String] = ["Torch", "Boards", "Ship"]

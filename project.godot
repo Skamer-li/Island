@@ -43,6 +43,13 @@ enabled=PackedStringArray()
 
 Menus=""
 
+[layer_names]
+
+2d_physics/layer_1="Items"
+2d_physics/layer_2="Characters"
+2d_physics/layer_3="Locations"
+2d_physics/layer_4="Fate"
+
 [physics]
 
 3d/physics_engine="Jolt Physics"
