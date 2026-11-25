@@ -23,10 +23,13 @@ var tween_dissolve : Tween
 
 var effect : Effect
 
+var index : int
+
 # used to connect signals and check info for ui interactions with logical script the ui component reffers
 var reference_node : Node 
 
 signal set_pos_back(Card)
+signal index_free(int)
 signal adjust_index_on_pos(Card)
 
 func _ready() -> void:
@@ -85,6 +88,7 @@ func _dissolve() -> void:
 func discard() -> void:
 	_dissolve()
 	await tween_dissolve.finished
+	index_free.emit(index)
 	self.queue_free()
 		
 func move(pos : Vector2) -> void:
