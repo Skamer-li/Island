@@ -45,6 +45,7 @@ func _on_button_pressed() -> void:
 	#%CharacterManager.kill_character("Cherpack")
 	#%CharacterManager.kill_character("Snob")
 	_spawn_fate_card()
-	%ItemManager.add_item_to_character("Snob", "Bananas")
-	if %FateManager._fate.size() > 4:
-		%FateManager.remove_all_fate()
+	%ItemCardManager.spawn_card("Bananas",self);
+	
+	#if %FateManager._fate.size() > 4:
+		#%FateManager.remove_all_fate()

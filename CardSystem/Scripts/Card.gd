@@ -5,7 +5,6 @@ const MAX_OFFSET_SHADOW = 25
 const MAX_SIZE = Vector2(1.1,1.1)
 const NORMAL_SIZE = Vector2.ONE
 const SELECTED_CARD_Z = 10
-const UNSELECTED_CARD_Z = 0
 const FOCUS_TWEEN_TIME = 0.2
 const MOVE_TWEEN_TIME = 0.03
 const ROTATION_TWEEN_TIME = 0.05
@@ -69,11 +68,11 @@ func _decrease_size() -> void:
 
 func _on_mouse_entered() -> void:
 	_increase_size()
-	z_index = SELECTED_CARD_Z
+	z_index += SELECTED_CARD_Z
 	
 func _on_mouse_exited() -> void:
 	_decrease_size()
-	z_index = UNSELECTED_CARD_Z
+	z_index -= SELECTED_CARD_Z
 
 func _update_dissolve(value : float) -> void:
 	material.set_shader_parameter("dissolve_value",value)

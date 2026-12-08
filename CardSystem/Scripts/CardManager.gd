@@ -36,20 +36,23 @@ func spawn_card(card_info_key : String, reference_node : Node, card_scene := _ca
 	card.reference_node = reference_node
 	card.set_pos_back.connect(set_card_back_in_hand)
 	card.adjust_index_on_pos.connect(adjust_card_index)
-	card.index_free.connect(_update_index_array)
+	card.index_free.connect(_remove_from_index_array)
+	
 	if max_cards < 0:
-		card.index = get_child_count() + 1
+		card.index = get_child_count() 
 	else:
-		for i in range(_card_slots.size()):
+		for i in range(max_cards):
 			if _card_slots[i] == false:
 				card.index = i
 				_card_slots[i] = true
 				break
-				
+	
 	add_child(card)
-	if max_cards > 0 and card.index > max_cards:
+	
+	if max_cards > 0 and get_child_count() > max_cards:
 		card.discard()
 		assert(false, "Too many cards in a manager with a limit")
+		# Do we even wanna crash here, or is just not letting better 
 	return card
 
 func _get_card_by_index(index : int) -> Card:
@@ -71,11 +74,14 @@ func change_card_index(card: Card, new_index: int) -> void:
 		swap_card_indices(card,card2)
 	else:
 		card.index = new_index
+	move_child(card, card.index)
 
 func swap_card_indices(card1 : Card, card2: Card) -> void:
 	var temp = card1.index
 	card1.index = card2.index
 	card2.index = temp
+	move_child(card1, card1.index)
+	move_child(card2, card2.index)
 
 # Cycle of Misery...
 func adjust_card_index(card: Card) -> void:
@@ -83,20 +89,19 @@ func adjust_card_index(card: Card) -> void:
 		var current_index = card.index
 		var card_position = card.position
 		
-		if (current_index + 1) < max_cards:
-			# Very stupid.... but should work
-			var next_card_x = _length_spread(_get_hand_ratio(current_index + 1))
-			
-			if next_card_x < card_position.x:
-				card.index +=1
+		if (current_index + 1) < get_child_count():
+			var next_card = _get_card_by_index(current_index + 1)
+
+			if next_card.position.x < card_position.x:
+				change_card_index(card, current_index + 1)
 				
 		if current_index - 1 != -1:
-			var previous_card_x = _length_spread(_get_hand_ratio(current_index - 1))
-		
-			if previous_card_x > card_position.x:
-				card.index -= 1
+			var previous_card = _get_card_by_index(current_index - 1)
+
+			if previous_card.position.x > card_position.x:
+				change_card_index(card, current_index - 1)
 				
-# Person that wrote code above and below is a fuckin' idiot
+# Girl that wrote code above and below is a fuckin' idiot
 
 func _rotation_spread(hand_ratio : float) -> float:
 	var card_angle = card_spread.card_rotation_spread.sample(hand_ratio)
@@ -123,5 +128,6 @@ func set_card_back_in_hand(card : Card) -> void:
 	card.move( Vector2(_length_spread(hand_ratio), _height_spread(hand_ratio)))
 	card.rotate(_rotation_spread(hand_ratio)) 
 
-func _update_index_array(index : int):
+func _remove_from_index_array(index : int):
 	_card_slots[index] = false
+	
