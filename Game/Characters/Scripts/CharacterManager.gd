@@ -1,10 +1,13 @@
 extends Spawner
 class_name CharacterManager
 
-var _characters : Dictionary[String, Character]
-
 func get_all_characters() -> Array[Character]:
-	return _characters.values()
+	var characters : Array[Character] = []
+	characters.assign(_objects.values())
+	return characters
+	
+func get_character(character_name : String) -> Character:
+	return _objects.get(character_name) as Character
 	
 func get_alive_characters() -> Array[Character]:
 	return get_all_characters().filter(func(c : Character) -> bool: return c.is_alive())
@@ -35,15 +38,15 @@ func spawn_character(owner_id : int, character_name : String, location : String)
 	_spawner.spawn(data)
 
 func kill_character(character_name : String) -> void:
-	if not multiplayer.is_server() or not _characters.has(character_name):
+	if not multiplayer.is_server() or not has(character_name):
 		return 
-	var character := _characters[character_name]
+	var character := get_character(character_name)
 	character.take_damage(character.hp)
 	
 func add_item_to_character(character_name : String, item_name : String) -> void:
-	if not multiplayer.is_server() or not _characters.has(character_name):
+	if not multiplayer.is_server() or not has(character_name):
 		return 
-	_characters[character_name].add_item(item_name)
+	get_character(character_name).add_item(item_name)
 
 func _spawn(data : Variant) -> Node:
 	var info : CharacterInfo = _resources[data.character_name.remove_chars(" ")]
@@ -52,7 +55,6 @@ func _spawn(data : Variant) -> Node:
 		info,
 		data.location
 	)
-	character.name = str(data.owner_id)
-	_characters[data.character_name] = character
+	character.name = data.character_name
 	node_spawned.emit(character)
 	return character

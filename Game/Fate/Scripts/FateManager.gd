@@ -5,10 +5,11 @@ const FATE_ATTRIBUTES_AMOUNT := 4
 
 var _gambler := FateGambler.new(Globals.SEED)
 var _fate_deck : Array[String] = []
-var _fate : Array[Fate]
 
 func get_all_fate() -> Array[Fate]:
-	return _fate
+	var fate : Array[Fate] = []
+	fate.assign(_objects.values())
+	return fate
 
 func spawn_fate_card() -> void:
 	if not multiplayer.is_server():
@@ -27,9 +28,8 @@ func spawn_fate_card() -> void:
 func remove_all_fate() -> void:
 	if not multiplayer.is_server():
 		return 
-	for fate in _fate:
+	for fate in get_all_fate():
 		_despawn(fate)
-	_clear_fate.rpc()
 
 func _generate_fate_deck() -> void:
 	_fate_deck = _gambler.create_fate_deck(Globals.FATE_TYPES, Globals.CHARACTERS)
@@ -76,10 +76,5 @@ func _spawn(data : Variant) -> Node:
 		data.value
 	)
 	fate.name = "%s_%s_%s_%s" % [data.fate_name, data.target_character, data.escape_symbol, str(data.value)]
-	_fate.append(fate)
 	node_spawned.emit(fate)
 	return fate
-
-@rpc ("authority", "call_local", "reliable")
-func _clear_fate() -> void:
-	_fate.clear()

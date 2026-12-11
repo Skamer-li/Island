@@ -25,7 +25,7 @@ func _initialize_game() -> void:
 	%LocationManager.spawn_locations(_locations)
 	%CharacterManager.spawn_characters(_chars_to_players, chars_to_locs)
 	
-	game_ready.emit()
+	#game_ready.emit()
 
 
 func _spawn_fate_card() -> void:
@@ -46,5 +46,5 @@ func _on_button_pressed() -> void:
 	#%CharacterManager.kill_character("Snob")
 	_spawn_fate_card()
 	%ItemManager.add_item_to_character("Snob", "Bananas")
-	if %FateManager._fate.size() > 4:
+	if %FateManager.get_all_fate().size() > 4:
 		%FateManager.remove_all_fate()
