@@ -23,6 +23,9 @@ func draw_items(owner_id : int, characters_amount : int):
 	for i in range(characters_amount):
 		_add_item(owner_id, _item_deck.pop_front())
 
+func remove_item(item : Item):
+	_despawn(item)
+
 func _add_item(owner_id : int, item_id : String) -> void:
 	if not multiplayer.is_server():
 		return

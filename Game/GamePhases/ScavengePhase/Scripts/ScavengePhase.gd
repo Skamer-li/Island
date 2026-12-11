@@ -3,6 +3,8 @@ extends Phase
 @export var location_manager : LocationManager
 @export var character_manager : CharacterManager
 
+signal item_sent(item_name : String, character_name : String)
+
 func enter() -> void:
 	if not multiplayer.is_server():
 		return
@@ -15,12 +17,11 @@ func enter() -> void:
 		assert(false, "There is a dead character on the open location.")
 		return
 		
-	await _execute(character, character_manager.get_alive_characters().size())
+	_execute(character, character_manager.get_alive_characters().size())
 		
 	print("SCAVENGE PHASE START")
 	print("SCAVENGE PHASE FINISH\n")
-	
-	finished.emit(next_phase)
+
 
 func _get_first_character() -> Character:
 	var open_locations := location_manager.get_open_locations()
@@ -32,4 +33,11 @@ func _get_first_character() -> Character:
 
 func _execute(character : Character, characters_amount : int):
 	%ItemManager.draw_items(character.owner_id, characters_amount)
-	await  %ItemManager.all_cards_sent
+	
+func _on_item_applied_to_character(item : Item, character : Character) -> void:
+	print("SIGMA")
+	item_sent.emit(item.item_name, character.character_name)
+	%ItemManager.remove_item(item)
+
+func _end_phase() -> void:
+	finished.emit(next_phase)
