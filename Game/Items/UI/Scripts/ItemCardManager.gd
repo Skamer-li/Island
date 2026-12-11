@@ -5,7 +5,7 @@ class_name ItemCardManager
 
 var _item_cards : Dictionary[String, ItemCard]
 
-signal item_applied_to_character(item : Item, character : Character)
+signal item_applied_to_character(item_name : String, character_name : String)
 
 func _ready() -> void:
 	super()
@@ -19,5 +19,6 @@ func _spawn_item_card(item : Item) -> void:
 		item_card.applied_to_character.connect(item_applied_to_character.emit)
 		
 func _despawn_item_card(item : Item) -> void:
-	_item_cards[item.name].queue_free()
-	_item_cards.erase(item.name)
+	if multiplayer.get_unique_id() == item.owner_id:
+		_item_cards[item.name].queue_free()
+		_item_cards.erase(item.name)

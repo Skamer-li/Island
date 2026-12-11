@@ -4,7 +4,7 @@ class_name ItemCard
 @onready var _card_info := info as ItemCardInfo
 @onready var _item := reference_node as Item
 
-signal applied_to_character(item : Item, character : Character)
+signal applied_to_character(item_name : String, character_name : String)
 
 func _ready() -> void:
 	super()
@@ -15,6 +15,7 @@ func _ready() -> void:
 	collider.set_collision_mask_value(Globals.LOCATIONS_COLLISION_INDEX, true)
 
 func _on_apply(source_card : Card, destination_card : Card) -> void:
-	if (destination_card.reference_node is Character):
-		applied_to_character.emit(_item, destination_card.reference_node as Character)
-		print(_item.info.item_id + " to " + (destination_card.reference_node as Character).character_name)
+	var dest_ref := destination_card.reference_node
+	if (dest_ref is Character):
+		applied_to_character.emit(_item.item_name, (dest_ref as Character).character_name)
+		print(_item.item_name + " to " + (dest_ref as Character).character_name)

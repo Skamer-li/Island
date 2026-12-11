@@ -33,11 +33,14 @@ func _get_first_character() -> Character:
 
 func _execute(character : Character, characters_amount : int):
 	%ItemManager.draw_items(character.owner_id, characters_amount)
-	
-func _on_item_applied_to_character(item : Item, character : Character) -> void:
-	print("SIGMA")
-	item_sent.emit(item.item_name, character.character_name)
-	%ItemManager.remove_item(item)
+
+func _on_item_applied_to_character(item_name : String, character_name : String) -> void:
+	send_item.rpc_id(1, item_name, character_name)
+
+@rpc ("any_peer", "call_local", "reliable")
+func send_item(item_name : String, character_name : String) -> void:
+	item_sent.emit(item_name, character_name)
+	%ItemManager.remove_item(item_name)
 
 func _end_phase() -> void:
 	finished.emit(next_phase)

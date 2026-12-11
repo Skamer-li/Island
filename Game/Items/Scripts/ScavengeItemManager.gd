@@ -18,13 +18,17 @@ func draw_items(owner_id : int, characters_amount : int):
 	if _item_deck.is_empty() or _item_deck.size() < characters_amount:
 		return
 	_characters_amount = characters_amount
-	node_despawned.connect(_on_item_despawned)
+	attach_despawn(_on_item_despawned)
 	
 	for i in range(characters_amount):
 		_add_item(owner_id, _item_deck.pop_front())
 
-func remove_item(item : Item):
-	_despawn(item)
+func remove_item(item_name : String):
+	if not multiplayer.is_server():
+		return 
+	var item := get_item(item_name)
+	if item != null:
+		_despawn(item)
 
 func _add_item(owner_id : int, item_id : String) -> void:
 	if not multiplayer.is_server():
@@ -35,6 +39,8 @@ func _add_item(owner_id : int, item_id : String) -> void:
 	})
 	
 func _on_item_despawned(item : Item) -> void:
+	if not multiplayer.is_server():
+		return
 	_items_sent += 1
 	if _items_sent == _characters_amount:
 		_items_sent = 0
