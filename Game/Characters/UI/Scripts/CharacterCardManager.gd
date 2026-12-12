@@ -11,4 +11,4 @@ func _ready() -> void:
 
 func _spawn_character_card(character : Character) -> void:
 	var character_name = character.character_name
-	_character_card[character_name] = spawn_card(character_name.remove_chars(" "), character)
+	_character_card[character_name] = spawn_card(character_name, character)

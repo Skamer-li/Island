@@ -2,6 +2,7 @@ extends Phase
 
 @export var location_manager : LocationManager
 @export var character_manager : CharacterManager
+@onready var scavange_item_manager := %ItemManager
 
 signal item_sent(item_name : String, character_name : String)
 
@@ -21,45 +22,50 @@ func enter() -> void:
 		
 	print("SCAVENGE PHASE START")
 	
-	_set_receivers()
+	var characters_alive := character_manager.get_alive_characters()
+	if scavange_item_manager.cards_left() < characters_alive.size():
+		print("No more items left")
+		_finish()
 	
-	_execute(character, character_manager.get_alive_characters().size())
+	# setting characters to receive a card
+	_receivers.clear()
+	for c in characters_alive:
+		_receivers.append(c.character_name)
+	
+	_execute(character, characters_alive.size())
 
 func _get_first_character() -> Character:
 	var open_locations := location_manager.get_open_locations()
 	if open_locations.is_empty():
 		assert(false, "There should be at least one open location.")
-		return
+		return null
 	var first_open_location := open_locations[0]
 	return character_manager.get_character_by_location(first_open_location.location_name)
-	
-func _set_receivers() -> void:
-	var characters_names : Array[String]
-	for character : Character in character_manager.get_alive_characters():
-		characters_names.append(character.character_name)
-	_receivers.assign(characters_names)
 
 func _execute(character : Character, characters_amount : int):
-	if %ItemManager.cards_left() >= characters_amount:
-		%ItemManager.draw_items(character.owner_id, characters_amount)
-	else:
-		finished.emit(next_phase)
-		print("No more items left")
-		print("SCAVENGE PHASE FINISH\n")
+	scavange_item_manager.draw_items(character.owner_id, characters_amount)
 
 # letting the host manage the sending logic 
 func _on_item_applied_to_character(item_name : String, character_name : String) -> void:
-	send_item.rpc_id(1, item_name, character_name)
+	_send_item.rpc_id(1, item_name, character_name)
 
 @rpc ("any_peer", "call_local", "reliable")
-func send_item(item_name : String, character_name : String) -> void:
-	if _receivers.has(character_name):
-		item_sent.emit(item_name, character_name)
-		%ItemManager.remove_item(item_name)
-		
-		_receivers.erase(character_name)
-		if _receivers.is_empty():
-			finished.emit(next_phase)
-			print("SCAVENGE PHASE FINISH\n")
-	else:
+func _send_item(item_name : String, character_name : String) -> void:
+	if not multiplayer.is_server():
+		return 
+	if not _receivers.has(character_name):
 		printerr("You can't two cards to the same character")
+		return 
+	
+	item_sent.emit(item_name, character_name)
+	scavange_item_manager.remove_item(item_name)
+		
+	_receivers.erase(character_name)
+	if _receivers.is_empty():
+		_finish()
+
+func _finish() -> void:
+	if not multiplayer.is_server():
+		return 
+	finished.emit(next_phase)
+	print("SCAVENGE PHASE FINISH\n")

@@ -3,10 +3,12 @@ class_name CardManager
 
 @export_category("Card Spread")
 @export var card_spread : CardSpread
+
 @export_category("Type of Cards")
 @export var path_to_resources: String
 @export var _card_script : Script
 @onready var _card_scene : PackedScene = load("res://CardSystem/Scenes/Card.tscn")
+
 @export_category("CardManager Size")
 @export var max_width := 500.0
 @export var top_height := -75.0
@@ -23,6 +25,7 @@ func _ready() -> void:
 	assert(!_card_types.is_empty(),"There are no card resources loaded. Card cannot be drawn without them")
 
 func spawn_card(card_info_key : String, reference_node : Node, card_scene := _card_scene) -> Card:
+	card_info_key = card_info_key.remove_chars(" ")
 	assert(_card_types.has(card_info_key), "Wrong card name")
 	var card : Card = card_scene.instantiate()
 	card.set_script(_card_script)
