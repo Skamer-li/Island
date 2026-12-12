@@ -20,5 +20,5 @@ func _spawn_item_card(item : Item) -> void:
 		
 func _despawn_item_card(item : Item) -> void:
 	if multiplayer.get_unique_id() == item.owner_id:
-		_item_cards[item.name].queue_free()
+		_item_cards[item.name].discard()
 		_item_cards.erase(item.name)

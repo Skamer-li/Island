@@ -150,4 +150,5 @@ card_spread = ExtResource("10_qagud")
 path_to_resources = "res://Game/Items/UI/Resources/"
 _card_script = ExtResource("11_dd4jq")
 
+[connection signal="item_sent" from="PhaseManager/ScavengePhase" to="." method="_add_item_to_character"]
 [connection signal="pressed" from="UI/Button" to="." method="_on_button_pressed"]

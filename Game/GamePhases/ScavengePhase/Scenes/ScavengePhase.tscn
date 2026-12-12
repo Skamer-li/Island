@@ -32,5 +32,4 @@ path_to_resources = "res://Game/Items/UI/Resources/"
 _card_script = ExtResource("5_v5s5g")
 max_width = 1000.0
 
-[connection signal="all_cards_sent" from="ItemManager" to="." method="_end_phase"]
 [connection signal="item_applied_to_character" from="UI/ItemCardManager" to="." method="_on_item_applied_to_character"]

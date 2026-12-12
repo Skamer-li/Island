@@ -34,10 +34,10 @@ func _spawn_fate_card() -> void:
 	%FateManager.spawn_fate_card()
 
 
-func _add_item_to_character(character_name : String, item_name : String) -> void:
+func _add_item_to_character(item_name : String, character_name : String) -> void:
 	if not multiplayer.is_server():
 		return
-	%ItemManager.spawn_item_card(%CharacterManager.get_character(character_name), item_name)
+	%ItemManager.add_item_to_character(item_name, character_name)
 
 
 func _on_button_pressed() -> void:
@@ -45,6 +45,7 @@ func _on_button_pressed() -> void:
 	#%CharacterManager.kill_character("Cherpack")
 	#%CharacterManager.kill_character("Snob")
 	_spawn_fate_card()
-	%ItemManager.add_item_to_character("Snob", "Bananas")
+	%ItemManager.add_item_to_character("Bananas", "Snob")
 	if %FateManager.get_all_fate().size() > 4:
 		%FateManager.remove_all_fate()
+		
