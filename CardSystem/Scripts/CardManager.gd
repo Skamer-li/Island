@@ -28,6 +28,16 @@ func _ready() -> void:
 		_card_slots.resize(max_cards)
 		_card_slots.fill(false)
 
+func _get_first_empty_index() -> int:	
+	if max_cards < 0:
+		return get_child_count() 
+	else:
+		for i in range(max_cards):
+			if _card_slots[i] == false:
+				_card_slots[i] = true
+				return i
+	return -1
+
 func spawn_card(card_info_key : String, reference_node : Node, card_scene := _card_scene) -> Card:
 	assert(_card_types.has(card_info_key), "Wrong card name")
 	var card : Card = card_scene.instantiate()
@@ -37,22 +47,15 @@ func spawn_card(card_info_key : String, reference_node : Node, card_scene := _ca
 	card.set_pos_back.connect(set_card_back_in_hand)
 	card.adjust_index_on_pos.connect(adjust_card_index)
 	card.index_free.connect(_remove_from_index_array)
-	
-	if max_cards < 0:
-		card.index = get_child_count() 
+
+	var index = _get_first_empty_index()
+
+	if index != -1:
+		card.index = index
 	else:
-		for i in range(max_cards):
-			if _card_slots[i] == false:
-				card.index = i
-				_card_slots[i] = true
-				break
+		assert(false, "Too many cards in a manager with a limit")
 	
 	add_child(card)
-	
-	if max_cards > 0 and get_child_count() > max_cards:
-		card.discard()
-		assert(false, "Too many cards in a manager with a limit")
-		# Do we even wanna crash here, or is just not letting better 
 	return card
 
 func _get_card_by_index(index : int) -> Card:
@@ -63,25 +66,27 @@ func _get_card_by_index(index : int) -> Card:
 	
 # swaps card places if the index is already taken
 func change_card_index(card: Card, new_index: int) -> void:
+	if (new_index < 0 or (new_index > max_cards and max_cards > 0) or (new_index > get_child_count() and max_cards <= 0)):
+		assert(false, "Impossible new index")
+
 	if max_cards > 0:
 		if _card_slots[new_index] == false:
+			_card_slots[new_index] = true
+			_card_slots[card.index] = false
 			card.index = new_index
 			return
-			
+	
 	var card2 = _get_card_by_index(new_index)
 	
 	if card2 != null:
-		swap_card_indices(card,card2)
+		var temp = card.index
+		card.index = card2.index
+		card2.index = temp
+
+		move_child(card2, card2.index)
 	else:
 		card.index = new_index
 	move_child(card, card.index)
-
-func swap_card_indices(card1 : Card, card2: Card) -> void:
-	var temp = card1.index
-	card1.index = card2.index
-	card2.index = temp
-	move_child(card1, card1.index)
-	move_child(card2, card2.index)
 
 # Cycle of Misery...
 func adjust_card_index(card: Card) -> void:
