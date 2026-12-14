@@ -6,18 +6,21 @@ var _item_deck : Array[String]
 
 func _ready() -> void:
 	super()
-	_item_deck.assign(_gambler.test_create_item_deck())
+	#_item_deck.assign(_gambler.test_create_item_deck())
+	_item_deck.assign(["Bananas", "Coconut", "Blunderbuss", "Crabs", "Medicine"])
 	
-func cards_left() -> int:
+func cards_left_in_deck() -> int:
 	return _item_deck.size()
 	
-func draw_items(owner_id : int, characters_amount : int):
+func current_cards_amount() -> int:
+	return _objects.size()
+	
+func draw_items(owner_id : int, characters_amount : int) -> void:
 	if not multiplayer.is_server():
 		return
-	if _item_deck.is_empty() or cards_left() < characters_amount:
-		return
 	
-	for i in range(characters_amount):
+	# characters amount when there are enough cards and what's left otherwise
+	for i in range(min(characters_amount, cards_left_in_deck())):
 		_add_item(owner_id, _item_deck.pop_front())
 
 func remove_item(item_name : String):

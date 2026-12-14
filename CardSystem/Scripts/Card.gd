@@ -86,7 +86,7 @@ func _dissolve() -> void:
 	tween_dissolve.tween_method(_update_dissolve, 1.0, 0.0, DISSOLVE_TWEEN_TIME)
 
 func _on_button_up() -> void:
-	var target : CardHitbox = %Collider.get_target()
+	var target : CardHitbox = collider.get_target()
 	if target == null:
 		return
 	apply.emit(self, target.card)

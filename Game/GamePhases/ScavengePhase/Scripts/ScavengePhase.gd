@@ -22,10 +22,11 @@ func enter() -> void:
 		
 	print("SCAVENGE PHASE START")
 	
-	var characters_alive := character_manager.get_alive_characters()
-	if scavange_item_manager.cards_left() < characters_alive.size():
+	if scavange_item_manager.cards_left_in_deck() == 0:
 		print("No more items left")
 		_finish()
+	
+	var characters_alive := character_manager.get_alive_characters()
 	
 	# setting characters to receive a card
 	_receivers.clear()
@@ -54,14 +55,14 @@ func _send_item(item_name : String, character_name : String) -> void:
 	if not multiplayer.is_server():
 		return 
 	if not _receivers.has(character_name):
-		printerr("You can't two cards to the same character")
+		printerr("You can't send two cards to the same character")
 		return 
 	
 	item_sent.emit(item_name, character_name)
 	scavange_item_manager.remove_item(item_name)
 		
 	_receivers.erase(character_name)
-	if _receivers.is_empty():
+	if _receivers.is_empty() or scavange_item_manager.current_cards_amount() == 0:
 		_finish()
 
 func _finish() -> void:
