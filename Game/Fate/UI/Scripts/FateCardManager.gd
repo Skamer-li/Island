@@ -17,5 +17,7 @@ func _spawn_fate_card(fate : Fate) -> void:
 	_fate_cards[fate.name] = fate_card
 	
 func _despawn_fate_card(fate : Fate) -> void:
-	_fate_cards[fate.name].queue_free()
+	# Mate... don't use queue free on cards...
+	# Discard function is there for a dämn reason
+	_fate_cards[fate.name].discard()
 	_fate_cards.erase(fate.name)
