@@ -49,7 +49,7 @@ func spawn_card(card_info_key : String, reference_node : Node, card_scene := _ca
 	card.reference_node = reference_node
 	card.set_pos_back.connect(set_card_back_in_hand)
 	card.adjust_index_on_pos.connect(adjust_card_index)
-	card.index_free.connect(_remove_from_index_array)
+	card.free_card.connect(_free_card)
 
 	var index = _get_first_empty_index()
 
@@ -136,6 +136,15 @@ func set_card_back_in_hand(card : Card) -> void:
 	card.move( Vector2(_length_spread(hand_ratio), _height_spread(hand_ratio)))
 	card.rotate(_rotation_spread(hand_ratio)) 
 
-func _remove_from_index_array(index : int):
-	_card_slots[index] = false
-	
+func _reindex() -> void:
+	for card : Card in get_children():
+		change_card_index(card, card.get_index())
+
+func _free_card(card : Card) -> void:
+	var index = card.index
+	card.queue_free()
+	await card.tree_exited
+	if max_cards > 0:
+		_card_slots[card.index] = false
+	else:
+		_reindex()

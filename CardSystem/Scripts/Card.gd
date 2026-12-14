@@ -26,11 +26,12 @@ var effect : Effect
 
 var index : int
 
+
 # used to connect signals and check info for ui interactions with logical script the ui component reffers
 var reference_node : Node 
 
 signal set_pos_back(Card)
-signal index_free(int)
+signal free_card(Card)
 signal adjust_index_on_pos(Card)
 signal apply(source_card : Card, destination_card : Card)
 
@@ -97,9 +98,8 @@ func _on_button_up() -> void:
 func discard() -> void:
 	_dissolve()
 	await tween_dissolve.finished
-	index_free.emit(index)
-	self.queue_free()
-		
+	free_card.emit(self)
+
 func move(pos : Vector2) -> void:
 	if tween_pos and not tween_pos.is_running():
 		tween_pos.kill()

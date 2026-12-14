@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bfqearh24ad62"]
 
 [ext_resource type="Script" uid="uid://vib544lv4il" path="res://Game/GamePhases/ScavengePhase/Scripts/ScavengePhase.gd" id="1_8fprc"]
-[ext_resource type="Script" uid="uid://bsfk8epyixe0x" path="res://Game/Items/Scripts/ScavengeItemManager.gd" id="2_k2nxv"]
+[ext_resource type="Script" path="res://Game/Items/Scripts/ScavengeItemManager.gd" id="2_k2nxv"]
 [ext_resource type="Script" uid="uid://yj2grwqm0tkj" path="res://Game/Items/UI/Scripts/ItemCardManager.gd" id="3_xiweh"]
 [ext_resource type="Resource" uid="uid://cn2jn0en0qdkd" path="res://CardSystem/Spreads/NormalSpread.tres" id="4_bkx12"]
 [ext_resource type="Script" uid="uid://cfjc7mny570s6" path="res://Game/Items/UI/Scripts/ItemCard.gd" id="5_v5s5g"]
