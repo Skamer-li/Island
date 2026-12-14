@@ -14,6 +14,8 @@ const DISSOLVE_TWEEN_TIME = 0.2
 
 @onready var texture : TextureRect = $Texture
 @onready var shadow : TextureRect = $Shadow
+@onready var hitbox : CardHitbox = %Hitbox
+@onready var collider : CardCollider = %Collider
 
 var tween_pos : Tween
 var tween_rot : Tween
@@ -30,6 +32,7 @@ var reference_node : Node
 signal set_pos_back(Card)
 signal index_free(int)
 signal adjust_index_on_pos(Card)
+signal apply(source_card : Card, destination_card : Card)
 
 func _ready() -> void:
 	print("Card._ready on ", name, " | info = ", info, " | texture node = ", texture)
@@ -83,6 +86,13 @@ func _dissolve() -> void:
 	
 	tween_dissolve = create_tween()
 	tween_dissolve.tween_method(_update_dissolve, 1.0, 0.0, DISSOLVE_TWEEN_TIME)
+
+func _on_button_up() -> void:
+	var target : CardHitbox = collider.get_target()
+	if target == null:
+		return
+	apply.emit(self, target.card)
+	print("APPLY %s to %s" % [self.name, target.card.name])
 
 func discard() -> void:
 	_dissolve()

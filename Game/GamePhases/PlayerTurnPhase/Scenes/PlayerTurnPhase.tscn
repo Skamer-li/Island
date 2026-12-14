@@ -2,12 +2,6 @@
 
 [ext_resource type="Script" uid="uid://b2bmjhft3gm1b" path="res://Game/GamePhases/PlayerTurnPhase/Scripts/PlayerTurnPhase.gd" id="1_3lrta"]
 
-[node name="PlayerTurnPhase" type="Control" unique_id=99245748]
-layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 1
+[node name="PlayerTurnPhase" type="Node" unique_id=976755276]
 script = ExtResource("1_3lrta")
+next_phase = "LookoutPhase"

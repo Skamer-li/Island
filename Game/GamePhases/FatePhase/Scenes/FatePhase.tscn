@@ -2,12 +2,6 @@
 
 [ext_resource type="Script" uid="uid://dbjkgqaotcxga" path="res://Game/GamePhases/FatePhase/Scripts/FatePhase.gd" id="1_gmfbr"]
 
-[node name="FatePhase" type="Control" unique_id=1781845741]
-layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 1
+[node name="FatePhase" type="Node" unique_id=1575431420]
 script = ExtResource("1_gmfbr")
+next_phase = "HungerPhase"

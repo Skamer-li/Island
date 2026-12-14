@@ -4,6 +4,8 @@
 [ext_resource type="Script" uid="uid://bkpsj24nrokq1" path="res://CardSystem/Scripts/Card.gd" id="1_njh3d"]
 [ext_resource type="Texture2D" uid="uid://d1l4s0p3m3y4j" path="res://Sprites/Noise.tres" id="2_h2m8j"]
 [ext_resource type="Resource" uid="uid://bgth25auaaye6" path="res://Game/Locations/UI/Resources/Beach.tres" id="4_pr7nc"]
+[ext_resource type="Script" uid="uid://dt20yhxgg826d" path="res://CardSystem/Scripts/CardHitbox.gd" id="5_a6bfd"]
+[ext_resource type="Script" uid="uid://bnyrjgniu84cr" path="res://CardSystem/Scripts/CardCollider.gd" id="6_kvpy6"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_868uk"]
 resource_local_to_scene = true
@@ -16,6 +18,12 @@ shader_parameter/burn_color = Color(0.38431373, 0, 0, 1)
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_h8wm0"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_3m7nw"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kvpy6"]
+size = Vector2(200, 280)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_nws64"]
+size = Vector2(100, 140)
 
 [node name="Card" type="Button" unique_id=915903165]
 material = SubResource("ShaderMaterial_868uk")
@@ -50,6 +58,32 @@ offset_right = 200.0
 offset_bottom = 280.0
 expand_mode = 3
 
+[node name="Hitbox" type="Area2D" parent="." unique_id=1140712567]
+unique_name_in_owner = true
+collision_layer = 0
+collision_mask = 0
+script = ExtResource("5_a6bfd")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=511909617]
+position = Vector2(100, 140)
+shape = SubResource("RectangleShape2D_kvpy6")
+
+[node name="Collider" type="Area2D" parent="." unique_id=363256586]
+unique_name_in_owner = true
+collision_layer = 0
+collision_mask = 0
+script = ExtResource("6_kvpy6")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Collider" unique_id=1675642177]
+position = Vector2(100, 140)
+shape = SubResource("RectangleShape2D_nws64")
+debug_color = Color(0.37254903, 1, 0.34509805, 0.41960785)
+
 [connection signal="button_down" from="." to="." method="_on_button_down"]
+[connection signal="button_up" from="." to="." method="_on_button_up"]
 [connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]
 [connection signal="mouse_exited" from="." to="." method="_on_mouse_exited"]
+[connection signal="area_entered" from="Hitbox" to="Hitbox" method="_on_area_entered"]
+[connection signal="area_exited" from="Hitbox" to="Hitbox" method="_on_area_exited"]
+[connection signal="area_entered" from="Collider" to="Collider" method="_on_area_entered"]
+[connection signal="area_exited" from="Collider" to="Collider" method="_on_area_exited"]

@@ -6,6 +6,7 @@ class_name CharacterCard
 
 func _ready() -> void:
 	super()
+	hitbox.set_collision_layer_value(Globals.CHARACTERS_COLLISION_INDEX, true) 
 	_character.died.connect(_die)
 
 func _die() -> void:

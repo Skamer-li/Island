@@ -2,12 +2,6 @@
 
 [ext_resource type="Script" uid="uid://cqs2ye5bws2n" path="res://Game/GamePhases/LookoutPhase/Scripts/LookoutPhase.gd" id="1_ysb70"]
 
-[node name="LookoutPhase" type="Control" unique_id=994115554]
-layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 1
+[node name="LookoutPhase" type="Node" unique_id=1156676371]
 script = ExtResource("1_ysb70")
+next_phase = "FatePhase"

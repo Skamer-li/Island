@@ -3,10 +3,12 @@ class_name CardManager
 
 @export_category("Card Spread")
 @export var card_spread : CardSpread
+
 @export_category("Type of Cards")
 @export var path_to_resources: String
 @export var _card_script : Script
 @onready var _card_scene : PackedScene = load("res://CardSystem/Scenes/Card.tscn")
+
 @export_category("CardManager Size")
 # less than or 0 is unlimited amount of cards allowed
 @export var max_cards := -1
@@ -39,6 +41,7 @@ func _get_first_empty_index() -> int:
 	return -1
 
 func spawn_card(card_info_key : String, reference_node : Node, card_scene := _card_scene) -> Card:
+	card_info_key = card_info_key.remove_chars(" ")
 	assert(_card_types.has(card_info_key), "Wrong card name")
 	var card : Card = card_scene.instantiate()
 	card.set_script(_card_script)

@@ -5,6 +5,9 @@ const ITEM_DECK_SIZE: int = 30
 
 func _item_deck_check(deck: Array[String]) -> bool:
 	return !deck.is_empty()
+	
+func test_create_item_deck() -> Array[String]:
+	return Globals.ITEMS.duplicate()
 
 func create_item_deck(item_distribution: Dictionary[String, int]) -> Array[String]:
 	var item_arr = item_distribution.keys()

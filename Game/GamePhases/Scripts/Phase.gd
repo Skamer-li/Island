@@ -1,12 +1,13 @@
-extends Control
+@abstract
+extends Node
 class_name Phase
 
 @export var next_phase : String
 
 signal finished(next_phase: String)
 
-func enter() -> void:
-	pass
+@abstract
+func enter() -> void
 
 func exit() -> void:
 	pass
