@@ -35,6 +35,7 @@ texture = ExtResource("7_ds740")
 
 [node name="FateTexture" type="TextureRect" parent="." index="2" unique_id=1245400547]
 unique_name_in_owner = true
+use_parent_material = true
 custom_minimum_size = Vector2(130, 170)
 layout_mode = 1
 anchors_preset = 7
@@ -52,6 +53,7 @@ expand_mode = 3
 
 [node name="SymbolTexture" type="TextureRect" parent="." index="3" unique_id=1861180665]
 unique_name_in_owner = true
+use_parent_material = true
 custom_minimum_size = Vector2(36, 36)
 layout_mode = 0
 offset_left = 130.0
@@ -62,6 +64,7 @@ expand_mode = 3
 
 [node name="CharacterName" type="Label" parent="." index="4" unique_id=1384667108]
 unique_name_in_owner = true
+use_parent_material = true
 layout_mode = 0
 offset_left = 35.0
 offset_top = 44.0
@@ -73,6 +76,7 @@ vertical_alignment = 1
 
 [node name="FateValue" type="Label" parent="." index="5" unique_id=310569336]
 unique_name_in_owner = true
+use_parent_material = true
 layout_mode = 1
 offset_left = 35.0
 offset_top = 20.0
@@ -84,6 +88,7 @@ vertical_alignment = 1
 
 [node name="FateName" type="Label" parent="." index="6" unique_id=240364427]
 unique_name_in_owner = true
+use_parent_material = true
 custom_minimum_size = Vector2(135, 0)
 layout_mode = 1
 anchors_preset = -1
