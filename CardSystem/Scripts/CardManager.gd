@@ -5,9 +5,11 @@ class_name CardManager
 @export var card_spread : CardSpread
 
 @export_category("Type of Cards")
-@export var path_to_resources: String
-@export var _card_script : Script
-@onready var _card_scene : PackedScene = load("res://CardSystem/Scenes/Card.tscn")
+@export var path_to_resources : String
+@export var _card_scene : PackedScene
+
+@export_category("Spawner")
+@export var _spawner : Spawner
 
 @export_category("CardManager Size")
 # less than or 0 is unlimited amount of cards allowed
@@ -18,6 +20,10 @@ class_name CardManager
 
 var _card_types : Dictionary[String, CardInfo]
 var _card_slots : Array[bool]
+var _cards : Dictionary[String, Card]
+
+signal card_spawned(card : Card)
+signal card_despawned(card : Card)
 
 func _load_resouces() -> void:
 	for file_name in DirAccess.get_files_at(path_to_resources):
@@ -26,9 +32,24 @@ func _load_resouces() -> void:
 func _ready() -> void:
 	_load_resouces()
 	assert(!_card_types.is_empty(),"There are no card resources loaded. Card cannot be drawn without them")
+	
 	if max_cards > 0:
 		_card_slots.resize(max_cards)
 		_card_slots.fill(false)
+	
+	_spawner.attach_spawn(_spawn_card)
+	_spawner.attach_despawn(_despawn_card)
+		
+func _spawn_card(card_logic : Node) -> void:
+	var card := spawn_card(card_logic.name, card_logic)
+	_cards[card_logic.name] = card
+	card_spawned.emit(card)
+	
+func _despawn_card(card_logic : Node) -> void:
+	var card_key := card_logic.name
+	if _cards.has(card_key):
+		_cards[card_key].discard()
+		_cards.erase(card_key)
 
 func _get_first_empty_index() -> int:	
 	if max_cards < 0:
@@ -40,11 +61,11 @@ func _get_first_empty_index() -> int:
 				return i
 	return -1
 
-func spawn_card(card_info_key : String, reference_node : Node, card_scene := _card_scene) -> Card:
+func spawn_card(card_info_key : String, reference_node : Node) -> Card:
 	card_info_key = card_info_key.remove_chars(" ")
 	assert(_card_types.has(card_info_key), "Wrong card name")
-	var card : Card = card_scene.instantiate()
-	card.set_script(_card_script)
+	
+	var card : Card = _card_scene.instantiate()
 	card.info = _card_types[card_info_key]
 	card.reference_node = reference_node
 	card.set_pos_back.connect(set_card_back_in_hand)
@@ -52,7 +73,6 @@ func spawn_card(card_info_key : String, reference_node : Node, card_scene := _ca
 	card.free_card.connect(_free_card)
 
 	var index = _get_first_empty_index()
-
 	if index != -1:
 		card.index = index
 	else:

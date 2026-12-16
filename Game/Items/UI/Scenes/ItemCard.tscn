@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://daw8sld6cncsf"]
+
+[ext_resource type="PackedScene" uid="uid://fsefnlagnfo8" path="res://CardSystem/Scenes/Card.tscn" id="1_38yl3"]
+[ext_resource type="Shader" uid="uid://dapxvl76jg8g4" path="res://Shaders/Dissolve.gdshader" id="2_s1in2"]
+[ext_resource type="Texture2D" uid="uid://d1l4s0p3m3y4j" path="res://Sprites/Noise.tres" id="3_ekp0y"]
+[ext_resource type="Script" uid="uid://cfjc7mny570s6" path="res://Game/Items/UI/Scripts/ItemCard.gd" id="4_qarj8"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_0r04o"]
+resource_local_to_scene = true
+shader = ExtResource("2_s1in2")
+shader_parameter/dissolve_value = 1.0
+shader_parameter/burn_size = 0.13999999687072
+shader_parameter/dissolve_texture = ExtResource("3_ekp0y")
+shader_parameter/burn_color = Color(0.38431373, 0, 0, 1)
+
+[node name="ItemCard" unique_id=915903165 instance=ExtResource("1_38yl3")]
+material = SubResource("ShaderMaterial_0r04o")
+script = ExtResource("4_qarj8")

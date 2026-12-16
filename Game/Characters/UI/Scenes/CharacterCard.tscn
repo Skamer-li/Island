@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://d3yesl7p12l6n"]
+
+[ext_resource type="Script" uid="uid://oae0wk5sq2ss" path="res://Game/Characters/UI/Scripts/CharacterCard.gd" id="1_1q1iv"]
+[ext_resource type="PackedScene" uid="uid://fsefnlagnfo8" path="res://CardSystem/Scenes/Card.tscn" id="1_favyr"]
+[ext_resource type="Shader" uid="uid://dapxvl76jg8g4" path="res://Shaders/Dissolve.gdshader" id="2_87l7g"]
+[ext_resource type="Texture2D" uid="uid://d1l4s0p3m3y4j" path="res://Sprites/Noise.tres" id="3_rj6ff"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_aslf2"]
+resource_local_to_scene = true
+shader = ExtResource("2_87l7g")
+shader_parameter/dissolve_value = 1.0
+shader_parameter/burn_size = 0.13999999687072
+shader_parameter/dissolve_texture = ExtResource("3_rj6ff")
+shader_parameter/burn_color = Color(0.38431373, 0, 0, 1)
+
+[node name="CharacterCard" unique_id=915903165 instance=ExtResource("1_favyr")]
+material = SubResource("ShaderMaterial_aslf2")
+script = ExtResource("1_1q1iv")

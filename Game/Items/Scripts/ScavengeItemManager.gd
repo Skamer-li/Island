@@ -7,7 +7,7 @@ var _item_deck : Array[String]
 func _ready() -> void:
 	super()
 	#_item_deck.assign(_gambler.test_create_item_deck())
-	_item_deck.assign(["Bananas", "Coconut", "Blunderbuss", "Crabs", "Medicine"])
+	_item_deck.assign(["Bananas", "Coconut", "Blunderbuss", "Bananas", "Crabs", "Medicine"])
 	
 func cards_left_in_deck() -> int:
 	return _item_deck.size()
