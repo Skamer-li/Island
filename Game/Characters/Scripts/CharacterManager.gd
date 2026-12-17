@@ -7,7 +7,10 @@ func get_all_characters() -> Array[Character]:
 	return characters
 	
 func get_character(character_name : String) -> Character:
-	return _objects.get(character_name) as Character
+	for character : Character in get_all_characters():
+		if character.character_name == character_name:
+			return character
+	return null
 	
 func get_alive_characters() -> Array[Character]:
 	return get_all_characters().filter(func(c : Character) -> bool: return c.is_alive())
@@ -17,6 +20,9 @@ func get_character_by_location(location_name : String) -> Character:
 		if character.location == location_name:
 			return character
 	return null
+	
+func has_character(character_name : String) -> bool:
+	return get_character(character_name) != null
 	
 func spawn_characters(chars_to_players : Dictionary[String, int], chars_to_locs : Dictionary[String, String]) -> void:
 	if not multiplayer.is_server():
@@ -33,18 +39,19 @@ func spawn_character(owner_id : int, character_name : String, location : String)
 	var data := {
 		"owner_id" : owner_id,
 		"character_name" : character_name,
-		"location" : location
+		"location" : location,
+		"key" : _generate_key()
 	}
 	_spawner.spawn(data)
 
 func kill_character(character_name : String) -> void:
-	if not multiplayer.is_server() or not has(character_name):
+	if not multiplayer.is_server() or not has_character(character_name):
 		return 
 	var character := get_character(character_name)
 	character.take_damage(character.hp)
 	
 func add_item_to_character(character_name : String, item_name : String) -> void:
-	if not multiplayer.is_server() or not has(character_name):
+	if not multiplayer.is_server() or not has_character(character_name):
 		return 
 	get_character(character_name).add_item(item_name)
 
@@ -56,5 +63,5 @@ func _spawn(data : Variant) -> Node:
 		data.location
 	)
 	character.name = data.character_name
-	node_spawned.emit(character)
+	node_spawned.emit(character, data.key)
 	return character

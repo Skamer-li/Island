@@ -1,7 +1,7 @@
 extends CardManager
 class_name FateCardManager
 
-func _spawn_card(card_logic : Node) -> void:
+func _spawn_card(card_logic : Node, key : int) -> void:
 	var card := spawn_card((card_logic as Fate).fate_name, card_logic)
-	_cards[card_logic.name] = card
+	_cards[key] = card
 	card_spawned.emit(card)

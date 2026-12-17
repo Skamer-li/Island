@@ -20,7 +20,7 @@ class_name CardManager
 
 var _card_types : Dictionary[String, CardInfo]
 var _card_slots : Array[bool]
-var _cards : Dictionary[String, Card]
+var _cards : Dictionary[int, Card]
 
 signal card_spawned(card : Card)
 signal card_despawned(card : Card)
@@ -38,18 +38,17 @@ func _ready() -> void:
 		_card_slots.fill(false)
 	
 	_spawner.attach_spawn(_spawn_card)
-	_spawner.attach_despawn(_despawn_card)
+	_spawner.attach_erase(_despawn_card)
 		
-func _spawn_card(card_logic : Node) -> void:
+func _spawn_card(card_logic : Node, key : int) -> void:
 	var card := spawn_card(card_logic.name, card_logic)
-	_cards[card_logic.name] = card
+	_cards[key] = card
 	card_spawned.emit(card)
 	
-func _despawn_card(card_logic : Node) -> void:
-	var card_key := card_logic.name
-	if _cards.has(card_key):
-		_cards[card_key].discard()
-		_cards.erase(card_key)
+func _despawn_card(key : int) -> void:
+	if _cards.has(key):
+		_cards[key].discard()
+		_cards.erase(key)
 
 func _get_first_empty_index() -> int:	
 	if max_cards < 0:

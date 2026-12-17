@@ -14,7 +14,7 @@ var character : Character
 func _ready() -> void:
 	character_manager.attach_spawn(_set_character)
 
-func _set_character(character : Character) -> void:
+func _set_character(character : Character, _key : int) -> void:
 	if character.owner_id != multiplayer.get_unique_id():
 		return 
 	self.character = character

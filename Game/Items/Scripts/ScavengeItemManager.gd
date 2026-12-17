@@ -28,12 +28,13 @@ func remove_item(item_name : String):
 		return 
 	var item := get_item(item_name)
 	if item != null:
-		_despawn(item)
+		despawn(item)
 
 func _add_item(owner_id : int, item_id : String) -> void:
 	if not multiplayer.is_server():
 		return
 	_spawner.spawn({
 		"owner_id" : owner_id,
-		"item_id" : item_id
+		"item_id" : item_id,
+		"key" : _generate_key()
 	})
