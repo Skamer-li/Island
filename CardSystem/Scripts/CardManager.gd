@@ -49,6 +49,7 @@ func _spawn_card(card_logic : Node, key : int) -> void:
 func _despawn_card(card_logic : Node) -> void:
 	for key in _cards.keys():
 		if _cards[key].reference_node == card_logic:
+			card_despawned.emit(_cards[key])
 			_cards[key].discard()
 			_cards.erase(key)
 			return

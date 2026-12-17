@@ -60,7 +60,9 @@ func _send_item(item_key : int, item_name : String, character_name : String) -> 
 	
 	item_sent.emit(item_name, character_name)
 	scavange_item_manager.remove_item(item_key)
-		
+	
+	print("sigma")
+	
 	_receivers.erase(character_name)
 	if _receivers.is_empty() or scavange_item_manager.current_cards_amount() == 0:
 		_finish()

@@ -76,6 +76,7 @@ func _spawn(data : Variant) -> Node:
 		data.escape_symbol,
 		data.value
 	)
-	fate.name = "%s_%s_%s_%s" % [data.fate_name, data.target_character, data.escape_symbol, str(data.value)]
+	fate.name = data.fate_name
+	#fate.name = "%s_%s_%s_%s" % [data.fate_name, data.target_character, data.escape_symbol, str(data.value)]
 	node_spawned.emit(fate, data.key)
 	return fate
