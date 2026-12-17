@@ -14,16 +14,15 @@ func _spawn_card(card_logic : Node, key : int) -> void:
 		_cards[key] = card
 		card_spawned.emit(card)
 	
-func _despawn_card(key : int) -> void:
-	if not _cards.has(key):
+func _despawn_card(card_logic : Node) -> void:
+	if not multiplayer.get_unique_id() == (card_logic as Item).owner_id:
 		return
-		
-	var item : Item = (_cards[key] as ItemCard).item
-	if multiplayer.get_unique_id() == item.owner_id: 
-		if _cards.has(key):
+	for key in _cards.keys():
+		if _cards[key].reference_node == card_logic:
 			_cards[key].discard()
 			_cards.erase(key)
-			
+			return
+
 func _on_item_applied_to_character(item_card : ItemCard, character_card : CharacterCard) -> void:
 	var key = _cards.find_key(item_card)
 	var item_name := item_card.item.item_name

@@ -38,7 +38,7 @@ func _ready() -> void:
 		_card_slots.fill(false)
 	
 	_spawner.attach_spawn(_spawn_card)
-	_spawner.attach_erase(_despawn_card)
+	_spawner.attach_despawn(_despawn_card)
 		
 func _spawn_card(card_logic : Node, key : int) -> void:
 	var card := spawn_card(card_logic.name, card_logic)
@@ -46,10 +46,12 @@ func _spawn_card(card_logic : Node, key : int) -> void:
 	_cards[key] = card
 	card_spawned.emit(card)
 	
-func _despawn_card(key : int) -> void:
-	if _cards.has(key):
-		_cards[key].discard()
-		_cards.erase(key)
+func _despawn_card(card_logic : Node) -> void:
+	for key in _cards.keys():
+		if _cards[key].reference_node == card_logic:
+			_cards[key].discard()
+			_cards.erase(key)
+			return
 
 func _get_first_empty_index() -> int:	
 	if max_cards < 0:
