@@ -47,11 +47,11 @@ func _execute(character : Character, characters_amount : int):
 	scavange_item_manager.draw_items(character.owner_id, characters_amount)
 
 # letting the host manage the sending logic 
-func _on_item_applied_to_character(item_name : String, character_name : String) -> void:
-	_send_item.rpc_id(1, item_name, character_name)
+func _on_item_applied_to_character(item_key : int, item_name : String, character_name : String) -> void:
+	_send_item.rpc_id(1, item_key, item_name, character_name)
 
 @rpc ("any_peer", "call_local", "reliable")
-func _send_item(item_name : String, character_name : String) -> void:
+func _send_item(item_key : int, item_name : String, character_name : String) -> void:
 	if not multiplayer.is_server():
 		return 
 	if not _receivers.has(character_name):
@@ -59,7 +59,7 @@ func _send_item(item_name : String, character_name : String) -> void:
 		return 
 	
 	item_sent.emit(item_name, character_name)
-	scavange_item_manager.remove_item(item_name)
+	scavange_item_manager.remove_item(item_key)
 		
 	_receivers.erase(character_name)
 	if _receivers.is_empty() or scavange_item_manager.current_cards_amount() == 0:

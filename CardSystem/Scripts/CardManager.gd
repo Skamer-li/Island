@@ -42,6 +42,7 @@ func _ready() -> void:
 		
 func _spawn_card(card_logic : Node, key : int) -> void:
 	var card := spawn_card(card_logic.name, card_logic)
+	card.name = card_logic.name
 	_cards[key] = card
 	card_spawned.emit(card)
 	

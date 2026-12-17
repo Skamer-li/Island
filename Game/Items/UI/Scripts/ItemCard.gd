@@ -2,9 +2,9 @@ extends HandCard
 class_name ItemCard
 
 @onready var _card_info := info as ItemCardInfo
-@onready var _item := reference_node as Item
+@onready var item := reference_node as Item
 
-signal applied_to_character(item_name : String, character_name : String)
+signal applied_to_character(item_card : ItemCard, character_card : CharacterCard)
 
 func _ready() -> void:
 	super()
@@ -15,7 +15,6 @@ func _ready() -> void:
 	collider.set_collision_mask_value(Globals.LOCATIONS_COLLISION_INDEX, true)
 
 func _on_apply(source_card : Card, destination_card : Card) -> void:
-	var dest_ref := destination_card.reference_node
-	if (dest_ref is Character):
-		applied_to_character.emit(_item.item_name, (dest_ref as Character).character_name)
-		print(_item.item_name + " to " + (dest_ref as Character).character_name)
+	if destination_card is CharacterCard:
+		applied_to_character.emit(self, destination_card)
+		print(item.item_name + " to " + (destination_card.reference_node as Character).character_name)
