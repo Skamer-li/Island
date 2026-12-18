@@ -21,6 +21,8 @@ func enter() -> void:
 			return
 		_execute(character)
 	
+		await get_tree().create_timer(2).timeout
+
 	print("PLAYER TURN PHASE FINISH\n")
 	
 	finished.emit(next_phase)

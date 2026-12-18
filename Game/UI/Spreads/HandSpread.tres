@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="ObjectSpread" format=3 uid="uid://dv8d7vx8toa1i"]
+
+[ext_resource type="Script" uid="uid://ck1lnhqerd33i" path="res://Game/UI/Scripts/ObjectSpread.gd" id="1_amfbp"]
+
+[sub_resource type="Curve" id="Curve_xocdn"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.5, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="Curve" id="Curve_hvecb"]
+_data = [Vector2(0, 0), 0.0, 1.0, 0, 1, Vector2(1, 1), 1.0, 0.0, 1, 0]
+point_count = 2
+
+[sub_resource type="Curve" id="Curve_uk27b"]
+_limits = [-1.0, 1.0, 0.0, 1.0]
+_data = [Vector2(1e-05, 1), 0.0, -2.00002, 0, 1, Vector2(1, -1), -2.00002, 0.0, 1, 0]
+point_count = 2
+
+[resource]
+script = ExtResource("1_amfbp")
+object_length_spread = SubResource("Curve_hvecb")
+object_height_spread = SubResource("Curve_xocdn")
+object_rotation_spread = SubResource("Curve_uk27b")
+metadata/_custom_type_script = "uid://uo6yfxo7dok1"

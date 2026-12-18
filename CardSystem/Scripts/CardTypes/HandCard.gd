@@ -25,7 +25,7 @@ func _rotation_from_movement(delta : float) -> void:
 
 func _follow_mouse(delta: float) -> void:
 	if not button_pressed:
-		set_pos_back.emit(self) 
+		set_pos.emit(self) 
 		return
 	var mouse_pos : Vector2 = get_global_mouse_position() - grab_offset
 	adjust_index_on_pos.emit(self)

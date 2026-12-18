@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://vib544lv4il" path="res://Game/GamePhases/ScavengePhase/Scripts/ScavengePhase.gd" id="1_8fprc"]
 [ext_resource type="Script" uid="uid://bsfk8epyixe0x" path="res://Game/Items/Scripts/ScavengeItemManager.gd" id="2_k2nxv"]
 [ext_resource type="Script" uid="uid://yj2grwqm0tkj" path="res://Game/Items/UI/Scripts/ItemCardManager.gd" id="3_xiweh"]
-[ext_resource type="Resource" uid="uid://cn2jn0en0qdkd" path="res://CardSystem/Spreads/NormalSpread.tres" id="4_bkx12"]
+[ext_resource type="Resource" uid="uid://cn2jn0en0qdkd" path="res://Game/UI/Spreads/NormalSpread.tres" id="4_bkx12"]
 [ext_resource type="PackedScene" uid="uid://daw8sld6cncsf" path="res://Game/Items/UI/Scenes/ItemCard.tscn" id="5_bkx12"]
 
 [node name="ScavengePhase" type="Node" unique_id=1630540582]
@@ -26,10 +26,10 @@ offset_top = 601.0
 offset_right = 476.0
 offset_bottom = 601.0
 script = ExtResource("3_xiweh")
-card_spread = ExtResource("4_bkx12")
 path_to_resources = "res://Game/Items/UI/Resources/"
 _card_scene = ExtResource("5_bkx12")
 _spawner = NodePath("../../ItemManager")
+object_spread = ExtResource("4_bkx12")
 max_width = 1000.0
 
 [connection signal="item_applied_to_character" from="UI/ItemCardManager" to="." method="_on_item_applied_to_character"]

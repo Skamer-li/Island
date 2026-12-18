@@ -1,4 +1,4 @@
-extends Button
+extends Movable
 class_name Card
 
 const MAX_OFFSET_SHADOW = 25
@@ -6,8 +6,6 @@ const MAX_SIZE = Vector2(1.1,1.1)
 const NORMAL_SIZE = Vector2.ONE
 const SELECTED_CARD_Z = 10
 const FOCUS_TWEEN_TIME = 0.2
-const MOVE_TWEEN_TIME = 0.03
-const ROTATION_TWEEN_TIME = 0.05
 const DISSOLVE_TWEEN_TIME = 0.2
 
 @export var info : CardInfo
@@ -17,28 +15,20 @@ const DISSOLVE_TWEEN_TIME = 0.2
 @onready var hitbox : CardHitbox = %Hitbox
 @onready var collider : CardCollider = %Collider
 
-var tween_pos : Tween
-var tween_rot : Tween
+
 var tween_focus : Tween
 var tween_dissolve : Tween
 
 var effect : Effect
 
-var index : int
-
-
 # used to connect signals and check info for ui interactions with logical script the ui component reffers
 var reference_node : Node 
 
-signal set_pos_back(Card)
-signal free_card(Card)
 signal adjust_index_on_pos(Card)
 signal apply(source_card : Card, destination_card : Card)
 
 func _ready() -> void:
 	print("Card._ready on ", name, " | info = ", info, " | texture node = ", texture)
-	# Code expects Card Manager to be a parent of the cards, if you want to change it, notify me (@UglRar)	
-	assert(get_parent() is CardManager, "Cards can only be children of a hand node")
 	assert(info)
 	
 	self.scale = NORMAL_SIZE
@@ -46,10 +36,11 @@ func _ready() -> void:
 	texture.texture = info.texture
 	shadow.texture = info.texture
 	position = Vector2.ZERO
+	super()
 
 func _process(_delta: float) -> void:
 	_handle_shadow()
-	set_pos_back.emit(self)
+	super(_delta)
 
 func _handle_shadow() -> void:
 	var center : Vector2 = get_viewport_rect().size / 2.0
@@ -98,16 +89,4 @@ func _on_button_up() -> void:
 func discard() -> void:
 	_dissolve()
 	await tween_dissolve.finished
-	free_card.emit(self)
-
-func move(pos : Vector2) -> void:
-	if tween_pos and not tween_pos.is_running():
-		tween_pos.kill()
-	tween_pos = create_tween().set_ease(Tween.EASE_IN_OUT).set_trans(Tween.TRANS_CUBIC)
-	tween_pos.tween_property(self, "position", pos, MOVE_TWEEN_TIME)
-
-func rotate(angle : float) -> void:
-	if tween_rot and not tween_rot.is_running():
-		tween_rot.kill()
-	tween_rot = create_tween().set_ease(Tween.EASE_IN_OUT).set_trans(Tween.TRANS_CUBIC)
-	tween_rot.tween_property(self, "rotation_degrees", angle, ROTATION_TWEEN_TIME)
+	free_object.emit(self)
