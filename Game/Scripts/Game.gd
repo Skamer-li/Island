@@ -21,7 +21,8 @@ func _initialize_game() -> void:
 	
 	_chars_to_players = _gambler.create_chars_to_players(characters, MultiplayerManager.players.keys())
 	var chars_to_locs := _gambler.create_chars_to_locs(characters, _locations)
-	
+	var chars_to_friends_and_enemies := _gambler.create_chars_to_friends_and_enemies(characters)
+
 	%LocationManager.spawn_locations(_locations)
 	%CharacterManager.spawn_characters(_chars_to_players, chars_to_locs)
 	
