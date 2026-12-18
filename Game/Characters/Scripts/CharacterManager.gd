@@ -24,22 +24,29 @@ func get_character_by_location(location_name : String) -> Character:
 func has_character(character_name : String) -> bool:
 	return get_character(character_name) != null
 	
-func spawn_characters(chars_to_players : Dictionary[String, int], chars_to_locs : Dictionary[String, String]) -> void:
+func spawn_characters(chars_to_players : Dictionary[String, int], 
+	chars_to_locs : Dictionary[String, String],
+	chars_to_friends_and_enemies : Dictionary [String, Array]) -> void:
+
 	if not multiplayer.is_server():
 		return
 	var characters := chars_to_locs.keys() # locations must be in a right order
 	for character in characters:
 		var owner_id := chars_to_players[character]
 		var location := chars_to_locs[character]
-		spawn_character(owner_id, character, location)
+		var friend : String = chars_to_friends_and_enemies[character][0]
+		var enemy : String = chars_to_friends_and_enemies[character][1]
+		spawn_character(owner_id, character, location, friend, enemy)
 
-func spawn_character(owner_id : int, character_name : String, location : String):
+func spawn_character(owner_id : int, character_name : String, location : String, friend : String, enemy : String):
 	if not multiplayer.is_server():
 		return
 	var data := {
 		"owner_id" : owner_id,
 		"character_name" : character_name,
 		"location" : location,
+		"friend" : friend,
+		"enemy" : enemy,
 		"key" : _generate_key()
 	}
 	_spawner.spawn(data)
@@ -60,7 +67,9 @@ func _spawn(data : Variant) -> Node:
 	var character = Character.new(
 		data.owner_id,
 		info,
-		data.location
+		data.location,
+		data.friend,
+		data.enemy,
 	)
 	character.name = data.character_name
 	node_spawned.emit(character, data.key)

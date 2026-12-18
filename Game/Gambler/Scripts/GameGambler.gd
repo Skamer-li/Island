@@ -52,9 +52,6 @@ func create_chars_to_friends_and_enemies(characters : Array[String]) -> Dictiona
 	var chars_to_friends_and_enemies : Dictionary[String, Array]
 	var enemies = generate_enemies(characters)
 	var friends = generate_friends(characters, enemies)
-	print(enemies.size())
-	print(friends.size())
-
 
 	for i in characters.size():
 		chars_to_friends_and_enemies[characters[i]] = [friends[i], enemies[i]]

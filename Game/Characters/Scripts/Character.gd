@@ -19,6 +19,9 @@ var max_hp : int:
 	get():
 		return info.strength
 
+var friend_name : String
+var enemy_name : String
+
 #synced values
 var hp : int: 
 	set(value):
@@ -130,13 +133,15 @@ func remove_item(item : String) -> void:
 func _ready() -> void:
 	add_to_group("Characters")
 	
-func _init(owner_id : int, info : CharacterInfo, location : String, food : int = DEFAULT_FOOD) -> void:
+func _init(owner_id : int, info : CharacterInfo, location : String, friend : String, enemy : String, food : int = DEFAULT_FOOD) -> void:
 	self.info = info # must be set first because of dependencies
 	self.owner_id = owner_id
 	
 	self.hp = max_hp
 	self.food = food
 	self.location = location
+	self.friend_name = friend
+	self.enemy_name = enemy
 	
 	super([".:hp", ".:food", ".:location", ".:hand_items", ".:equipped_items"])
 
