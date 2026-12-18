@@ -10,5 +10,6 @@ func add_item_to_character(item_id : String, character_name : String) -> void:
 			character.add_item(item_id)
 			_spawner.spawn({
 				"owner_id" : character.owner_id,
-				"item_id" : item_id
+				"item_id" : item_id,
+				"key" : _generate_key()
 			})

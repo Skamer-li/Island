@@ -29,7 +29,7 @@ func remove_all_fate() -> void:
 	if not multiplayer.is_server():
 		return 
 	for fate in get_all_fate():
-		_despawn(fate)
+		despawn(fate)
 
 func _generate_fate_deck() -> void:
 	_fate_deck = _gambler.create_fate_deck(Globals.FATE_TYPES, Globals.CHARACTERS)
@@ -65,7 +65,8 @@ func _parse_fate_card_info(info : String) -> Dictionary:
 		"fate_name" : fate_name,
 		"target_character" : target_character, 
 		"escape_symbol" : escape_symbol, 
-		"value" : int(value)
+		"value" : int(value),
+		"key" : _generate_key()
 	}
 
 func _spawn(data : Variant) -> Node:
@@ -75,6 +76,7 @@ func _spawn(data : Variant) -> Node:
 		data.escape_symbol,
 		data.value
 	)
-	fate.name = "%s_%s_%s_%s" % [data.fate_name, data.target_character, data.escape_symbol, str(data.value)]
-	node_spawned.emit(fate)
+	fate.name = data.fate_name
+	#fate.name = "%s_%s_%s_%s" % [data.fate_name, data.target_character, data.escape_symbol, str(data.value)]
+	node_spawned.emit(fate, data.key)
 	return fate

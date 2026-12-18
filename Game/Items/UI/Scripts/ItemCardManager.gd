@@ -1,24 +1,29 @@
 extends CardManager
 class_name ItemCardManager
 
-@export var item_manager : ItemManager
-
-var _item_cards : Dictionary[String, ItemCard]
-
-signal item_applied_to_character(item_name : String, character_name : String)
+signal item_applied_to_character(item_key : int, item_name : String, character_name : String)
 
 func _ready() -> void:
 	super()
-	item_manager.attach_spawn(_spawn_item_card)
-	item_manager.attach_despawn(_despawn_item_card)
+	card_spawned.connect(_on_item_card_spawned)
+
+func _spawn_card(card_logic : Node, key : int) -> void:
+	assert(card_logic is Item, "The reference object must be an Item")
+	if not multiplayer.get_unique_id() == (card_logic as Item).owner_id:
+		return
+	super(card_logic, key)
 	
-func _spawn_item_card(item : Item) -> void:
-	if multiplayer.get_unique_id() == item.owner_id:
-		var item_card : ItemCard = spawn_card(item.item_name, item)
-		_item_cards[item.name] = item_card
-		item_card.applied_to_character.connect(item_applied_to_character.emit)
-		
-func _despawn_item_card(item : Item) -> void:
-	if multiplayer.get_unique_id() == item.owner_id:
-		_item_cards[item.name].discard()
-		_item_cards.erase(item.name)
+func _despawn_card(card_logic : Node) -> void:
+	assert(card_logic is Item, "The reference object must be an Item")
+	if not multiplayer.get_unique_id() == (card_logic as Item).owner_id:
+		return
+	super(card_logic)
+	
+func _on_item_card_spawned(card : ItemCard) -> void:
+	card.applied_to_character.connect(_on_item_applied_to_character)
+
+func _on_item_applied_to_character(item_card : ItemCard, character_card : CharacterCard) -> void:
+	var key = _cards.find_key(item_card)
+	var item_name := item_card.item.item_name
+	var character_name := character_card.character.character_name
+	item_applied_to_character.emit(key, item_name, character_name)

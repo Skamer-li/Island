@@ -6,9 +6,9 @@ class_name Spawner
 
 var _spawner : MultiplayerSpawner
 var _resources : Dictionary[String, Resource]
-var _objects : Dictionary[String, Node]
+var _objects : Dictionary[int, Node]
 
-signal node_spawned(node : Node)
+signal node_spawned(node : Node, key : int)
 signal node_despawned(node : Node)
 
 func attach_spawn(callable : Callable) -> void:
@@ -17,8 +17,14 @@ func attach_spawn(callable : Callable) -> void:
 func attach_despawn(callable : Callable) -> void:
 	node_despawned.connect(callable)
 	
-func has(object_name : String) -> bool:
-	return _objects.has(object_name)
+func has(object_key : int) -> bool:
+	return _objects.has(object_key)
+	
+func despawn(node : Node) -> void:
+	if not multiplayer.is_server():
+		return
+	node_despawned.emit(node)
+	node.queue_free()
 
 func _load_resouces() -> void:
 	if path_to_resources == "":
@@ -38,19 +44,26 @@ func _ready() -> void:
 	attach_spawn(_on_node_spawned)
 	attach_despawn(_on_node_despawned)
 
+# random key to store objects
+func _generate_key() -> int:
+	var rand := RandomNumberGenerator.new()
+	var key : int
+	while true:
+		key = rand.randi()
+		if not _objects.keys().has(key):
+			break
+	return key
 
-
+# this function is called on all peers
 @abstract
 func _spawn(data : Variant) -> Node
 
-func _despawn(node : Node) -> void:
-	node_despawned.emit(node)
-	node.queue_free()
-
-func _on_node_spawned(node : Node) -> void:
-	_objects[node.name] = node
+func _on_node_spawned(node : Node, key : int) -> void:
+	_objects[key] = node
 	
 func _on_node_despawned(node : Node) -> void:
-	_objects.erase(node.name)
-	
-	
+	var key = _objects.find_key(node)
+	if key == null:
+		printerr("The key of the deleted node must be pressent")
+		return 
+	_objects.erase(key)

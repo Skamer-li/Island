@@ -3,7 +3,6 @@
 [ext_resource type="Shader" uid="uid://dapxvl76jg8g4" path="res://Shaders/Dissolve.gdshader" id="1_7keyk"]
 [ext_resource type="Script" uid="uid://bkpsj24nrokq1" path="res://CardSystem/Scripts/Card.gd" id="1_njh3d"]
 [ext_resource type="Texture2D" uid="uid://d1l4s0p3m3y4j" path="res://Sprites/Noise.tres" id="2_h2m8j"]
-[ext_resource type="Resource" uid="uid://bgth25auaaye6" path="res://Game/Locations/UI/Resources/Beach.tres" id="4_pr7nc"]
 [ext_resource type="Script" uid="uid://dt20yhxgg826d" path="res://CardSystem/Scripts/CardHitbox.gd" id="5_a6bfd"]
 [ext_resource type="Script" uid="uid://bnyrjgniu84cr" path="res://CardSystem/Scripts/CardCollider.gd" id="6_kvpy6"]
 
@@ -40,7 +39,6 @@ size_flags_horizontal = 4
 theme_override_styles/normal = SubResource("StyleBoxEmpty_h8wm0")
 theme_override_styles/pressed = SubResource("StyleBoxEmpty_3m7nw")
 script = ExtResource("1_njh3d")
-info = ExtResource("4_pr7nc")
 metadata/_edit_use_anchors_ = true
 
 [node name="Shadow" type="TextureRect" parent="." unique_id=315897526]
